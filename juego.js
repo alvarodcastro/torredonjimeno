@@ -1,0 +1,117 @@
+import * as T from 'three';
+import {crear,azar} from './mundo.js';
+import {U,cielo} from './materiales.js';
+import {Vida} from './vida.js';
+import * as Son from './sonido.js';
+import {PARADAS,ORDEN,FINAL} from './ruta.js';
+const $=i=>document.getElementById(i),movil=matchMedia('(pointer:coarse)').matches;
+const PIEZAS=PARADAS,LUGARES=ORDEN.map(i=>PARADAS[i].slice(0,3));
+const HORAS=[['Mañana',[-.5,.62,.45],0x2f6fc4,0xc3dcee,0xfff0d8,2.9,0xcfe2f5,0x8a7a62,1.15,0],['Tarde',[-.86,.26,-.32],0x466fae,0xf3c795,0xffb670,2.9,0xc6cfe8,0x8f7358,1.05,0],['Noche',[.4,.6,-.4],0x060c1e,0x1a2745,0x8fa6e0,.6,0x6f86bd,0x3a3440,1.45,1]];
+const guarda=(k,v)=>{try{localStorage.setItem('tdj_'+k,JSON.stringify(v))}catch{}},lee=k=>{try{return JSON.parse(localStorage.getItem('tdj_'+k))}catch{return null}};
+
+const R=new T.WebGLRenderer({canvas:$('gl'),antialias:!movil,powerPreference:'high-performance'});
+// opciones que elige quien juega; de serie todo encendido salvo las personas y el contador de imágenes
+const OP={personas:0,pajaros:1,sombras:1,luces:1,fps:0,nitidez:'auto',...lee('opciones2')};
+const PRM=Math.min(devicePixelRatio,movil?1.5:2);let pr=PRM;R.setPixelRatio(pr);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+const E=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.12,26000);cam.rotation.order='YXZ';E.fog=new T.Fog(0xc3dcee,300,15000);
+const sol=new T.DirectionalLight(),hem=new T.HemisphereLight(),mC=cielo(),cie=new T.Mesh(new T.SphereGeometry(10,48,24),mC);cie.frustumCulled=false;cie.renderOrder=9; // el cielo se pinta al final: solo donde no hay nada delante
+
+sol.castShadow=true;sol.shadow.mapSize.set(movil?1024:2048,movil?1024:2048);sol.shadow.bias=-.0004;sol.shadow.normalBias=.08;E.add(sol,sol.target,hem,cie);
+const luces=[...Array(movil?2:5)].map(()=>{const l=new T.PointLight(0xffb469,0,26,1.5);E.add(l);return l});
+const S={x:32,y:14,z:0,vy:0,yaw:1.9,pit:.06,vuelo:false,hora:0,t:0,jugando:false},tecla={};let W,vida,sombra=null,hechas=new Set(lee('piezas')||[]),joyas=[],mapaBase,mE=.5;
+const aviso=(t,s=4)=>{$('aviso').textContent=t;clearTimeout(aviso.t);aviso.t=setTimeout(()=>$('aviso').textContent='',s*1000)};
+function hora(i){S.hora=i;const [n,d,a,b,c,p,h1,h2,hp,no]=HORAS[i];$('bHora').firstChild.data=HORAS[(i+1)%3][0]+' ';mC.uniforms.a.value.set(a);mC.uniforms.b.value.set(b);mC.uniforms.cs.value.set(c);S.sol=new T.Vector3(...d).normalize();mC.uniforms.s.value.copy(S.sol);E.fog.color.set(b);sol.color.set(c);sol.intensity=p;hem.color.set(h1);hem.groundColor.set(h2);hem.intensity=hp;U.noche.value=no;luces.forEach(l=>{l.intensity=60;l.visible=!!no&&!!OP.luces});S.luzT=-9;sombra=null}
+const tam=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?82:70;cam.updateProjectionMatrix()};addEventListener('resize',tam);tam();hora(0);
+
+// --- carga con progreso real
+async function carga(){const r=await fetch('pueblo.json'),l=r.body.getReader(),q=[];let n=0;for(;;){const {done,value}=await l.read();if(done)break;q.push(value);n+=value.length;$('entrar').textContent=`Cargando el pueblo… ${(n/1e6).toFixed(1)} MB`}return JSON.parse(await new Blob(q).text())}
+
+function prepara(){
+ // marcadores: un azulejo con una «i» junto a cada puerta y un aro tenue en el suelo
+ const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.fillStyle='#fdfdf9';g.fillRect(0,0,128,128);g.strokeStyle=g.fillStyle='#17469e';g.lineWidth=9;g.beginPath();g.arc(64,64,54,0,7);g.stroke();g.beginPath();g.arc(64,36,9,0,7);g.fill();g.fillRect(55,54,18,44);g.fillRect(46,54,18,9);g.fillRect(44,90,40,9);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;
+ const cara=new T.MeshLambertMaterial({map:tx,emissive:0xffffff,emissiveMap:tx,emissiveIntensity:.25}),hie=new T.MeshLambertMaterial({color:0x1d2433}),aro=new T.RingGeometry(.62,.74,40).rotateX(-1.5708);
+ PARADAS.forEach(([n,X,Y],i)=>{const o=new T.Group(),d=new T.Mesh(new T.CircleGeometry(.25,28),cara),m=new T.Mesh(new T.CylinderGeometry(.28,.28,.05,28).rotateX(1.5708).translate(0,0,-.035),hie),p=new T.Group(),a=new T.Mesh(aro,new T.MeshBasicMaterial({color:0xe9b020,transparent:true,opacity:.6,depthWrite:false}));p.add(d,m);p.position.y=1.55;{const h=(x,y)=>W.alto(X+x,-Y-y);a.position.y=.09;a.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(h(-.7,0)-h(.7,0),1.4,h(0,.7)-h(0,-.7)).normalize())}o.add(p,a,new T.Mesh(new T.CylinderGeometry(.025,.035,1.3,8).translate(0,.65,0),hie));o.position.set(X,W.alto(X,-Y),-Y);E.add(o);joyas.push({o,p,a,x:X,y:Y,n,i})});
+ vida=Vida({E,W});window.juego.vida=vida;opciones();mapaBase=dibujaMapa();const sel=$('ir');const og=(t,l)=>{const g=document.createElement('optgroup');g.label=t;for(const [n,v] of l){const o=document.createElement('option');o.textContent=n;o.value=v;g.append(o)}sel.append(g)};
+ og('Lugares',LUGARES.map((l,i)=>[l[0],'l'+i]));const vis=new Map();W.calles.forEach((c,i)=>{if(c.n>=0&&!vis.has(c.n))vis.set(c.n,i)});og('Calles',[...vis].map(([n,i])=>[W.D.names[n],'c'+i]).sort((a,b)=>a[0].localeCompare(b[0],'es')));
+ const p=lee('pos');[S.x,S.y]=p?W.hueco(p[0],p[1]):[31,13];if(p)S.yaw=p[2];S.z=W.alto(S.x,-S.y);S.luzT=-9;marca();$('entrar').disabled=false;$('entrar').textContent='Entrar al pueblo';R.setAnimationLoop(paso);}
+const marca=()=>{$('cuenta').textContent=`Tesoro: ${hechas.size} de ${PIEZAS.length}`};
+function dibujaMapa(){const [X0,X1,Y0,Y1]=W.ext,c=document.createElement('canvas'),k=mE;c.width=(X1-X0)*k;c.height=(Y1-Y0)*k;const g=c.getContext('2d');g.fillStyle='#c9cda0';g.fillRect(0,0,c.width,c.height);const pt=(p,i)=>g[i?'lineTo':'moveTo']((p[0]-X0)*k,(Y1-p[1])*k),C={...W.COL,park:'#9db873'};for(const a of W.areas){g.fillStyle=C[a.k];g.beginPath();a.p.forEach(pt);g.fill()}g.lineCap=g.lineJoin='round';for(const [f,e] of[['#9a9a8c',2.4],['#fff',0]])for(const c of W.calles){g.strokeStyle=c.cl===3?'#d8cba2':f;g.lineWidth=(c.w+e)*k;g.beginPath();c.p.forEach(pt);g.stroke()}for(const b of W.ed){g.fillStyle=b.ty&&b.ty!=='nave'?'#17469e':'#c9846a';g.beginPath();for(const q of b.R){q.forEach(pt);g.closePath()}g.fill('evenodd')}return c}
+
+// --- entrada
+const capas=['plano','ayuda','ficha','ruta','creditos','opciones'],abierta=()=>capas.some(c=>!$(c).hidden);
+const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c).hidden=false;($(c).querySelector('textarea')||$(c).querySelector('button')).focus();if(c==='plano')plano()},cierra=()=>capas.forEach(c=>$(c).hidden=true);
+document.querySelectorAll('.cerrar').forEach(b=>b.addEventListener('click',cierra));
+const atrapa=()=>{if(!movil)try{$('gl').requestPointerLock?.()?.catch?.(()=>{})}catch{}};
+function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7)}
+$('entrar').addEventListener('click',()=>{entra();atrapa();Son.enciende()});
+document.addEventListener('pointerdown',()=>{if(S.jugando)Son.enciende()});
+const sonido=m=>$('bSon').firstChild.data=m?'Activar sonido ':'Silenciar ';sonido(Son.callado());
+for(const b of['bCred','bCred2'])$(b).addEventListener('click',()=>abre('creditos'));
+$('bMenu').addEventListener('click',e=>{const a=$('hud').classList.toggle('menu');e.currentTarget.setAttribute('aria-expanded',a);e.currentTarget.textContent=a?'Cerrar menú':'Menú'});
+document.querySelectorAll('nav button:not(#bMenu)').forEach(b=>b.addEventListener('click',()=>{if($('hud').classList.contains('menu'))$('bMenu').click()}));
+for(const [b,k]of[['bSube','Space'],['bBaja','KeyC']]){$(b).addEventListener('pointerdown',e=>{e.preventDefault();tecla[k]=1});for(const t of['pointerup','pointercancel','pointerleave'])$(b).addEventListener(t,()=>tecla[k]=0)}
+function vuela(){S.vuelo=!S.vuelo;if(S.vuelo){S.z=Math.max(S.z,W.alto(S.x,-S.y))+85;S.pit=-.62;aviso(movil?'Pulgar izquierdo para volar. Subir y Bajar cambian la altura':'Vuela con W A S D. Espacio sube, C baja. Pulsa V para volver al suelo',6)}else{[S.x,S.y]=W.hueco(S.x,S.y);S.z=W.alto(S.x,-S.y);S.pit=0;S.vy=0}$('bAerea').firstChild.data=S.vuelo?'Bajar a la calle ':'Vista aérea ';toque()}
+const toque=()=>{$('bSube').textContent=S.vuelo?'Subir':'Saltar';$('bBaja').hidden=!S.vuelo};
+const AC={KeyV:vuela,KeyM:()=>abre('plano'),KeyT:()=>hora((S.hora+1)%3),KeyH:()=>abre('ayuda'),KeyR:()=>ruta(),KeyO:()=>abre('opciones'),KeyK:()=>sonido(Son.alterna())};
+for(const [b,k] of[['bAerea','KeyV'],['bPlano','KeyM'],['bHora','KeyT'],['bAyuda','KeyH'],['bRuta','KeyR'],['bSon','KeyK'],['bOpc','KeyO'],['mini','KeyM']])$(b).addEventListener('click',e=>{AC[k]();e.currentTarget.blur()});
+$('mini').addEventListener('keydown',e=>{if(e.key==='Enter')abre('plano')});
+addEventListener('keydown',e=>{if(e.code==='Escape'||(e.code==='KeyM'&&!$('plano').hidden)){if(abierta()){cierra();e.preventDefault()}return}if(!S.jugando||abierta()||e.ctrlKey||e.metaKey||e.altKey)return;if(/^Arrow|Space/.test(e.code)&&!(e.target.closest?.('button')))e.preventDefault();if(e.repeat)return;if(AC[e.code]){e.preventDefault();AC[e.code]()}else tecla[e.code]=1});
+addEventListener('keyup',e=>tecla[e.code]=0);addEventListener('blur',()=>{for(const k in tecla)tecla[k]=0});
+const mira=(dx,dy,s=.0023)=>{S.yaw-=dx*s;S.pit=Math.max(-1.5,Math.min(1.5,S.pit-dy*s))};
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===$('gl'))mira(e.movementX,e.movementY)});
+const ded=new Map(),joy={x:0,y:0};
+$('gl').addEventListener('pointerdown',e=>{if(!S.jugando)return;if(e.pointerType==='mouse'){atrapa()}try{$('gl').setPointerCapture(e.pointerId)}catch{}const j=e.pointerType!=='mouse'&&e.clientX<innerWidth*.42&&e.clientY>innerHeight*.35;ded.set(e.pointerId,{x:e.clientX,y:e.clientY,j,x0:e.clientX,y0:e.clientY})});
+$('gl').addEventListener('pointermove',e=>{const d=ded.get(e.pointerId);if(!d||document.pointerLockElement)return;if(d.j){const a=e.clientX-d.x0,b=e.clientY-d.y0,l=Math.max(48,Math.hypot(a,b));joy.x=a/l;joy.y=b/l;$('joy').firstElementChild.style.transform=`translate(${joy.x*38}px,${joy.y*38}px)`}else mira(e.clientX-d.x,e.clientY-d.y,.0048);d.x=e.clientX;d.y=e.clientY});
+for(const t of['pointerup','pointercancel'])$('gl').addEventListener(t,e=>{if(ded.get(e.pointerId)?.j){joy.x=joy.y=0;$('joy').firstElementChild.style.transform=''}ded.delete(e.pointerId)});
+
+// --- plano y viaje rápido
+function viaja(x,y){[S.x,S.y]=W.hueco(x,y);S.vuelo=false;$('bAerea').firstChild.data='Vista aérea ';toque();S.z=W.alto(S.x,-S.y);S.vy=0;S.pit=0;cierra()}
+function plano(){const c=$('mapa'),[X0,,,Y1]=W.ext;c.width=mapaBase.width;c.height=mapaBase.height;const g=c.getContext('2d');g.drawImage(mapaBase,0,0);const P=(x,y)=>[(x-X0)*mE,(Y1-y)*mE];g.textAlign='center';g.textBaseline='middle';g.font='700 13px "Alegreya Sans",sans-serif';const R0=ORDEN.map(i=>joyas.find(j=>j.i===i));g.strokeStyle='#0d2760';g.lineWidth=2;g.setLineDash([7,6]);g.beginPath();R0.forEach((j,k)=>g[k?'lineTo':'moveTo'](...P(j.x,j.y)));g.stroke();g.setLineDash([]);R0.forEach((j,k)=>{const [a,b]=P(j.x,j.y);g.fillStyle=hechas.has(j.i)?'#fff':'#e9b020';g.beginPath();g.arc(a,b,10,0,7);g.fill();g.stroke();g.fillStyle='#0d2760';g.fillText(k+1,a,b+1)});
+ const [a,b]=P(S.x,S.y);g.save();g.translate(a,b);g.rotate(-S.yaw);g.fillStyle='#d3202a';g.strokeStyle='#fff';g.beginPath();g.moveTo(0,-13);g.lineTo(9,10);g.lineTo(0,5);g.lineTo(-9,10);g.closePath();g.fill();g.stroke();g.restore();const m=c.parentElement;m.scrollLeft=a-m.clientWidth/2;m.scrollTop=b-m.clientHeight/2}
+$('mapa').addEventListener('click',e=>{const r=$('mapa').getBoundingClientRect();viaja(W.ext[0]+(e.clientX-r.left)/mE,W.ext[3]-(e.clientY-r.top)/mE)});
+$('ir').addEventListener('change',e=>{const v=e.target.value,i=+v.slice(1);if(!v)return;if(v[0]==='l'){irA(ORDEN[i]);cierra()}else{const p=W.calles[i].p,q=p[p.length>>1];viaja(q[0],q[1])}e.target.value='';e.target.blur()});
+const cm=$('mini').getContext('2d');
+function mini(){const g=cm,[X0,,,Y1]=W.ext,z=1.5;g.save();g.fillStyle='#c9cda0';g.fillRect(0,0,340,340);g.translate(170,170);g.rotate(S.yaw);g.scale(z/mE*1,z/mE*1);const a=(S.x-X0)*mE,b=(Y1-S.y)*mE,r=125*mE/ .75;g.drawImage(mapaBase,a-r,b-r,2*r,2*r,-r,-r,2*r,2*r);g.restore();const sg=sigue();for(const j of joyas){if(hechas.has(j.i))continue;let dx=(j.x-S.x)*z,dy=-(j.y-S.y)*z,c=Math.cos(S.yaw),s=Math.sin(S.yaw),X=dx*c-dy*s,Y=dx*s+dy*c,l=Math.hypot(X,Y);if(l>152){X*=152/l;Y*=152/l}g.fillStyle='#e9b020';g.strokeStyle='#0d2760';g.lineWidth=3;g.beginPath();g.arc(170+X,170+Y,j===sg?13:l>152?5:8,0,7);g.fill();g.stroke()}g.fillStyle='#d3202a';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(170,154);g.lineTo(181,183);g.lineTo(170,177);g.lineTo(159,183);g.closePath();g.fill();g.stroke()}
+
+// siguiente parada sin visitar, en el orden del recorrido
+const sigue=()=>{const i=ORDEN.find(i=>!hechas.has(i));return i==null?null:joyas.find(j=>j.i===i)},lejos=j=>Math.round(Math.hypot(j.x-S.x,j.y-S.y));
+function ficha(i,nueva){const [n,,,ep,tx]=PARADAS[i],s=sigue();cierra();$('fNum').textContent=`Parada ${ORDEN.indexOf(i)+1} de ${ORDEN.length}`;$('fTit').textContent=n;$('fEp').textContent=ep;$('fTx').textContent=tx;$('fSig').textContent=s?(nueva?'Has encontrado una pieza del tesoro. ':'')+`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:'¡Tesoro completo! '+FINAL;$('fSeguir').textContent=s?'Seguir la ruta':'Volver al pueblo';abre('ficha')}
+function recoge(j){hechas.add(j.i);guarda('piezas',[...hechas]);marca();Son.campana(hechas.size===PIEZAS.length?294:440);if(hechas.size===PIEZAS.length)ficha(j.i,true)}
+// información al acercarse a un marcador: aparece sin parar el juego y se va al alejarse
+let cerca=null;const irA=i=>{const j=joyas.find(j=>j.i===i);let m=-1,b=0;for(let k=0;k<16;k++){const a=k*.3927;let d=0;while(d<9&&!W.dentro(j.x+Math.cos(a)*(d+.5),j.y+Math.sin(a)*(d+.5),.5))d+=.5;if(d>m){m=d;b=a}}const r=Math.min(3,m-.3);viaja(j.x,j.y);[S.x,S.y]=W.choca(j.x+Math.cos(b)*r,j.y+Math.sin(b)*r,.4);S.z=W.alto(S.x,-S.y);S.yaw=Math.atan2(S.x-j.x,j.y-S.y)};
+function informa(){let j=null;if(!S.vuelo)for(const k of joyas)if(lejosR(k)<(k===cerca?6.5:4.2)&&(!j||lejosR(k)<lejosR(j)))j=k;if(j===cerca)return;cerca=j;$('info').hidden=!j;if(!j)return;const nueva=!hechas.has(j.i);if(nueva)recoge(j);const [n,,,ep,tx]=PARADAS[j.i],s=sigue();$('iTit').textContent=n;$('iEp').textContent=ep;$('iTx').textContent=tx;$('iSig').textContent=(nueva?'Pieza del tesoro encontrada. ':'')+(s?`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:'')}
+const lejosR=j=>Math.hypot(j.x-S.x,j.y-S.y);
+function ruta(){$('paradas').replaceChildren(...ORDEN.map(i=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small'),d=document.createElement('div'),h=hechas.has(i),j=joyas.find(j=>j.i===i);b.textContent=PARADAS[i][0];s.textContent=h?PARADAS[i][3]:`Sin visitar, a ${lejos(j)} m`;const bt=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('aria-label',t+': '+PARADAS[i][0]);x.addEventListener('click',f);d.append(x)};if(h)bt('Leer',()=>ficha(i));bt('Ir',()=>irA(i));li.className=h?'vista':'';li.append(b,s,d);return li}));abre('ruta')}
+
+// --- opciones: se guardan en este navegador
+function opciones(){guarda('opciones2',OP);if(vida){vida.personas(!!OP.personas);vida.pajaros(!!OP.pajaros)}sol.castShadow=!!OP.sombras;luces.forEach(l=>l.visible=!!U.noche.value&&!!OP.luces);S.luzT=-9;sombra=null;$('fps').hidden=!OP.fps;const v=OP.nitidez==='baja'?Math.min(PRM,.8):OP.nitidez==='alta'?PRM:pr;if(v!==pr){pr=v;R.setPixelRatio(pr)}
+ for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).checked=!!OP[k];$('o_nitidez').value=OP.nitidez}
+for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).addEventListener('change',e=>{OP[k]=+e.target.checked;opciones()});$('o_nitidez').addEventListener('change',e=>{OP.nitidez=e.target.value;opciones()});
+$('oRapido').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:0,sombras:0,luces:0,nitidez:'baja'});opciones()});$('oBonito').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:1,sombras:1,luces:1,nitidez:'auto'});opciones()});
+
+// --- bucle
+let ult=performance.now(),cua=0,camina=0;
+function mueve(dt){const f=(tecla.KeyW||tecla.ArrowUp||0)-(tecla.KeyS||tecla.ArrowDown||0)-joy.y,l=(tecla.KeyD||0)-(tecla.KeyA||0)+joy.x;S.yaw+=((tecla.ArrowLeft||0)-(tecla.ArrowRight||0))*1.9*dt;
+ const m=Math.hypot(f,l),k=m>1?1/m:1,cor=tecla.ShiftLeft||tecla.ShiftRight||(m>.97&&(joy.x||joy.y)),v=S.vuelo?(cor?150:55):(cor?8.5:3.6),sn=Math.sin(S.yaw),cs=Math.cos(S.yaw),dx=(-sn*f+cs*l)*k*v*dt,dy=(cs*f+sn*l)*k*v*dt,[X0,X1,Y0,Y1]=W.ext;
+ if(S.vuelo){S.x+=dx;S.y+=dy;S.z+=((tecla.Space||0)-(tecla.KeyC||0))*45*dt;S.z=Math.max(S.z,W.alto(S.x,-S.y)+16);S.z=Math.min(S.z,900)}
+ else{const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.25));for(let i=0;i<n;i++){const [a,b]=W.choca(S.x+dx/n,S.y+dy/n,.36);if(W.dentro(a,b)&&!W.dentro(S.x,S.y))break;S.x=a;S.y=b}const g=W.alto(S.x,-S.y);if(tecla.Space&&S.z<=g+.02)S.vy=4.6;S.vy-=12*dt;S.z+=S.vy*dt;if(S.z<g||(S.vy<=0&&S.z-g<.25)){S.z=g;S.vy=0}const c0=Math.floor(camina);camina+=Math.hypot(dx,dy)/(cor?1.3:.8);if(m>.1&&Math.floor(camina)!==c0&&S.vy===0)Son.pisa()}
+ S.x=Math.max(X0+30,Math.min(X1-30,S.x));S.y=Math.max(Y0+30,Math.min(Y1-30,S.y))}
+function dibuja(){const s=S.vuelo?Math.min(420,120+(S.z-W.alto(S.x,-S.y))*1.6):95,c=sol.shadow.camera;if(c.right!==s){c.left=c.bottom=-s;c.right=c.top=s;c.near=1;c.far=1400;c.updateProjectionMatrix()}
+ const q=2*s/sol.shadow.mapSize.x*8,ad=S.vuelo?s*.5:30,fx=Math.round((S.x-Math.sin(S.yaw)*ad)/q)*q,fy=Math.round((S.y+Math.cos(S.yaw)*ad)/q)*q;
+ // las sombras solo se recalculan al alejarse un poco: es lo mismo a la vista y ahorra dibujar el pueblo dos veces
+ if(!sombra||sombra[2]!==s||sombra[3]!==S.sol||Math.hypot(fx-sombra[0],fy-sombra[1])>s*.13||(OP.personas&&!movil&&cua%3===0)){sombra=[fx,fy,s,S.sol];sol.target.position.set(fx,W.alto(fx,-fy),-fy);sol.position.copy(sol.target.position).addScaledVector(S.sol,650);R.shadowMap.needsUpdate=true}
+ if(S.t-(dibuja.t??-9)>.25||Math.hypot(S.x-(dibuja.x??1e9),S.y-dibuja.y)>12){dibuja.t=S.t;dibuja.x=S.x;dibuja.y=S.y;W.ajusta(S.x,S.y,S.z-W.alto(S.x,-S.y))}
+ cam.position.set(S.x,S.z+(S.vuelo?0:1.66+Math.sin(camina*3.1416)*.025),-S.y);cam.rotation.set(S.pit+.0013,S.yaw,0);cie.position.copy(cam.position);
+ if(U.noche.value&&OP.luces&&S.t-(S.luzT??-9)>.3){S.luzT=S.t;const l=W.farolas.map(f=>[f,(f[0]-S.x)**2+(f[2]+S.y)**2]).sort((a,b)=>a[1]-b[1]);luces.forEach((p,i)=>p.position.set(l[i][0][0],l[i][0][1]+4.1,l[i][0][2]))}
+ vida.mueve(dibuja.dt||0,S,R);dibuja.dt=0;W.olivar(S.x,S.y);R.render(E,cam)}
+// si el aparato va justo, baja la definición poco a poco; si va sobrado, la recupera
+let fN=0,fT=0,fE=0;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=dt;if(++fN<50)return;const m=fT/fN;fN=fT=0;if(OP.fps)$('fps').textContent=`${Math.round(1/m)} imágenes por segundo, definición ${Math.round(pr/PRM*100)} %`;if(OP.nitidez!=='auto')return;if(fE>0){fE--;return}const v=m>.030?Math.max(.7,pr-.25):m>.0215?Math.max(Math.min(1,PRM),pr-.2):m<.0185&&pr<PRM?Math.min(PRM,pr+.1):pr;if(Math.abs(v-pr)>.01){fE=v>pr?6:1;pr=v;R.setPixelRatio(pr)}}
+function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiempo.value=S.t;dibuja.dt=dt;fluye(dt);if(S.jugando&&!abierta())mueve(dt);
+ for(const j of joyas){const h=hechas.has(j.i);j.p.rotation.y=Math.atan2(S.x-j.x,j.y-S.y);j.a.material.opacity=h?.3:.5+.2*Math.sin(S.t*2.2);j.a.material.color.set(h?0xffffff:0xe9b020)}
+ if(S.jugando&&!abierta())informa();
+ dibuja();if(++cua%5===0&&S.jugando){Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55]);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n)$('calle').textContent=n}
+ if(cua%30===0&&S.jugando){const p=sigue();$('pista').textContent=p?`${p.n}, a ${lejos(p)} m`:'Lo has encontrado entero';guarda('pos',[S.x,S.y,S.yaw])}}
+// para pruebas desde la consola
+window.juego={S,R,E,tecla,joyas,hora,vuela,viaja,recoge,ficha,get W(){return W},foto(o={}){Object.assign(S,o);if(!S.vuelo)S.z=W.alto(S.x,-S.y);R.setAnimationLoop(null);dibuja();return R.info.render},mueve,paso};
+
+try{const D=await carga();W=await crear(D,E,t=>$('entrar').textContent=t);prepara()}catch(e){console.error(e);$('entrar').textContent='No se ha podido cargar. Recarga la página.'}

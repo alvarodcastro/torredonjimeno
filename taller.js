@@ -1,0 +1,50 @@
+// Herramientas de dibujo comunes a los parques y campos de la Vía Verde y al polideportivo.
+import * as T from 'three';
+import {lin,azar,varas} from './piezas.js';
+const Z3=[0,0,0];
+export const COL={NG:lin(.08,.08,.09),BL:lin(.93,.93,.90),CR:lin(.86,.82,.72),PO:lin(.70,.67,.60),VE:lin(.10,.40,.20),RJ:lin(.76,.14,.11),AZ:lin(.13,.36,.70),AM:lin(.93,.74,.20),NA:lin(.90,.45,.16),MD:lin(.56,.42,.28),MR:lin(.40,.25,.18),ME:lin(.60,.62,.63)};
+export const marco=(o,e,f=[e[1],-e[0]])=>({o,e,f,P:(u,v)=>[o[0]+e[0]*u+f[0]*v,o[1]+e[1]*u+f[1]*v],Q:(x,y)=>[(x-o[0])*e[0]+(y-o[1])*e[1],(x-o[0])*f[0]+(y-o[1])*f[1]]});
+export const MAPA=(x0,y1)=>marco([x0,y1],[1,0]);
+// textura pequeña que se repite, dibujada con código
+const repetida=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+let bloque,malla;
+export function taller({escena,trozo,caja,alto,muroSeg,detalle,movil}){
+ const VR=[],RE=new Map(),BQ=[];
+ const c0=(x,y,y0,y1,a,d,col,an=0,g)=>caja(trozo(x,y),x,y,(g??=alto(x,-y))+y0,g+y1,Math.cos(an),Math.sin(an),a,d,col);
+ // cara plana; "fuera" es un punto o dirección que decide hacia dónde mira
+ const cara=(K,P,col,fuera,aT=Z3)=>{const [a,b,c]=P,u=b.map((v,i)=>v-a[i]),w=c.map((v,i)=>v-a[i]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];if(fuera&&n[0]*fuera[0]+n[1]*fuera[1]+n[2]*fuera[2]<0){P=[...P].reverse();if(Array.isArray(aT[0]))aT=[...aT].reverse()}for(let i=1;i<P.length-1;i++)K.t.tri(P[0],P[i],P[i+1],col,Array.isArray(aT[0])?[aT[0],aT[i],aT[i+1]]:aT)};
+ const doble=(K,P,col)=>{cara(K,P,col);cara(K,[...P].reverse(),col)};
+ // barra recta entre dos puntos [x, y, altura]
+ const barra=(A,B,r,col)=>{const p=[A[0],A[2],-A[1]],q=[B[0],B[2],-B[1]],d=new T.Vector3(q[0]-p[0],q[1]-p[1],q[2]-p[2]).normalize(),u=new T.Vector3(0,1,0);if(Math.abs(d.y)>.9)u.set(1,0,0);u.cross(d).normalize();const v=d.clone().cross(u),K=trozo(A[0],A[1]);for(const [s,t,m]of[[1,1,u],[-1,1,v],[-1,-1,u],[1,-1,v]]){const k=m===u?s:t,n=m.clone().multiplyScalar(k*r),w=(m===u?v:u).clone().multiplyScalar(r),e=(o,j)=>[o[0]+n.x+w.x*j,o[1]+n.y+w.y*j,o[2]+n.z+w.z*j];cara(K,[e(p,-1),e(q,-1),e(q,1),e(p,1)],col,[n.x,n.y,n.z])}};
+ // tronco de cono de eje vertical, con tapa
+ const tubo=(x,y,g,r0,r1,h0,h1,col,n=12,tapa=true)=>{const K=trozo(x,y),P=(r,i,h)=>[x+Math.cos(i/n*6.2832)*r,g+h,-(y+Math.sin(i/n*6.2832)*r)];for(let i=0;i<n;i++){if(r1>.01)cara(K,[P(r0,i,h0),P(r0,i+1,h0),P(r1,i+1,h1),P(r1,i,h1)],col);else cara(K,[P(r0,i,h0),P(r0,i+1,h0),P(0,0,h1)],col);if(tapa&&r1>.01)cara(K,[[x,g+h1,-y],P(r1,i,h1),P(r1,i+1,h1)],col)}};
+ const recorre=(L,paso,f,cierra)=>L.forEach((a,i)=>{if(!cierra&&i===L.length-1)return;const b=L[(i+1)%L.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)return;const n=Math.max(1,Math.round(l/paso)),ex=(b[0]-a[0])/l,ey=(b[1]-a[1])/l;for(let k=0;k<n;k++)f(a[0]+ex*l*(k+.5)/n,a[1]+ey*l*(k+.5)/n,ex,ey,l/n/2,i,k)});
+ // suelo pintado en un lienzo que sigue el relieve; F es el marco y se dibuja en sus metros
+ const lienzo=(F,M,H,px,f,sube=.05)=>{const c=document.createElement('canvas');c.width=Math.round(M*px);c.height=Math.round(H*px);const g=c.getContext('2d');g.scale(px,px);
+  const cam=(P,cierra=true)=>{g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](...F.Q(...p)));if(cierra)g.closePath()},aro=(x,y,r)=>{g.beginPath();g.arc(...F.Q(x,y),r,0,7)};f(g,cam,aro);
+  const nx=Math.ceil(M/1.25),ny=Math.ceil(H/1.25),p=[],t=[],ix=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const [x,y]=F.P(M*i/nx,H*j/ny);p.push(x,alto(x,-y)+sube,-y);t.push(i/nx,1-j/ny);if(i<nx&&j<ny){const a=j*(nx+1)+i;ix.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2)}}
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('uv',new T.Float32BufferAttribute(t,2));G.setIndex(ix);G.computeVertexNormals();const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;const m=new T.Mesh(G,new T.MeshLambertMaterial({map:tx,alphaTest:.5,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.receiveShadow=true;escena.add(m)};
+ const moteado=(g,x,y,w,h,n,cs,r0=.05,r1=.5,s=0)=>{for(let i=0;i<n;i++){g.fillStyle=cs[i%cs.length];g.beginPath();g.arc(x+azar(i+.3+s)*w,y+azar(i+.7+s)*h,r0+azar(i+.9+s)*(r1-r0),0,7);g.fill()}};
+ // paño de malla metálica entre a y b, apoyado en h0 y h1
+ const tela=(a,b,h0,h1,alt,paso=.3,col='v')=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),o=RE.get(col)||RE.set(col,{p:[],u:[],n:[]}).get(col),q=[[...a,h0,0,0],[...b,h1,L,0],[...b,h1+alt,L,alt],[...a,h0+alt,0,alt]];for(const i of[0,1,2,0,2,3]){const [x,y,h,s,t]=q[i];o.p.push(x,h,-y);o.u.push(s/paso,t/paso);o.n.push((b[1]-a[1])/L,0,(b[0]-a[0])/L)}};
+ // murete de bloque rojizo con remate
+ const murete=(a,b,h,e=.12)=>{recorre([a,b],2.5,(x,y,ex,ey,l)=>{const g0=alto(x-ex*l,-(y-ey*l)),g1=alto(x+ex*l,-(y+ey*l));for(const s of[-1,1]){const A=[x-ex*l*s+ey*e*s,y-ey*l*s-ex*e*s],B=[x+ex*l*s+ey*e*s,y+ey*l*s-ex*e*s];BQ.push([A,B,s>0?g0:g1,s>0?g1:g0,h])}const g=(g0+g1)/2,K=trozo(x,y),P=(t,s,z)=>{const q=(t<0?g0:g1)+z;return[x+ex*l*t+ey*s,q,-(y+ey*l*t-ex*s)]},w=e+.04,c=lin(.42,.33,.30);cara(K,[P(-1,w,h+.07),P(1,w,h+.07),P(1,-w,h+.07),P(-1,-w,h+.07)],c,[0,1,0]);for(const s of[-1,1])cara(K,[P(-1,s*w,h-.02),P(1,s*w,h-.02),P(1,s*w,h+.07),P(-1,s*w,h+.07)],c,[ey*s,0,ex*s])});muroSeg(a,b)};
+ const poste=(x,y,h,w,col,an=0,g=alto(x,-y))=>VR.push([x,y,g-.15,h+.15,an,w,w,col]);
+ // valla de lamas de colores entre postes verdes
+ const LAMAS=[COL.BL,COL.AM,COL.BL,COL.AZ,COL.BL,COL.RJ,COL.BL,COL.NA];let nl=0;
+ const lamas=(L,cierra)=>{recorre(L,2.4,(x,y,ex,ey,l)=>{const an=Math.atan2(ey,ex),g0=alto(x-ex*l,-(y-ey*l)),g1=alto(x+ex*l,-(y+ey*l)),g=(g0+g1)/2;poste(x-ex*l,y-ey*l,1.12,.07,COL.VE,an);poste(x+ex*l,y+ey*l,1.12,.07,COL.VE,an);for(const z of[.12,1.02])barra([x-ex*l,y-ey*l,g0+z],[x+ex*l,y+ey*l,g1+z],.025,COL.VE);const n=Math.round(l*2/.24);for(let i=0;i<n;i++){const t=(i+.5)/n*2-1;VR.push([x+ex*l*t,y+ey*l*t,g+(g1-g0)*t/2+.14,.87,an,.13,.025,LAMAS[nl++%8]])}},cierra);L.forEach((a,i)=>{if(cierra||i<L.length-1)muroSeg(a,L[(i+1)%L.length])})};
+ const banco=(x,y,a,col=COL.MR)=>{const e=[Math.cos(a),Math.sin(a)],g=alto(x,-y),b=(u,v,y0,y1,l,w,c)=>c0(x+e[0]*u-e[1]*v,y+e[1]*u+e[0]*v,y0,y1,l,w,c,a,g);for(const s of[-.7,.7]){b(s,0,0,.42,.03,.2,COL.NG);b(s,-.22,.4,.86,.03,.03,COL.NG)}for(let i=0;i<4;i++)b(0,-.15+i*.11,.42,.46,.9,.045,col);for(let i=0;i<3;i++)b(0,-.24,.55+i*.12,.64+i*.12,.9,.02,col);muroSeg([x-e[0]*.9,y-e[1]*.9],[x+e[0]*.9,y+e[1]*.9])};
+ const papelera=(x,y)=>{c0(x,y,.2,.85,.2,.2,COL.NG,.4);c0(x,y,-.1,.25,.03,.03,COL.NG);muroSeg([x-.15,y],[x+.15,y])};
+ const muelle=(x,y,c,a=0)=>{const g=alto(x,-y),e=[Math.cos(a),Math.sin(a)],b=(u,y0,y1,l,w,k)=>c0(x+e[0]*u,y+e[1]*u,y0,y1,l,w,k,a,g);b(0,0,.34,.05,.05,COL.NG);b(0,.34,.6,.42,.09,c);b(.34,.58,.95,.08,.07,c);b(.2,.72,.76,.02,.22,COL.NG);muroSeg([x-.3,y],[x+.3,y])};
+ // portería de fútbol sala: d es la dirección hacia fuera del campo
+ const porteria=(x,y,d,g,col=COL.BL)=>{const e=[-d[1],d[0]],an=Math.atan2(e[1],e[0]),P=(s,t)=>[x+e[0]*s+d[0]*t,y+e[1]*s+d[1]*t];for(const s of[-1.54,1.54]){VR.push([...P(s,0),g-.1,2.2,an,.09,.09,col]);VR.push([...P(s,.9),g-.1,1.3,an,.04,.04,col]);barra([...P(s,0),g+2.05],[...P(s,.9),g+1.2],.02,col);muroSeg(P(s,0),P(s,.9))}VR.push([...P(0,0),g+2,.09,an,3.17,.09,col]);VR.push([...P(0,.9),g+1.16,.04,an,3.1,.04,col]);muroSeg(P(-1.5,.9),P(1.5,.9));tela(P(-1.54,.9),P(1.54,.9),g,g,1.2,.14,'b')};
+ // valla alta de malla; huecos: [desde, hasta] en metros
+ const cerca=(a,b,g,h,col,hu)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),an=Math.atan2(b[1]-a[1],b[0]-a[0]),W=t=>[a[0]+(b[0]-a[0])*t/L,a[1]+(b[1]-a[1])*t/L];for(const [p,q]of hu?[[0,hu[0]],[hu[1],L]]:[[0,L]]){if(q-p<.1)continue;const n=Math.max(1,Math.round((q-p)/2.4));for(let i=0;i<=n;i++)VR.push([...W(p+(q-p)*i/n),g-.6,h+.6,an,.07,.07,col]);for(const z of[.05,h-.05])for(let i=0;i<n;i++)VR.push([...W(p+(q-p)*(i+.5)/n),g+z,.05,an,(q-p)/n+.02,.05,col]);tela(W(p),W(q),g,g,h);muroSeg(W(p),W(q))}if(hu)VR.push([...W((hu[0]+hu[1])/2),g+2.15,.05,an,hu[1]-hu[0],.05,col])};
+ const remata=()=>{varas({escena,detalle,movil},VR);
+  malla??=[['v','rgba(96,112,104,1)'],['b','rgba(236,236,232,1)'],['j','rgba(38,104,62,1)']].map(([k,c])=>[k,repetida(64,64,q=>{q.strokeStyle=c;q.lineWidth=k==='j'?4:3.2;if(k==='j')q.strokeRect(0,0,64,64);else for(let i=-1;i<3;i++){q.beginPath();q.moveTo(i*32,0);q.lineTo(i*32+64,64);q.moveTo(i*32+64,0);q.lineTo(i*32,64);q.stroke()}})]);
+  const pon=(p,u,n,mat,max)=>{const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('uv',new T.Float32BufferAttribute(u,2));G.setAttribute('normal',new T.Float32BufferAttribute(n,3));G.computeBoundingSphere();const m=new T.Mesh(G,mat);m.receiveShadow=true;escena.add(m);if(max)detalle.push({m,l2:null,max,c:G.boundingSphere});return m};
+  for(const [k,o]of RE)pon(o.p,o.u,o.n,new T.MeshLambertMaterial({map:malla.find(m=>m[0]===k)[1],transparent:true,opacity:.8,side:T.DoubleSide,depthWrite:false}),movil?120:260);
+  if(BQ.length){bloque??=repetida(256,256,q=>{q.fillStyle='#a58d7e';q.fillRect(0,0,256,256);for(let j=0;j<4;j++)for(let i=-1;i<3;i++){const k=.86+.24*azar(i*5+j*11+(i===-1||i===1?0:3)),x=i*128+(j%2)*64;q.fillStyle=`rgb(${168*k|0},${112*k|0},${96*k|0})`;q.fillRect(x+2,j*64+2,124,60);for(let z=0;z<40;z++){q.fillStyle=z%2?'rgba(60,30,20,.10)':'rgba(255,225,205,.10)';q.fillRect(x+4+azar(z+j)*112,j*64+4+azar(z*3+i)*52,8,4)}}});
+   const p=[],u=[],n=[];for(const [a,b,g0,g1,h]of BQ){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),q=[[...a,g0-.4,0,-.4],[...b,g1-.4,L,-.4],[...b,g1+h,L,h],[...a,g0+h,0,h]];for(const i of[0,1,2,0,2,3]){const [x,y,z,s,t]=q[i];p.push(x,z,-y);u.push(s/.8,t/.8);n.push((b[1]-a[1])/L,0,(b[0]-a[0])/L)}}
+   pon(p,u,n,new T.MeshLambertMaterial({map:bloque})).castShadow=true}};
+ return{VR,c0,cara,doble,barra,tubo,recorre,lienzo,moteado,tela,murete,poste,lamas,banco,papelera,muelle,porteria,cerca,remata,trozo,alto,muroSeg,movil}}
