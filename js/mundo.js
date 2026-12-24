@@ -192,7 +192,9 @@ export async function crear(D,escena,avance){
      else{const Q=[[q0,d],[q1,d]];if(!i)Q.unshift([q0,.05]);if(i===S.length-1)Q.push([q1,.05]);for(let n=0;n<Q.length-1;n++){const A=Q[n],B=Q[n+1],l=Math.hypot(B[0]-A[0],B[1]-A[1]),a=Pt(A[0],A[1],y),e=Pt(B[0],B[1],y),g=Pt(B[0],B[1],y+1),h=Pt(A[0],A[1],y+1);K.r.tri(a,e,g,[1,1,1],[[0,0,1],[l,0,1],[l,1,1]]);K.r.tri(a,g,h,[1,1,1],[[0,0,1],[l,1,1],[0,1,1]])}}})};
    for(const [x,y,w,,,b] of F.huecos)if(b){const s=Math.min(w,L*.94)/2+.22;balcon(Math.max(.05,x*L-s),Math.min(L-.05,x*L+s),y,b,.6)}
    for(const [a,b,y,t] of F.corrido||[])balcon(a*L,b*L,y,t,.7);
-   for(const [y,h] of F.bandas||[])for(const s of f.s)cj(s.u+s.l/2,.1,y+h-.09,y+h,s.l/2,.1,BL);
+   // la moldura de cada banda se corta donde hay una puerta o una ventana
+   for(const [y,h] of F.bandas||[]){const Hu=F.huecos.filter(([,a,,b])=>a<y+h-.1&&a+b>y+h).map(([x,,w])=>[x*L-w/2-.12,x*L+w/2+.12]).sort((a,b)=>a[0]-b[0]);
+    for(const s of f.s){let u=s.u;const fin=s.u+s.l,pon=v=>{if(v-u>.03)cj((u+v)/2,.1,y+h-.09,y+h,(v-u)/2,.1,BL)};for(const [a,b] of Hu){if(b<=u||a>=fin)continue;pon(a);u=Math.max(u,b)}pon(fin)}}
    if(F.remate){for(let u=.1;u<L;u+=.24)cj(u,.12,F.alto,F.alto+.75,.05,.05,BL);cj(L/2,.12,F.alto+.75,F.alto+.88,L/2,.09,BL);cj(L/2,0,F.alto,F.alto+1.7,1.1,.2,lin(.86,.72,.46))}
    if(F.portico){const [a,b,n,h,d]=F.portico,m=(a+b)/2*L,s=(b-a)/2*L;for(let i=0;i<n;i++)cj(a*L+.25+(2*s-.5)*i/(n-1),d-.25,-1,h,.25,.25,BL);cj(m,d/2,h,h+1,s+.1,d/2+.1,BL);cj(m,d/2,-1,.15,s+.3,d/2+.4,BL)}
    for(const [a,b,y,t] of F.toldo||[]){const N=Math.max(1,Math.round((b-a)*L/.28));for(let i=0;i<N;i++){const u=a*L+(b-a)*L*i/N,v=a*L+(b-a)*L*(i+1)/N,co=t==='rayas'?(i%2?lin(.93,.93,.89):lin(.16,.36,.28)):lin(...[1,3,5].map(k=>parseInt(t.slice(k,k+2),16)/255)),A=P(u,.06,y),B=P(v,.06,y),C=P(v,1.25,y-.6),G=P(u,1.25,y-.6),C2=P(v,1.25,y-.82),G2=P(u,1.25,y-.82),z=[0,0,0];K.t.tri(A,G,C,co,z);K.t.tri(A,C,B,co,z);K.t.tri(G,G2,C2,co,z);K.t.tri(G,C2,C,co,z)}}
