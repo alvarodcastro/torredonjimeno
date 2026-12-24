@@ -181,7 +181,15 @@ export async function crear(D,escena,avance){
    const tr=u=>f.s.find(s=>u<=s.u+s.l)||f.s[f.s.length-1],b0=alto((ax+bx)/2,-(ay+by)/2),K=trozo(ax,ay),P=(u,o,y)=>{const {a,ex,ey,u:v}=tr(u),d=u-v;return[a[0]+ex*d+ey*o,b0+y,-(a[1]+ey*d-ex*o)]};
    for(const {a,ex,ey,l,u} of f.s){const o=.11,k=(d,y)=>[a[0]+ex*d+ey*o,b0+y,-(a[1]+ey*d-ex*o)],q=[k(-.03,0),k(l+.03,0),k(l+.03,F.alto),k(-.03,F.alto)],x0=X+u/L*w,x1=X+(u+l)/L*w,t=[[x0,Y+al],[x1,Y+al],[x1,Y],[x0,Y]].map(([a,b])=>[a/AN,1-b/AL]);for(const i of[0,1,2,0,2,3]){pos.push(...q[i]);uv.push(...t[i]);nor.push(ey,0,ex);afs.push(i%3?u+l+.03:u-.03,i>1?F.alto:0,nF)}}
    const cj=(u,o,y0,y1,a,d,col)=>{const p=P(u,o,0),s=tr(u);caja(K,p[0],-p[2],b0+y0,b0+y1,s.ex,s.ey,a,d,col,0,'r')},BL=lin(.93,.92,.88);
-   const balcon=(u0,u1,y,t,d)=>{const m=(u0+u1)/2,s=(u1-u0)/2;cj(m,d/2,y-.15,y+.02,s,d/2,BL);if(t==='b'){cj(m,d-.06,y+.82,y+.95,s,.07,BL);for(const e of[-1,1])cj(m+e*(s-.05),d/2,y+.82,y+.95,.05,d/2,BL);for(let u=u0+.1;u<u1;u+=.21)cj(u,d-.06,y,y+.85,.045,.045,BL)}else{const Q=[[u0,.05],[u0,d],[u1,d],[u1,.05]];for(let i=0;i<3;i++){const A=Q[i],B=Q[i+1],l=Math.hypot(B[0]-A[0],B[1]-A[1]),a=P(A[0],A[1],y),e=P(B[0],B[1],y),f=P(B[0],B[1],y+1),h=P(A[0],A[1],y+1);K.r.tri(a,e,f,[1,1,1],[[0,0,1],[l,0,1],[l,1,1]]);K.r.tri(a,f,h,[1,1,1],[[0,0,1],[l,1,1],[0,1,1]])}}};
+   // un balcón que dobla una esquina se parte en un tramo por pared; el voladizo y la baranda se alargan o acortan hasta encontrarse
+   const balcon=(u0,u1,y,t,d)=>{const S=f.s.filter(s=>s.u+s.l>u0+.05&&s.u<u1-.05);S.forEach((s,i)=>{
+     const gira=(a,b)=>d*Math.tan(Math.max(-1,Math.min(1,Math.atan2(a.ex*b.ey-a.ey*b.ex,a.ex*b.ex+a.ey*b.ey)/2))),e0=i?gira(S[i-1],s):0,e1=i<S.length-1?gira(s,S[i+1]):0;
+     const a0=i?s.u:u0,a1=i<S.length-1?s.u+s.l:u1,q0=a0-e0,q1=a1+e1,Pt=(u,o,h)=>[s.a[0]+s.ex*(u-s.u)+s.ey*o,b0+h,-(s.a[1]+s.ey*(u-s.u)-s.ex*o)];
+     const cb=(u,o,y0,y1,a,b)=>{const p=Pt(u,o,0);caja(K,p[0],-p[2],b0+y0,b0+y1,s.ex,s.ey,a,b,BL,0,'r')};if(q1-q0<.05)return;
+     const C=[[q0,d],[q1,d],[a1,0],[a0,0]],Z=[0,0,0],cara=(a,b,c,e)=>{K.r.tri(a,b,c,BL,Z);K.r.tri(a,c,e,BL,Z)},lado=k=>{const m=C[k],n=C[(k+1)%4];cara(Pt(...m,y-.15),Pt(...n,y-.15),Pt(...n,y+.02),Pt(...m,y+.02))};
+     lado(0);if(!i)lado(3);if(i===S.length-1)lado(1);cara(...C.map(c=>Pt(...c,y+.02)));cara(...C.map(c=>Pt(...c,y-.15)).reverse());
+     if(t==='b'){cb((q0+q1)/2,d-.06,y+.82,y+.95,(q1-q0)/2,.07);if(!i)cb(q0+.05,d/2,y+.82,y+.95,.05,d/2);if(i===S.length-1)cb(q1-.05,d/2,y+.82,y+.95,.05,d/2);for(let u=q0+.1;u<q1;u+=.21)cb(u,d-.06,y,y+.85,.045,.045)}
+     else{const Q=[[q0,d],[q1,d]];if(!i)Q.unshift([q0,.05]);if(i===S.length-1)Q.push([q1,.05]);for(let n=0;n<Q.length-1;n++){const A=Q[n],B=Q[n+1],l=Math.hypot(B[0]-A[0],B[1]-A[1]),a=Pt(A[0],A[1],y),e=Pt(B[0],B[1],y),g=Pt(B[0],B[1],y+1),h=Pt(A[0],A[1],y+1);K.r.tri(a,e,g,[1,1,1],[[0,0,1],[l,0,1],[l,1,1]]);K.r.tri(a,g,h,[1,1,1],[[0,0,1],[l,1,1],[0,1,1]])}}})};
    for(const [x,y,w,,,b] of F.huecos)if(b){const s=Math.min(w,L*.94)/2+.22;balcon(Math.max(.05,x*L-s),Math.min(L-.05,x*L+s),y,b,.6)}
    for(const [a,b,y,t] of F.corrido||[])balcon(a*L,b*L,y,t,.7);
    for(const [y,h] of F.bandas||[])for(const s of f.s)cj(s.u+s.l/2,.1,y+h-.09,y+h,s.l/2,.1,BL);

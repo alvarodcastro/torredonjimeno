@@ -104,7 +104,7 @@ Cada línea de `fachadas.js` es una casa: `'REFERENCIA':{alto, pared, marco, hue
 - `pared` admite un color o `'ladrillo'` con `tono`. `zocalo` y `bajo` son `[altura, color]`; `bandas`, `[altura, grosor, color]`; `corrido`, balcones largos `[desde, hasta, altura, tipo]`.
 - Para una casa que aún no está hace falta además una entrada en `fach` de `pueblo.json`: `[referencia, id del edificio, [x1, y1, x2, y2]]`, con los extremos de la fachada de izquierda a derecha desde la calle. El id es el séptimo valor de su entrada en `b`.
 - Una referencia acabada en `X` o `Y` es otra fachada de la misma finca.
-- `vanos.js` admite hasta 4096 fachadas; ahora hay unas 2.040.
+- `vanos.js` admite hasta 4096 fachadas; ahora hay unas 2.600.
 
 ## Cambiar o añadir un lugar
 
@@ -116,4 +116,4 @@ Va en `js/lugares/`. Seguir el modelo de `sanpedro.js`, que es corto y completo.
 
 ## Estado
 
-Hay fachadas reales en las calles del centro hasta unos 400 m del Ayuntamiento y en parte de las que quedan entre 400 y 500 m; el resto de casas se dibujan por reglas. Las medidas de plazas y parques son aproximadas.
+Hay fachadas reales en las calles hasta unos 500 m del Ayuntamiento y en algunas de más allá; el resto de casas se dibujan por reglas. Las medidas de plazas y parques son aproximadas.
