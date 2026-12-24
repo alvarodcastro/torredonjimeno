@@ -1,8 +1,8 @@
 // Polideportivo Matías Prats, en la calle Fuente de Mármol: frontón, pista de fútbol sala, cancha de baloncesto y dos naves.
 // Planta según el Catastro y la ortofoto del IGN; alturas aproximadas. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar} from './piezas.js';
-import {taller,marco,COL} from './taller.js';
+import {lin,azar} from '../base/piezas.js';
+import {taller,marco,COL} from '../base/taller.js';
 export const NOMBRE='Polideportivo Matías Prats';
 // u crece hacia levante y v hacia el sur, desde la esquina noroeste de la pista
 const F=marco([1021,-149.3],[.9944,-.106]),{P,Q}=F,Z=29.3,U0=-13.2,U1=21.6,V0=-2.3,V1=68.6,PU=[34.4,36.6];

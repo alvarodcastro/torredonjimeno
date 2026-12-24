@@ -1,6 +1,6 @@
 // Vida en las calles: vecinos paseando, pájaros, coches y luz de las farolas. Todo son formas simples dibujadas con código.
 import * as T from 'three';
-import {U} from './materiales.js';
+import {U} from './base/materiales.js';
 const lin=(r,g,b)=>new T.Color().setRGB(r,g,b,T.SRGBColorSpace).toArray(),azar=n=>{const s=Math.sin(n*91.7+2.3)*43758.5453;return s-Math.floor(s)},movil=matchMedia('(pointer:coarse)').matches;
 // tronco de pirámide: base (z0..z1 a la altura y0, semiancho a0) y tapa (z2..z3 a la altura y1, semiancho a1)
 const hexa=(o,z0,z1,y0,a0,z2,z3,y1,a1,c)=>{const q=[[-a0,y0,z0],[a0,y0,z0],[a0,y0,z1],[-a0,y0,z1],[-a1,y1,z2],[a1,y1,z2],[a1,y1,z3],[-a1,y1,z3]];for(const [a,b,d,e]of[[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0],[4,7,6,5]])for(const i of[a,b,d,a,d,e]){o.p.push(...q[i]);o.c.push(...c)}};

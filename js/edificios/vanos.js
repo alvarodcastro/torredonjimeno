@@ -2,8 +2,8 @@
 // vuelve a dibujar cada hueco en su sitio y con sus colores, hundido en el muro y con bordes nítidos.
 // Una rejilla de celdas de 25 cm dice qué hueco toca en cada punto, así no hay que recorrerlos todos.
 import * as T from 'three';
-import {inyecta} from './materiales.js';
-import {FACHADAS,pinta} from './fachadas.js';
+import {inyecta} from '../base/materiales.js';
+import {FACHADAS,pinta} from '../datos/fachadas.js';
 const azar=n=>{const s=Math.sin(n*127.1+3.7)*43758.5453;return s-Math.floor(s)},CE=.25,AH=512,AC=1024;
 const hex=t=>new T.Color().setRGB(...[1,3,5].map(k=>parseInt(t.slice(k,k+2),16)/255),T.SRGBColorSpace).toArray();
 const TIPO={v:1,V:1,g:1,m:2,c:3,C:3,e:4,a:5,h:5,A:1,o:1};

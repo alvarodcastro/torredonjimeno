@@ -2,7 +2,7 @@
 // y los dos aparcamientos de detrás del Teatro Municipal.
 // Planta, árboles y plazas ocupadas según la ortofoto del IGN; medidas aproximadas. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar,dentroDe,banco,varas} from './piezas.js';
+import {lin,azar,dentroDe,banco,varas} from '../base/piezas.js';
 const C=[386,-162],yN=x=>-153.55+.0215*(x-331),yS=x=>-172.3+.0307*(x-331);
 const PLA=[[333.4,-157.3],[377.6,-157.1],[377.8,yN(378)],[393.6,yN(393.6)],[394.6,-154],[394.8,-169],[393.6,yS(393.6)],[377.8,yS(377.8)],[377.6,-168.9],[333.6,-169.9]];
 export const APN=[[333,-152.6],[378,-151.8],[378,-157.4],[333,-157.6]],APS=[[333,-169.6],[378,-168.6],[378,-172],[333,-173.2]];

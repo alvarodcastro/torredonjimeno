@@ -1,7 +1,7 @@
 // Mobiliario de calles y carreteras: contenedores, papeleras, bancos, cables entre fachadas, quitamiedos y carteles de entrada.
 // Salvo las carreteras, que son las reales, los sitios salen de reglas: no son la posición exacta de cada pieza.
 import * as T from 'three';
-import {lin,azar,banco} from './piezas.js';
+import {lin,azar,banco} from '../base/piezas.js';
 import {enPaso} from './paisaje.js';
 const ENTRADAS=[[-1040,515],[312,-1130],[2330,-345]]; // carreteras de Córdoba y de Martos, y avenida de Jaén
 export function levanta({escena,trozo,caja,alto,dVia,dEd,dentro,propia,pared1,calles,coches,paradas,detalle,movil,cMu,muroSeg}){

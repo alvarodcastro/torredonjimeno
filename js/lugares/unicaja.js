@@ -1,7 +1,7 @@
 // Esquina de Puerta de Jaén con la avenida de la Paz: soportal del banco, valla del bordillo, pasos de peatones y semáforo.
 // Colocación aproximada, a partir de la planta del Catastro y de una foto de un vecino. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar} from './piezas.js';
+import {lin,azar} from '../base/piezas.js';
 const A=[379.4,12.0],B=[382.2,16.1],L=Math.hypot(B[0]-A[0],B[1]-A[1]),D=[(B[0]-A[0])/L,(B[1]-A[1])/L],N=[D[1],-D[0]],an=Math.atan2(D[1],D[0]);
 const VALLA=[[377.6,9.9],[379.7,10.2],[381.6,11.0],[383.2,12.3],[384.0,14.2],[383.6,16.4],[382.4,18.3],[381.5,19.5]],POSTE=[380.8,20.3];
 // pasos de peatones: centro, dirección de la calle y número de bandas

@@ -1,8 +1,8 @@
-@font-face{font-family:'Alegreya';font-weight:700;font-display:swap;src:url(fuentes/alegreya-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'Alegreya';font-weight:800;font-display:swap;src:url(fuentes/alegreya-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(fuentes/alegreya-sans-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Alegreya Sans';font-weight:500;font-display:swap;src:url(fuentes/alegreya-sans-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(fuentes/alegreya-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-weight:700;font-display:swap;src:url(../fuentes/alegreya-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-weight:800;font-display:swap;src:url(../fuentes/alegreya-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:400;font-display:swap;src:url(../fuentes/alegreya-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:500;font-display:swap;src:url(../fuentes/alegreya-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-weight:700;font-display:swap;src:url(../fuentes/alegreya-sans-latin-700-normal.woff2) format('woff2')}
 :root{color-scheme:light;--cal:#fdfdf9;--cobalto:#17469e;--noche:#0d2760;--oro:#e9b020;--tinta:#14213d}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}

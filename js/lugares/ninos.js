@@ -1,7 +1,7 @@
 // Parque Ciudad de los Niños «Doña Tránsito Gutiérrez», en la calle Molino del Cubo: suelo de caucho, juegos y muro ondulado de escalada.
 // Planta según la ortofoto del IGN y OpenStreetMap; los juegos son aproximados. Metros desde el Ayuntamiento.
-import {lin,azar,dentroDe} from './piezas.js';
-import {taller,MAPA,COL} from './taller.js';
+import {lin,azar,dentroDe} from '../base/piezas.js';
+import {taller,MAPA,COL} from '../base/taller.js';
 export const NOMBRE='Parque Ciudad de los Niños';
 const NO=[1217,-510.5],NE=[1237.5,-521.2],SE=[1188.8,-608.7],SO=[1171.9,-600.6],VALLA=[NO,NE,SE,SO],PUERTAS=[[1213.2,-517.4],[1194.7,-555],[1173.7,-597]],MP=1.15;
 // [x, y, radio celeste, radio rojo]

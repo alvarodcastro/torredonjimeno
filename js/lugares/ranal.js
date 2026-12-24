@@ -1,7 +1,7 @@
 // Parque del Ranal: valla ondulada de listones, explanada de losas, parterres de tierra, arbolado y edificio blanco.
 // Planta y árboles según la ortofoto del IGN y el Catastro; medidas aproximadas. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar,dentroDe,conifera,banco,varas} from './piezas.js';
+import {lin,azar,dentroDe,conifera,banco,varas} from '../base/piezas.js';
 export const NOMBRE='Parque del Ranal';
 const NO=[651,168.3],NE=[779.9,160.1],SE=[778.2,123.3],SO=[650.1,131.8],VALLA=[NO,NE,SE,SO];
 // una puerta en cada lado, donde los paseos llegan a la valla

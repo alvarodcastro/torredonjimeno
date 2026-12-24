@@ -1,7 +1,7 @@
 // Entorno de la avenida de la Vía Verde: pista de fútbol 5, explanada de tierra, y enlace con los dos parques y el polideportivo.
 // Planta según la ortofoto y el relieve del IGN y OpenStreetMap; medidas aproximadas. Metros desde el Ayuntamiento.
-import {lin,azar,dentroDe} from './piezas.js';
-import {taller,marco,COL} from './taller.js';
+import {lin,azar,dentroDe} from '../base/piezas.js';
+import {taller,marco,COL} from '../base/taller.js';
 import * as MA from './matias.js';
 import * as NI from './ninos.js';
 import * as PE from './peri.js';
