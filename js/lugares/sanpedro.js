@@ -1,7 +1,7 @@
 // Plaza de San Pedro: terraza con muro de granito y escalones, palmera, arbolitos, farola y bancos.
 // Planta según la ortofoto del IGN y el Catastro; medidas aproximadas. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar,dentroDe,banco} from './piezas.js';
+import {lin,azar,dentroDe,banco} from '../base/piezas.js';
 // contorno: esquina oeste, callejón, fondo junto a la casa blanca y lado de la calle de la iglesia
 const A=[-26,-52.3],D=[-14.1,-40.7],E=[-8.9,-46.4],F=[-6.2,-49.9],F2=[-6.6,-53.2],G=[-23.9,-56.6];
 const LU=Math.hypot(F2[0]-G[0],F2[1]-G[1]),S=[(F2[0]-G[0])/LU,(F2[1]-G[1])/LU],N=[-S[1],S[0]],W0=3.7,W1=5.5,FO=1.7,PASOS=5;

@@ -2,7 +2,7 @@
 // Planta del Catastro y alturas según su foto; el mural es una versión propia y simplificada del que hay pintado.
 // Metros desde el Ayuntamiento; en los soportales, s va a lo largo de la fachada y d hacia la calle.
 import * as T from 'three';
-import {lin,azar} from './piezas.js';
+import {lin,azar} from '../base/piezas.js';
 const eje=(A,B)=>{const L=Math.hypot(B[0]-A[0],B[1]-A[1]),e=[(B[0]-A[0])/L,(B[1]-A[1])/L],n=[e[1],-e[0]];return{L,e,n,a:Math.atan2(e[1],e[0]),P:(s,d)=>[A[0]+e[0]*s+n[0]*d,A[1]+e[1]*s+n[1]*d]}};
 const S=eje([401.5,33.1],[437.5,57]),M=eje([388.4,24.6],[401.45,33.25]),Z=eje([388.2,16.1],[445.2,53.4]),VU=2.16,NB=11,BA=S.L/NB,LG=8.13;
 // el cuerpo volado del Catastro se levanta aquí, sobre pilares, para poder pasar por debajo

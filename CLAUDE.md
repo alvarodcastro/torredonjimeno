@@ -14,8 +14,8 @@ Responde y escribe los textos del juego en español. El código, los nombres y l
 - De serie van apagados las personas y el contador de imágenes por segundo; el resto de opciones, encendido.
 - Aceras de cuadros rojos y blancos en todo el pueblo, salvo los sitios que ya tienen otro suelo.
 - Farolas en las paredes; de pie, solo en parques, plazas y sitios así.
-- La plaza de Pablo Casals (`lugares.js`) está aprobada: no cambiarla sin que se pida.
-- Rutas siempre relativas (`./archivo.js`), para que funcione en una subcarpeta o en la raíz de un dominio.
+- La plaza de Pablo Casals (`js/lugares/lugares.js`) está aprobada: no cambiarla sin que se pida.
+- Rutas siempre relativas (`./archivo.js`, `../base/piezas.js`), para que funcione en una subcarpeta o en la raíz de un dominio.
 - No crear ni cambiar un archivo `CNAME` ni tocar la configuración del dominio sin que se pida expresamente.
 - No subir ni fusionar nada en `main` sin que el dueño lo pida expresamente en ese momento.
 
@@ -71,18 +71,28 @@ Metros desde el Ayuntamiento (origen EPSG:25830 415548.34, 4180257.81). En los d
 
 ## Archivos
 
-- `index.html`, `estilo.css`: página, menús, ayuda y créditos.
-- `juego.js`: control, cámara, menús, opciones y bucle.
-- `mundo.js`: convierte `pueblo.json` en geometría y llama a todos los lugares.
-- `materiales.js`: sombreadores de muros, tejados, suelo, rejas y vegetación.
-- `fachadas.js`: fachadas reales, descritas una a una por referencia catastral.
-- `vanos.js`: relieve y detalle de cerca de esas fachadas.
-- `casas.js`: reglas para las casas sin fachada descrita.
-- `monumentos.js`: fachadas de los sitios con punto de información. `ruta.js`: sus textos y posiciones.
-- `paisaje.js`, `paisaje-datos.js`, `tierra.js`, `mobiliario.js`: campo, señales, contenedores, cables y bancos.
-- `vida.js`: vecinos, pájaros, coches y luz de farolas. `sonido.js`: sonido sintetizado.
-- `piezas.js`, `taller.js`: piezas y herramientas compartidas.
-- Un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `lugares.js`.
+En la base solo van `index.html`, la documentación y la configuración de git. Cada archivo nuevo, en su carpeta. En el resto de este documento los archivos se citan solo por su nombre.
+
+- `index.html`, `css/estilo.css`: página, menús, ayuda y créditos. `fuentes/`: tipografías.
+- `datos/pueblo.json`: calles, edificios y relieve. Se carga con `fetch` desde `juego.js`, con la ruta relativa a `index.html`.
+- `lib/three/`: three.js y su licencia. Se importa como `'three'` gracias al `importmap` de `index.html`.
+- `js/`:
+  - `juego.js`: control, cámara, menús, opciones y bucle.
+  - `mundo.js`: convierte `pueblo.json` en geometría y llama a todos los lugares.
+  - `ruta.js`: textos y posiciones de los puntos de información.
+  - `vida.js`: vecinos, pájaros, coches y luz de farolas. `sonido.js`: sonido sintetizado.
+- `js/base/`:
+  - `materiales.js`: sombreadores de muros, tejados, suelo, rejas y vegetación.
+  - `piezas.js`, `taller.js`: piezas y herramientas compartidas.
+- `js/datos/`:
+  - `fachadas.js`: fachadas reales, descritas una a una por referencia catastral.
+  - `tierra.js`, `paisaje-datos.js`: tono del terreno, pasos de peatones, señales y tendido eléctrico.
+- `js/edificios/`:
+  - `vanos.js`: relieve y detalle de cerca de las fachadas de `fachadas.js`.
+  - `casas.js`: reglas para las casas sin fachada descrita.
+  - `monumentos.js`: fachadas de los sitios con punto de información.
+- `js/entorno/`: `paisaje.js` y `mobiliario.js`: campo, señales, contenedores, cables y bancos.
+- `js/lugares/`: un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `lugares.js`.
 
 `pueblo.json` (2,8 MB), `tierra.js`, `fachadas.js` y los `three.*.js` son grandes: buscar en ellos con grep en vez de leerlos enteros. No editar `three.*.js`. `pueblo.json` es un archivo generado; no volver a formatearlo.
 
@@ -98,7 +108,7 @@ Cada línea de `fachadas.js` es una casa: `'REFERENCIA':{alto, pared, marco, hue
 
 ## Cambiar o añadir un lugar
 
-Seguir el modelo de `sanpedro.js`, que es corto y completo. Exporta lo que necesita `mundo.js`: `levanta` (dibuja), `enZona` y `altura` (suelo elevado y escalones), `sinArbol`, `enPlaza` (sin coches aparcados al azar), `ARBOLES`, `FAROLAS`, `COCHES` y `calles`. Buscar `SP.` en `mundo.js` para ver dónde se conecta cada uno.
+Va en `js/lugares/`. Seguir el modelo de `sanpedro.js`, que es corto y completo. Exporta lo que necesita `mundo.js`: `levanta` (dibuja), `enZona` y `altura` (suelo elevado y escalones), `sinArbol`, `enPlaza` (sin coches aparcados al azar), `ARBOLES`, `FAROLAS`, `COCHES` y `calles`. Buscar `SP.` en `mundo.js` para ver dónde se conecta cada uno.
 
 - `caja(...)` dibuja; `muroSeg(a, b)` es lo que impide el paso. Todo objeto sólido necesita las dos cosas.
 - Repetir objetos con instancias (`planta`, `varas`), no con mallas sueltas. Evitar lienzos grandes, que pesan mucho en el móvil.

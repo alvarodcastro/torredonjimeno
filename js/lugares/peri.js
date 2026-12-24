@@ -1,7 +1,7 @@
 // Parque de la esquina de la avenida de Europa con la avenida del 8 de Marzo, que los vecinos llaman «del Peri», y circuito de educación vial.
 // Planta según la ortofoto del IGN y OpenStreetMap; detalles aproximados. Metros desde el Ayuntamiento.
-import {lin,azar,dentroDe,conifera} from './piezas.js';
-import {taller,marco,MAPA,COL} from './taller.js';
+import {lin,azar,dentroDe,conifera} from '../base/piezas.js';
+import {taller,marco,MAPA,COL} from '../base/taller.js';
 export const NOMBRE='Parque del Peri';
 const PL=[[1113.6,-333.2],[1117,-330.6],[1131,-330.9],[1150,-333.5],[1183,-337.8],[1196,-339.4],[1243,-344.9],[1247.6,-346.2],[1214.4,-399.6],[1207.6,-396.2],[1190,-385.8],[1141.5,-356.6],[1115,-340.4]];
 // R: marco de la avenida del 8 de Marzo; u hacia el sureste y v hacia el sur, así que el parque queda en v negativa
