@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {crear,azar} from './mundo.js';
-import {U,cielo} from './materiales.js';
+import {U,cielo} from './base/materiales.js';
 import {Vida} from './vida.js';
 import * as Son from './sonido.js';
 import {PARADAS,ORDEN,FINAL} from './ruta.js';
@@ -24,7 +24,7 @@ function hora(i){S.hora=i;const [n,d,a,b,c,p,h1,h2,hp,no]=HORAS[i];$('bHora').fi
 const tam=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?82:70;cam.updateProjectionMatrix()};addEventListener('resize',tam);tam();hora(0);
 
 // --- carga con progreso real
-async function carga(){const r=await fetch('pueblo.json'),l=r.body.getReader(),q=[];let n=0;for(;;){const {done,value}=await l.read();if(done)break;q.push(value);n+=value.length;$('entrar').textContent=`Cargando el pueblo… ${(n/1e6).toFixed(1)} MB`}return JSON.parse(await new Blob(q).text())}
+async function carga(){const r=await fetch('datos/pueblo.json'),l=r.body.getReader(),q=[];let n=0;for(;;){const {done,value}=await l.read();if(done)break;q.push(value);n+=value.length;$('entrar').textContent=`Cargando el pueblo… ${(n/1e6).toFixed(1)} MB`}return JSON.parse(await new Blob(q).text())}
 
 function prepara(){
  // marcadores: un azulejo con una «i» junto a cada puerta y un aro tenue en el suelo

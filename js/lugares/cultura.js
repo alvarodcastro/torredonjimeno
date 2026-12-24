@@ -2,7 +2,7 @@
 // fuente de piedra, banderas, aparcamiento en batería, paso de cebra y farolas.
 // Planta según la ortofoto del IGN y las fachadas del Catastro; medidas aproximadas. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar,dentroDe,varas} from './piezas.js';
+import {lin,azar,dentroDe,varas} from '../base/piezas.js';
 // eje de la plaza: u a lo largo de las fachadas (0 en la esquina de Don Diego), v desde la fachada hacia la calzada
 const A=[-77.8,196.8],B=[-61.2,219.0],LE=Math.hypot(B[0]-A[0],B[1]-A[1]),E=[(B[0]-A[0])/LE,(B[1]-A[1])/LE],N=[E[1],-E[0]],RU=Math.atan2(E[1],E[0]);
 const P=(u,v)=>[A[0]+E[0]*u+N[0]*v,A[1]+E[1]*u+N[1]*v],UV=(x,y)=>[(x-A[0])*E[0]+(y-A[1])*E[1],(x-A[0])*N[0]+(y-A[1])*N[1]];

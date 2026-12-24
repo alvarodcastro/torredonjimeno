@@ -2,7 +2,7 @@
 // y la calle Puerta de Jaén, con acera de losa y bolardos de hierro.
 // Planta según la ortofoto del IGN y OpenStreetMap; medidas aproximadas. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar,dentroDe} from './piezas.js';
+import {lin,azar,dentroDe} from '../base/piezas.js';
 const C=[224,54.4],PLA=[[201.8,49.8],[213.1,48.9],[224.6,48.6],[244.6,49.5],[246.6,49.6],[246.6,65],[243.6,64.55],[202.1,55.05]];
 export const enPlaza=(x,y)=>x>196&&x<250&&y>47&&y<72;
 export const sinArbol=enPlaza;

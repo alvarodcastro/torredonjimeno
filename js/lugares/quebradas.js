@@ -2,7 +2,7 @@
 // calle Puente de Hierro con su acera de piedra y merendero, y la rotonda de abajo.
 // Planta según la ortofoto y el relieve del IGN; detalles según las notas y las fotos de un vecino. Medidas aproximadas. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar,dentroDe,banco,varas} from './piezas.js';
+import {lin,azar,dentroDe,banco,varas} from '../base/piezas.js';
 const ss=T.MathUtils.smoothstep;
 // --- pista: esquina norte, largo por el borde que da a la plazoleta y ancho hacia poniente
 const PN=[-189.6,146.4],PE=[.479,-.878],PA=[-.878,-.479],PL=33,PW=17,PZ=-9.85,pis=(u,v)=>[PN[0]+PE[0]*u+PA[0]*v,PN[1]+PE[1]*u+PA[1]*v],uv=(x,y)=>[(x-PN[0])*PE[0]+(y-PN[1])*PE[1],(x-PN[0])*PA[0]+(y-PN[1])*PA[1]];

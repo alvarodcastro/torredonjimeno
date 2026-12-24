@@ -2,7 +2,7 @@
 // dos paseos con seto en medio, zona infantil, dos pistas bajas y mucho árbol.
 // Planta y árboles según la ortofoto del IGN; medidas aproximadas. Metros desde el Ayuntamiento.
 import * as T from 'three';
-import {lin,azar,dentroDe,conifera,banco,varas} from './piezas.js';
+import {lin,azar,dentroDe,conifera,banco,varas} from '../base/piezas.js';
 export const NOMBRE='Parque del China';
 const NO=[559.7,261],NE=[647.3,254.5],SE=[645.8,223],SO=[558.4,229.4],VALLA=[NO,NE,SE,SO];
 // solo dos puertas: por Gabriel Celaya (poniente) y por su paralela, Rafael Alberti (levante)

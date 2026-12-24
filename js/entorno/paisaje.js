@@ -1,9 +1,9 @@
 // Calles y campo: pasos de peatones y líneas de carretera, señales, tendido eléctrico, tono real del terreno y matas secas.
 import * as T from 'three';
-import {CEBRAS,SENALES,TORRES} from './paisaje-datos.js';
-import {LADO,AN,AL,PALETA,CELDAS} from './tierra.js';
-import {lin,azar} from './piezas.js';
-import {pintura,agua} from './materiales.js';
+import {CEBRAS,SENALES,TORRES} from '../datos/paisaje-datos.js';
+import {LADO,AN,AL,PALETA,CELDAS} from '../datos/tierra.js';
+import {lin,azar} from '../base/piezas.js';
+import {pintura,agua} from '../base/materiales.js';
 // terreno de la antigua fábrica: OpenStreetMap lo marca como parque, pero en la ortofoto es un descampado
 export const esDescampado=p=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return Math.hypot(x-1368,y+734)<130};
 // polígono industrial: calles con acera aunque las naves queden lejos
