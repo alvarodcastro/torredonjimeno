@@ -16,20 +16,42 @@ Torredonjimeno en 3D es un paseo en primera persona por el pueblo: sus calles co
 
 Las imágenes de esta página son capturas del propio juego.
 
+> **Es un proyecto lúdico y no oficial.** Parte de datos públicos, pero no todo lo que se ve es fiel al pueblo de hoy: hay fachadas, locales, medidas y recorridos aproximados. No sirve para orientarse, medir ni hacer trámites.
+
+## De qué va
+
+No hay enemigos, ni reloj, ni forma de perder. El objetivo es pasear y descubrir el pueblo a tu ritmo. Si quieres una meta, sigue la ruta de monumentos y reúne las 21 piezas del tesoro visigodo: con ellas se completa su historia.
+
+La primera vez que entras sale un **tutorial** de seis pasos, con los controles de ordenador o los de móvil según dónde juegues. Se salta en cualquier momento con «Saltar tutorial» o con `Esc`, y se vuelve a abrir desde el menú.
+
 ## Qué puedes hacer
 
 - **Andar por el pueblo** a pie de calle, con el nombre de cada calle en pantalla.
-- **Seguir la ruta de monumentos**: 17 paradas, cada una con su historia.
+- **Seguir la ruta de monumentos**: 21 paradas, cada una con su historia y con un capítulo de la del tesoro visigodo.
 - **Buscar el tesoro visigodo**: en cada parada hay una pieza, en recuerdo del que apareció en el término en 1926.
+- **Vivir las fiestas y el mercadillo**, en sus fechas o cualquier día desde Opciones.
 - **Verlo desde el aire**, volando sobre los tejados.
 - **Cambiar la hora**: mañana, tarde o noche, con las farolas encendidas.
-- **Saltar a cualquier sitio** desde el plano, tocando un punto o eligiendo una calle.
+- **Saltar setos, bancos y muretes** para acortar camino.
+- **Ir a cualquier sitio** desde el plano, tocando un punto o eligiendo una calle.
 
 | De día | De noche |
 |:---:|:---:|
-| ![Plaza del Ayuntamiento de día, con sus palmeras](docs/capturas/ayuntamiento-dia.jpg) | ![Plaza del Ayuntamiento de noche, con la galería y las farolas encendidas](docs/capturas/ayuntamiento-noche.jpg) |
+| ![Plaza del Ayuntamiento de día, con su fuente, su murete y sus palmeras](docs/capturas/ayuntamiento-dia.jpg) | ![Plaza del Ayuntamiento de noche, con las farolas y la galería encendidas](docs/capturas/ayuntamiento-noche.jpg) |
 | **Una historia en cada parada** | **El plano, para ir a cualquier punto** |
 | ![Ficha del Convento de la Victoria dentro del juego](docs/capturas/ficha-monumento.jpg) | ![Plano del pueblo con las paradas de la ruta numeradas](docs/capturas/plano.jpg) |
+
+## Fiestas y mercadillo
+
+| Qué | Cuándo sale solo | Qué se ve |
+|---|---|---|
+| Navidad y Reyes | Del 28 de noviembre al 6 de enero | Alumbrado, árbol y tren |
+| San Antón | Del 16 al 18 de enero | El chisco, junto al puente |
+| Viernes de Dolores | Ese día | La procesión de la Virgen de los Dolores, andando y con banda |
+| Viernes Santo | Ese día | Las «corrías» de la Virgen de los Dolores, sin banda |
+| Mercadillo del parque | Los domingos, de 9 a 14 h | Los puestos, sobre todo de ropa |
+
+Se usa la fecha de tu dispositivo. En «Opciones» puedes elegir cualquiera otro día y pulsar el botón que te lleva hasta ella. Las luces, parte del recorrido de la procesión y la colocación de los puestos son aproximados.
 
 ## Para qué sirve
 
@@ -61,15 +83,21 @@ Las imágenes de esta página son capturas del propio juego.
 | 4 | Puente de San Sebastián | Siglo XVI, Renacimiento |
 | 5 | Fuente de Afuera | Al pie del Calvario |
 | 6 | Calvario y ermita de San Cristóbal | Cerro del vía crucis |
-| 7 | Parque de las Quebradas | Resto de la muralla medieval |
-| 8 | Convento de la Victoria | Siglo XVII |
-| 9 | Iglesia de Santa María | Hacia 1509, gótico final |
-| 10 | Convento de la Piedad | Hacia 1540, gótico y renacentista |
-| 11 | Teatro Municipal | Siglo XXI |
-| 12 | Parque municipal | Jardín hecho entre vecinos |
-| 13 | Mercado de Abastos | La despensa del pueblo |
-| 14 | Ermita de San Cosme y San Damián | 1584, Renacimiento |
-| 15 | Ermita de Consolación | Siglos XV a XVII, gótico y barroco |
+| 7 | Pilar de Martingordo | De 1490, rehecho en 1791 |
+| 8 | Parque de las Quebradas | Resto de la muralla medieval |
+| 9 | Pilar de San Roque | Antiguo abrevadero |
+| 10 | Convento de la Victoria | Siglo XVII |
+| 11 | Casa de los Balcones | Principios del siglo XX, veintiocho balcones |
+| 12 | Iglesia de Santa María | Hacia 1509, gótico final |
+| 13 | Estatua de doña Egisipa | Bronce, 2023 |
+| 14 | Convento de la Piedad | Hacia 1540, gótico y renacentista |
+| 15 | Teatro Municipal | Siglo XXI |
+| 16 | San José de la Montaña, el Asilo | Iglesia de 1930 |
+| 17 | Parque municipal | Jardín hecho entre vecinos |
+| 18 | Mercado de Abastos | La despensa del pueblo |
+| 19 | Antigua estación del Tren del Aceite | 1893, almacén de mercancías |
+| 20 | Ermita de San Cosme y San Damián | 1584, Renacimiento |
+| 21 | Ermita de Consolación | Siglos XV a XVII, gótico y barroco |
 
 ## Cómo se maneja
 
@@ -85,9 +113,18 @@ Las imágenes de esta página son capturas del propio juego.
 | Mañana, tarde y noche | `T` | Menú |
 | Sonido | `K` | Menú |
 | Opciones | `O` | Menú |
+| Subir y bajar en la vista aérea | `Espacio` y `C` | Botones «Subir» y «Bajar» |
 | Ayuda | `H` | Menú |
+| Tutorial | Menú | Menú |
 
-Si va lento, abre «Opciones» y pulsa «Más fluido».
+### Opciones
+
+- **Más fluido** o **Recomendado**: dos ajustes rápidos. Si va lento, empieza por «Más fluido».
+- **Personas, pájaros, sombras y luz de las farolas**: se ponen o se quitan por separado. Las personas vienen quitadas.
+- **Definición** de la imagen e **imágenes por segundo** en pantalla.
+- **Mercadillo** y **fiestas**: según la fecha, siempre o nunca.
+
+Todo se guarda en tu navegador.
 
 ## Hecho con datos públicos
 
@@ -117,10 +154,13 @@ El resultado son más de 11.000 volúmenes de edificios, más de 200 calles y ca
 
 ### Qué es fiel y qué es aproximado
 
+El propósito del juego es entretener, no documentar el estado actual del pueblo. Los datos tienen su fecha, las calles cambian y muchos detalles están interpretados.
+
 - **Sale de los datos:** la planta de los edificios, el relieve, el trazado de las calles y la mayor parte del arbolado. En algunos puntos se ha ajustado para que encaje.
 - **Dibujado a partir de una referencia:** los monumentos y unas 3.960 fachadas, hasta unos 700 m del Ayuntamiento. Se parecen a las reales, pero no son una copia exacta.
 - **Generado por reglas:** el resto de fachadas. Son verosímiles según la época, el uso y los pisos de cada casa, pero no son las reales.
 - **Completado a mano:** algunos detalles de plazas y parques, como bancos, escaleras o jardineras, se ajustaron con indicaciones e imágenes de referencia aportadas por un vecino. Esas imágenes solo orientaron el dibujo y no están en el juego.
+- **A ojo:** alturas, colores y objetos de los que no hay dato público, además de buena parte de la ambientación de las fiestas.
 
 El juego no usa cookies ni recoge datos. Tu avance se guarda solo en tu navegador.
 
@@ -156,7 +196,7 @@ Después, abre http://localhost:8000. Usa rutas relativas, así que funciona en 
 - **Edificios:** Dirección General del Catastro. Datos transformados.
 - **Calles, nombres y monumentos:** © colaboradores de OpenStreetMap, ODbL, vía Overture Maps. `datos/pueblo.json` contiene datos derivados de OpenStreetMap y se ofrece bajo la misma licencia ODbL 1.0.
 - **Locales con rótulo:** Overture Maps Foundation, overturemaps.org, versión 2026-12-16.0, con datos de Meta y Microsoft (CDLA-Permissive-2.0) y Foursquare (Copyright 2024 Foursquare Labs, Inc., Apache-2.0; datos seleccionados y modificados), contrastados con directorios públicos. Las marcas pertenecen a sus dueños y el juego no tiene relación con ellas.
-- **Historia:** textos propios a partir de lo que publican el Ayuntamiento (tosiria.com) y Jaén Paraíso Interior.
+- **Historia:** textos propios a partir de lo que publican el Ayuntamiento (tosiria.com) y Jaén Paraíso Interior, y de prensa y enciclopedias de consulta libre para el tesoro visigodo y las fiestas; también El blog de Cassia, para San José de la Montaña, y viasverdes.com, para la estación. La forma del paso de la Virgen de los Dolores, de grabaciones públicas de su procesión.
 - **three.js:** MIT (`lib/three/LICENCIA-three.txt`).
 - **Tipografías Alegreya y Alegreya Sans:** SIL Open Font License (`fuentes/`).
 

@@ -72,7 +72,7 @@ export function levanta({escena,trozo,caja,alto,muroSeg,detalle,movil}){
  {const [x,y]=[377.4,-159.6],g=alto(x,-y),AM=lin(.95,.72,.08);for(let i=0;i<4;i++)c0(x,y,0,1.28,.24,.1,AM,i*Math.PI/4,g);for(let i=0;i<4;i++){c0(x,y,1.28,1.36,.27,.112,AM,i*Math.PI/4,g);c0(x,y,1.36,1.44,.19,.08,AM,i*Math.PI/4,g)}c0(x+.2,y,1.05,1.09,.06,.12,NG,0,g);muroSeg([x-.15,y],[x+.15,y])}
  {const [x,y]=[378.2,-166.4];c0(x,y,-.1,1.75,.62,.24,lin(.86,.84,.79),.03);c0(x,y,1.75,1.85,.68,.3,lin(.74,.72,.67),.03);c0(x,y,1.2,1.5,.36,.25,lin(.42,.30,.22),.03);muroSeg([x-.6,y],[x+.6,y])}
 }
-export function arbolado({planta,une,cil,cj,bola,mH,luzFarola,Ne,alto,movil,cMu}){
+export function arbolado({mas,planta,une,cil,cj,bola,mH,luzFarola,Ne,alto,movil,cMu}){
  const fila=L=>L.map(([x,y,s=1])=>[x,alto(x,-y)-.03,-y,x*3.7+y,s]),fija=(x,y,r)=>cMu.pon(x,y,x,y,[x-r,y,x+r,y]);
  // plátano podado: tronco claro, brazos nudosos casi horizontales y hoja nueva en las puntas
  {const TA=lin(.74,.71,.60),TB=lin(.62,.60,.48),H1=lin(.34,.48,.15),H2=lin(.42,.56,.19),H3=lin(.28,.41,.13),q=[cil(.17,.25,2.9,0,1.4,0,TA,8),cil(.21,.2,.5,0,2.9,0,TB,8)],n=[];
@@ -85,5 +85,5 @@ export function arbolado({planta,une,cil,cj,bola,mH,luzFarola,Ne,alto,movil,cMu}
  // macetones con arbusto
  {const M=lin(.45,.32,.25),V=lin(.42,.55,.17);planta(une([cil(.33,.28,.6,0,.3,0,M,10),cil(.35,.35,.06,0,.6,0,M,10),bola(.48,0,.92,0,V,1,.75),bola(.3,.25,.85,.15,lin(.50,.62,.22),1,.8)]),fila(MACETAS),mH,true,{max:movil?80:180})}
  // farolas de forja de dos faroles
- const L=FAROLAS.map(([x,y])=>{fija(x,y,.1);return[x,alto(x,-y),-y,0,1]});planta(une([cil(.1,.2,.9,0,.45,0,Ne,8),cil(.05,.08,3,0,2.3,0,Ne,8),cj(1.15,.05,.05,0,3.35,0,Ne),cj(.7,.04,.04,0,3.12,0,Ne),cil(.02,.05,.3,0,3.9,0,Ne,5),...[-.55,.55].flatMap(x=>[cil(.17,.1,.42,x,3.66,0,[.92,.88,.76],4),cil(.03,.22,.16,x,3.95,0,Ne,4),cil(.09,.05,.08,x,3.42,0,Ne,4)])]),L,luzFarola(),true,{max:movil?170:330});return L
+ const L=[...FAROLAS,...mas.FAROLAS].map(([x,y])=>{fija(x,y,.1);return[x,alto(x,-y),-y,0,1]});planta(une([cil(.1,.2,.9,0,.45,0,Ne,8),cil(.05,.08,3,0,2.3,0,Ne,8),cj(1.15,.05,.05,0,3.35,0,Ne),cj(.7,.04,.04,0,3.12,0,Ne),cil(.02,.05,.3,0,3.9,0,Ne,5),...[-.55,.55].flatMap(x=>[cil(.17,.1,.42,x,3.66,0,[.92,.88,.76],4),cil(.03,.22,.16,x,3.95,0,Ne,4),cil(.09,.05,.08,x,3.42,0,Ne,4)])]),L,luzFarola(),true,{max:movil?170:330});return L
 }

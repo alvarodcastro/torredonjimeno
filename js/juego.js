@@ -2,8 +2,10 @@ import * as T from 'three';
 import {crear,azar} from './mundo.js';
 import {U,cielo} from './base/materiales.js';
 import {Vida} from './vida.js';
+import {CENTRO,abierto,enRecinto} from './lugares/mercadillo.js';
+import {FIESTAS,CHISCO,cual,fuego,anda,empieza} from './lugares/fiestas.js';
 import * as Son from './sonido.js';
-import {PARADAS,ORDEN,FINAL} from './ruta.js';
+import {PARADAS,ORDEN,TESORO,FINAL,MURALLA} from './ruta.js';
 const $=i=>document.getElementById(i),movil=matchMedia('(pointer:coarse)').matches;
 const PIEZAS=PARADAS,LUGARES=ORDEN.map(i=>PARADAS[i].slice(0,3));
 const HORAS=[['Mañana',[-.5,.62,.45],0x2f6fc4,0xc3dcee,0xfff0d8,2.9,0xcfe2f5,0x8a7a62,1.15,0],['Tarde',[-.86,.26,-.32],0x466fae,0xf3c795,0xffb670,2.9,0xc6cfe8,0x8f7358,1.05,0],['Noche',[.4,.6,-.4],0x060c1e,0x1a2745,0x8fa6e0,.6,0x6f86bd,0x3a3440,1.45,1]];
@@ -11,7 +13,7 @@ const guarda=(k,v)=>{try{localStorage.setItem('tdj_'+k,JSON.stringify(v))}catch{
 
 const R=new T.WebGLRenderer({canvas:$('gl'),antialias:!movil,powerPreference:'high-performance'});
 // opciones que elige quien juega; de serie todo encendido salvo las personas y el contador de imágenes
-const OP={personas:0,pajaros:1,sombras:1,luces:1,fps:0,nitidez:'auto',...lee('opciones2')};
+const OP={personas:0,pajaros:1,sombras:1,luces:1,fps:0,nitidez:'auto',mercadillo:'auto',fiesta:'auto',...lee('opciones2')};
 const PRM=Math.min(devicePixelRatio,movil?1.5:2);let pr=PRM;R.setPixelRatio(pr);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
 const E=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.12,26000);cam.rotation.order='YXZ';E.fog=new T.Fog(0xc3dcee,300,15000);
 const sol=new T.DirectionalLight(),hem=new T.HemisphereLight(),mC=cielo(),cie=new T.Mesh(new T.SphereGeometry(10,48,24),mC);cie.frustumCulled=false;cie.renderOrder=9; // el cielo se pinta al final: solo donde no hay nada delante
@@ -19,6 +21,7 @@ const sol=new T.DirectionalLight(),hem=new T.HemisphereLight(),mC=cielo(),cie=ne
 sol.castShadow=true;sol.shadow.mapSize.set(movil?1024:2048,movil?1024:2048);sol.shadow.bias=-.0004;sol.shadow.normalBias=.08;E.add(sol,sol.target,hem,cie);
 const luces=[...Array(movil?2:5)].map(()=>{const l=new T.PointLight(0xffb469,0,26,1.5);E.add(l);return l});
 const S={x:32,y:14,z:0,vy:0,yaw:1.9,pit:.06,vuelo:false,hora:0,t:0,jugando:false},tecla={};let W,vida,sombra=null,hechas=new Set(lee('piezas')||[]),joyas=[],mapaBase,mE=.5;
+const muros=new Set(); // avisos de la muralla ya enseñados
 const aviso=(t,s=4)=>{$('aviso').textContent=t;clearTimeout(aviso.t);aviso.t=setTimeout(()=>$('aviso').textContent='',s*1000)};
 function hora(i){S.hora=i;const [n,d,a,b,c,p,h1,h2,hp,no]=HORAS[i];$('bHora').firstChild.data=HORAS[(i+1)%3][0]+' ';mC.uniforms.a.value.set(a);mC.uniforms.b.value.set(b);mC.uniforms.cs.value.set(c);S.sol=new T.Vector3(...d).normalize();mC.uniforms.s.value.copy(S.sol);E.fog.color.set(b);sol.color.set(c);sol.intensity=p;hem.color.set(h1);hem.groundColor.set(h2);hem.intensity=hp;U.noche.value=no;luces.forEach(l=>{l.intensity=60;l.visible=!!no&&!!OP.luces});S.luzT=-9;sombra=null}
 const tam=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?82:70;cam.updateProjectionMatrix()};addEventListener('resize',tam);tam();hora(0);
@@ -38,12 +41,22 @@ const marca=()=>{$('cuenta').textContent=`Tesoro: ${hechas.size} de ${PIEZAS.len
 function dibujaMapa(){const [X0,X1,Y0,Y1]=W.ext,c=document.createElement('canvas'),k=mE;c.width=(X1-X0)*k;c.height=(Y1-Y0)*k;const g=c.getContext('2d');g.fillStyle='#c9cda0';g.fillRect(0,0,c.width,c.height);const pt=(p,i)=>g[i?'lineTo':'moveTo']((p[0]-X0)*k,(Y1-p[1])*k),C={...W.COL,park:'#9db873'};for(const a of W.areas){g.fillStyle=C[a.k];g.beginPath();a.p.forEach(pt);g.fill()}g.lineCap=g.lineJoin='round';for(const [f,e] of[['#9a9a8c',2.4],['#fff',0]])for(const c of W.calles){g.strokeStyle=c.cl===3?'#d8cba2':f;g.lineWidth=(c.w+e)*k;g.beginPath();c.p.forEach(pt);g.stroke()}for(const b of W.ed){g.fillStyle=b.ty&&b.ty!=='nave'?'#17469e':'#c9846a';g.beginPath();for(const q of b.R){q.forEach(pt);g.closePath()}g.fill('evenodd')}return c}
 
 // --- entrada
-const capas=['plano','ayuda','ficha','ruta','creditos','opciones'],abierta=()=>capas.some(c=>!$(c).hidden);
-const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c).hidden=false;($(c).querySelector('textarea')||$(c).querySelector('button')).focus();if(c==='plano')plano()},cierra=()=>capas.forEach(c=>$(c).hidden=true);
+const capas=['plano','ayuda','ficha','ruta','creditos','opciones','guia'],abierta=()=>capas.some(c=>!$(c).hidden);
+const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c).hidden=false;($(c).querySelector('textarea')||$(c).querySelector('button')).focus();if(c==='plano')plano()},cierra=()=>{const g=!$('guia').hidden;capas.forEach(c=>$(c).hidden=true);if(g)trasGuia()};
 document.querySelectorAll('.cerrar').forEach(b=>b.addEventListener('click',cierra));
 const atrapa=()=>{if(!movil)try{$('gl').requestPointerLock?.()?.catch?.(()=>{})}catch{}};
-function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7)}
-$('entrar').addEventListener('click',()=>{entra();atrapa();Son.enciende()});
+function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;if(lee('guia'))saluda();else guia(0)}
+function saluda(){aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(!mercado.hay&&fiesta.hay&&OP.fiesta==='auto')setTimeout(()=>aviso(FIESTAS[fiesta.hay].aviso,7),7200);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en la explanada del parque`,7),7200)}
+$('entrar').addEventListener('click',()=>{entra();if(!abierta())atrapa();Son.enciende()});
+// tutorial: sale la primera vez que se entra; se salta con un botón o con Esc, y se vuelve a abrir desde el menú o la ayuda
+document.body.classList.toggle('movil',movil);
+const PAS=[...$('gPasos').children];let nG=0,priG=false;$('gPuntos').append(...PAS.map(()=>document.createElement('i')));
+function verG(n){nG=n;PAS.forEach((a,i)=>a.classList.toggle('ve',i===n));PAS.forEach(a=>a.querySelector('h2').removeAttribute('id'));PAS[n].querySelector('h2').id='gTit';[...$('gPuntos').children].forEach((a,i)=>a.classList.toggle('ve',i===n));$('gPasos').scrollTop=0;$('gNum').textContent=`Paso ${n+1} de ${PAS.length}`;$('gAtras').disabled=!n;$('gSigue').textContent=n===PAS.length-1?'Empezar':'Siguiente';$('gSalta').hidden=n===PAS.length-1}
+function guia(n=0){priG=!lee('guia');cierra();verG(n);abre('guia');$('gSigue').focus()}
+function trasGuia(){guarda('guia',1);if(priG){priG=false;saluda()}}
+$('gSalta').addEventListener('click',()=>{cierra();atrapa()});$('gAtras').addEventListener('click',()=>{verG(nG-1);if(!nG)$('gSigue').focus()});$('gSigue').addEventListener('click',()=>{if(nG<PAS.length-1)verG(nG+1);else{cierra();atrapa()}});
+$('guia').addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&PAS[nG+d]){e.preventDefault();verG(nG+d)}});
+$('gCred').addEventListener('click',()=>{cierra();abre('creditos')});for(const b of['bGuia','bGuia2'])$(b).addEventListener('click',()=>guia(0));
 document.addEventListener('pointerdown',()=>{if(S.jugando)Son.enciende()});
 const sonido=m=>$('bSon').firstChild.data=m?'Activar sonido ':'Silenciar ';sonido(Son.callado());
 for(const b of['bCred','bCred2'])$(b).addEventListener('click',()=>abre('creditos'));
@@ -73,29 +86,45 @@ $('ir').addEventListener('change',e=>{const v=e.target.value,i=+v.slice(1);if(!v
 const cm=$('mini').getContext('2d');
 function mini(){const g=cm,[X0,,,Y1]=W.ext,z=1.5;g.save();g.fillStyle='#c9cda0';g.fillRect(0,0,340,340);g.translate(170,170);g.rotate(S.yaw);g.scale(z/mE*1,z/mE*1);const a=(S.x-X0)*mE,b=(Y1-S.y)*mE,r=125*mE/ .75;g.drawImage(mapaBase,a-r,b-r,2*r,2*r,-r,-r,2*r,2*r);g.restore();const sg=sigue();for(const j of joyas){if(hechas.has(j.i))continue;let dx=(j.x-S.x)*z,dy=-(j.y-S.y)*z,c=Math.cos(S.yaw),s=Math.sin(S.yaw),X=dx*c-dy*s,Y=dx*s+dy*c,l=Math.hypot(X,Y);if(l>152){X*=152/l;Y*=152/l}g.fillStyle='#e9b020';g.strokeStyle='#0d2760';g.lineWidth=3;g.beginPath();g.arc(170+X,170+Y,j===sg?13:l>152?5:8,0,7);g.fill();g.stroke()}g.fillStyle='#d3202a';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(170,154);g.lineTo(181,183);g.lineTo(170,177);g.lineTo(159,183);g.closePath();g.fill();g.stroke()}
 
+// cada pieza cuenta el siguiente capítulo del tesoro: manda el orden en que se han encontrado
+const capitulo=i=>{const n=[...hechas].indexOf(i);return n<0||!TESORO[n]?null:[n+1,...TESORO[n]]};
+function cuento(id,i){const c=capitulo(i),e=$(id);e.hidden=!c;if(c){e.firstElementChild.textContent=`Pieza ${c[0]} de ${PIEZAS.length}. ${c[1]}`;e.lastElementChild.textContent=c[2]}}
 // siguiente parada sin visitar, en el orden del recorrido
 const sigue=()=>{const i=ORDEN.find(i=>!hechas.has(i));return i==null?null:joyas.find(j=>j.i===i)},lejos=j=>Math.round(Math.hypot(j.x-S.x,j.y-S.y));
-function ficha(i,nueva){const [n,,,ep,tx]=PARADAS[i],s=sigue();cierra();$('fNum').textContent=`Parada ${ORDEN.indexOf(i)+1} de ${ORDEN.length}`;$('fTit').textContent=n;$('fEp').textContent=ep;$('fTx').textContent=tx;$('fSig').textContent=s?(nueva?'Has encontrado una pieza del tesoro. ':'')+`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:'¡Tesoro completo! '+FINAL;$('fSeguir').textContent=s?'Seguir la ruta':'Volver al pueblo';abre('ficha')}
+function ficha(i,nueva){const [n,,,ep,tx]=PARADAS[i],s=sigue();cierra();$('fNum').textContent=`Parada ${ORDEN.indexOf(i)+1} de ${ORDEN.length}`;$('fTit').textContent=n;$('fEp').textContent=ep;$('fTx').textContent=tx;cuento('fTes',i);$('fSig').textContent=s?`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:FINAL;$('fSeguir').textContent=s?'Seguir la ruta':'Volver al pueblo';abre('ficha')}
 function recoge(j){hechas.add(j.i);guarda('piezas',[...hechas]);marca();Son.campana(hechas.size===PIEZAS.length?294:440);if(hechas.size===PIEZAS.length)ficha(j.i,true)}
 // información al acercarse a un marcador: aparece sin parar el juego y se va al alejarse
 let cerca=null;const irA=i=>{const j=joyas.find(j=>j.i===i);let m=-1,b=0;for(let k=0;k<16;k++){const a=k*.3927;let d=0;while(d<9&&!W.dentro(j.x+Math.cos(a)*(d+.5),j.y+Math.sin(a)*(d+.5),.5))d+=.5;if(d>m){m=d;b=a}}const r=Math.min(3,m-.3);viaja(j.x,j.y);[S.x,S.y]=W.choca(j.x+Math.cos(b)*r,j.y+Math.sin(b)*r,.4);S.z=W.alto(S.x,-S.y);S.yaw=Math.atan2(S.x-j.x,j.y-S.y)};
-function informa(){let j=null;if(!S.vuelo)for(const k of joyas)if(lejosR(k)<(k===cerca?6.5:4.2)&&(!j||lejosR(k)<lejosR(j)))j=k;if(j===cerca)return;cerca=j;$('info').hidden=!j;if(!j)return;const nueva=!hechas.has(j.i);if(nueva)recoge(j);const [n,,,ep,tx]=PARADAS[j.i],s=sigue();$('iTit').textContent=n;$('iEp').textContent=ep;$('iTx').textContent=tx;$('iSig').textContent=(nueva?'Pieza del tesoro encontrada. ':'')+(s?`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:'')}
+function informa(){let j=null;if(!S.vuelo)for(const k of joyas)if(lejosR(k)<(k===cerca?6.5:4.2)&&(!j||lejosR(k)<lejosR(j)))j=k;if(j===cerca)return;cerca=j;$('info').hidden=!j;if(!j)return;const nueva=!hechas.has(j.i);if(nueva)recoge(j);const [n,,,ep,tx]=PARADAS[j.i],s=sigue();$('iTit').textContent=n;$('iEp').textContent=ep;$('iTx').textContent=tx;cuento('iTes',j.i);$('iTes').classList.toggle('nueva',nueva);$('iSig').textContent=s?`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:''}
 const lejosR=j=>Math.hypot(j.x-S.x,j.y-S.y);
-function ruta(){$('paradas').replaceChildren(...ORDEN.map(i=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small'),d=document.createElement('div'),h=hechas.has(i),j=joyas.find(j=>j.i===i);b.textContent=PARADAS[i][0];s.textContent=h?PARADAS[i][3]:`Sin visitar, a ${lejos(j)} m`;const bt=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('aria-label',t+': '+PARADAS[i][0]);x.addEventListener('click',f);d.append(x)};if(h)bt('Leer',()=>ficha(i));bt('Ir',()=>irA(i));li.className=h?'vista':'';li.append(b,s,d);return li}));abre('ruta')}
+function ruta(){$('paradas').replaceChildren(...ORDEN.map(i=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small'),d=document.createElement('div'),h=hechas.has(i),j=joyas.find(j=>j.i===i);b.textContent=PARADAS[i][0];s.textContent=h?PARADAS[i][3]:`Sin visitar, a ${lejos(j)} m`;const bt=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('aria-label',t+': '+PARADAS[i][0]);x.addEventListener('click',f);d.append(x)};if(h)bt('Leer',()=>ficha(i));bt('Ir',()=>irA(i));li.className=h?'vista':'';li.append(b,s,d);return li}));
+ const T0=[...hechas].map(capitulo).filter(Boolean);$('relato').replaceChildren(...T0.map(([,t,x])=>{const li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');b.textContent=t;p.textContent=x;li.append(b,p);return li}));$('faltan').textContent=!T0.length?'Encuentra la primera pieza y empieza la historia.':T0.length<PIEZAS.length?`La historia sigue en la próxima pieza. Te ${PIEZAS.length-T0.length===1?'falta una':'faltan '+(PIEZAS.length-T0.length)}.`:'Has reunido todas las piezas.';abre('ruta')}
 
 // --- opciones: se guardan en este navegador
 function opciones(){guarda('opciones2',OP);if(vida){vida.personas(!!OP.personas);vida.pajaros(!!OP.pajaros)}sol.castShadow=!!OP.sombras;luces.forEach(l=>l.visible=!!U.noche.value&&!!OP.luces);S.luzT=-9;sombra=null;$('fps').hidden=!OP.fps;const v=OP.nitidez==='baja'?Math.min(PRM,.8):OP.nitidez==='alta'?PRM:pr;if(v!==pr){pr=v;R.setPixelRatio(pr)}
- for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).checked=!!OP[k];$('o_nitidez').value=OP.nitidez}
+ for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).checked=!!OP[k];$('o_nitidez').value=OP.nitidez;$('o_mercadillo').value=OP.mercadillo;$('o_fiesta').value=OP.fiesta;mercado();fiesta()}
+// mercadillo del parque: los domingos de 9 a 14 h por el reloj del aparato, o cuando se pida en las opciones
+function mercado(){if(!W)return;const si=OP.mercadillo==='si'||(OP.mercadillo==='auto'&&abierto());$('irMerca').hidden=!si;if(si===mercado.hay)return;mercado.hay=si;W.mercadillo(si);if(S.jugando&&!S.vuelo&&enRecinto(S.x,S.y))viaja(CENTRO[0],CENTRO[1]); // que nadie se quede dentro de un puesto
+ dibuja.t=-9;sombra=null;if(si&&S.jugando&&OP.mercadillo==='auto')aviso('Es domingo: hay mercadillo en la explanada del parque',7)}
+// fiestas: la que toque por la fecha, la que se elija en las opciones o ninguna
+function fiesta(){if(!W)return;const q=OP.fiesta==='auto'?cual():OP.fiesta==='no'?null:OP.fiesta;$('irFiesta').hidden=!q;if(q===fiesta.hay)return;fiesta.hay=q;W.fiesta(q);dibuja.t=-9;sombra=null}
+setInterval(()=>{mercado();fiesta()},30000);
+$('o_fiesta').addEventListener('change',e=>{OP.fiesta=e.target.value;opciones()});
+$('irFiesta').addEventListener('click',()=>{empieza();const [x,y,a,b]=FIESTAS[fiesta.hay].ir;viaja(x,y);S.yaw=Math.atan2(-a,b);S.pit=.12;hora(2)});
+$('o_mercadillo').addEventListener('change',e=>{OP.mercadillo=e.target.value;opciones()});
+$('irMerca').addEventListener('click',()=>{viaja(CENTRO[0],CENTRO[1]);S.yaw=Math.atan2(-CENTRO[2],CENTRO[3])});
 for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).addEventListener('change',e=>{OP[k]=+e.target.checked;opciones()});$('o_nitidez').addEventListener('change',e=>{OP.nitidez=e.target.value;opciones()});
 $('oRapido').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:0,sombras:0,luces:0,nitidez:'baja'});opciones()});$('oBonito').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:1,sombras:1,luces:1,nitidez:'auto'});opciones()});
 
 // --- bucle
-let ult=performance.now(),cua=0,camina=0;
+let proce=null,ult=performance.now(),cua=0,camina=0;
 function mueve(dt){const f=(tecla.KeyW||tecla.ArrowUp||0)-(tecla.KeyS||tecla.ArrowDown||0)-joy.y,l=(tecla.KeyD||0)-(tecla.KeyA||0)+joy.x;S.yaw+=((tecla.ArrowLeft||0)-(tecla.ArrowRight||0))*1.9*dt;
  const m=Math.hypot(f,l),k=m>1?1/m:1,cor=tecla.ShiftLeft||tecla.ShiftRight||(m>.97&&(joy.x||joy.y)),v=S.vuelo?(cor?150:55):(cor?8.5:3.6),sn=Math.sin(S.yaw),cs=Math.cos(S.yaw),dx=(-sn*f+cs*l)*k*v*dt,dy=(cs*f+sn*l)*k*v*dt,[X0,X1,Y0,Y1]=W.ext;
  if(S.vuelo){S.x+=dx;S.y+=dy;S.z+=((tecla.Space||0)-(tecla.KeyC||0))*45*dt;S.z=Math.max(S.z,W.alto(S.x,-S.y)+16);S.z=Math.min(S.z,900)}
  else{const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.25));for(let i=0;i<n;i++){const [a,b]=W.choca(S.x+dx/n,S.y+dy/n,.36,S.z);if(W.dentro(a,b)&&!W.dentro(S.x,S.y))break;S.x=a;S.y=b}const g=W.apoyo(S.x,S.y,S.z);if(tecla.Space&&S.z<=g+.02)S.vy=5.4;S.vy-=12*dt;S.z+=S.vy*dt;if(S.z<g||(S.vy<=0&&S.z-g<.25)){S.z=g;S.vy=0}const c0=Math.floor(camina);camina+=Math.hypot(dx,dy)/(cor?1.3:.8);if(m>.1&&Math.floor(camina)!==c0&&S.vy===0)Son.pisa()}
  S.x=Math.max(X0+30,Math.min(X1-30,S.x));S.y=Math.max(Y0+30,Math.min(Y1-30,S.y))}
+// el paso no atraviesa a quien juega: lo aparta a un lado
+function aparta(p){if(S.vuelo||!p.fuera)return;const c=Math.cos(p.ang),s=Math.sin(p.ang),x=S.x-p.x,y=S.y-p.y,u=x*c+y*s,v=y*c-x*s;if(Math.abs(u)>3.4||Math.abs(v)>1.45)return;const w=(v<0?-1:1)*1.45,[a,b]=W.choca(p.x+c*u-s*w,p.y+s*u+c*w,.36,S.z);if(!W.dentro(a,b)){S.x=a;S.y=b}}
 function dibuja(){const s=S.vuelo?Math.min(420,120+(S.z-W.alto(S.x,-S.y))*1.6):95,c=sol.shadow.camera;if(c.right!==s){c.left=c.bottom=-s;c.right=c.top=s;c.near=1;c.far=1400;c.updateProjectionMatrix()}
  const q=2*s/sol.shadow.mapSize.x*8,ad=S.vuelo?s*.5:30,fx=Math.round((S.x-Math.sin(S.yaw)*ad)/q)*q,fy=Math.round((S.y+Math.cos(S.yaw)*ad)/q)*q;
  // las sombras solo se recalculan al alejarse un poco: es lo mismo a la vista y ahorra dibujar el pueblo dos veces
@@ -107,9 +136,10 @@ function dibuja(){const s=S.vuelo?Math.min(420,120+(S.z-W.alto(S.x,-S.y))*1.6):9
 // si el aparato va justo, baja la definición poco a poco; si va sobrado, la recupera
 let fN=0,fT=0,fE=0;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=dt;if(++fN<50)return;const m=fT/fN;fN=fT=0;if(OP.fps)$('fps').textContent=`${Math.round(1/m)} imágenes por segundo, definición ${Math.round(pr/PRM*100)} %`;if(OP.nitidez!=='auto')return;if(fE>0){fE--;return}const v=m>.030?Math.max(.7,pr-.25):m>.0215?Math.max(Math.min(1,PRM),pr-.2):m<.0185&&pr<PRM?Math.min(PRM,pr+.1):pr;if(Math.abs(v-pr)>.01){fE=v>pr?6:1;pr=v;R.setPixelRatio(pr)}}
 function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiempo.value=S.t;dibuja.dt=dt;fluye(dt);if(S.jugando&&!abierta())mueve(dt);
+ proce=anda(dt,S.t);if(proce&&S.jugando)aparta(proce);
  for(const j of joyas){const h=hechas.has(j.i);j.p.rotation.y=Math.atan2(S.x-j.x,j.y-S.y);j.a.material.opacity=h?.3:.5+.2*Math.sin(S.t*2.2);j.a.material.color.set(h?0xffffff:0xe9b020)}
  if(S.jugando&&!abierta())informa();
- dibuja();if(++cua%5===0&&S.jugando){Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55]);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n)$('calle').textContent=n}
+ dibuja();if(++cua%5===0&&S.jugando){Son.procesion(S,proce);Son.ambiente(S,U.noche.value>0,[[717,-170,34],[44.2,15.8,24]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n){$('calle').textContent=n;const m=MURALLA[n];if(m&&!muros.has(m)){muros.add(m);aviso(m,8)}}}
  if(cua%30===0&&S.jugando){const p=sigue();$('pista').textContent=p?`${p.n}, a ${lejos(p)} m`:'Lo has encontrado entero';guarda('pos',[S.x,S.y,S.yaw])}}
 // para pruebas desde la consola
 window.juego={S,R,E,tecla,joyas,hora,vuela,viaja,recoge,ficha,get W(){return W},foto(o={}){Object.assign(S,o);if(!S.vuelo)S.z=W.alto(S.x,-S.y);R.setAnimationLoop(null);dibuja();return R.info.render},mueve,paso};

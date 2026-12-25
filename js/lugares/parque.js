@@ -9,7 +9,7 @@ const EJE=[[517,-126.2],[541.4,-139.6],[571.5,-150.8],[706.5,-169.6]],TR=[];let 
 for(let i=0;i<3;i++){const a=EJE[i],b=EJE[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);TR.push({a,ex:(b[0]-a[0])/l,ey:(b[1]-a[1])/l,l,t:LT});LT+=l}
 const FU=[717,-170.3],RF=10.6,W=8,WE=8.5,HU0=2.2,N0=6,HU1=2.45,N1=7,WR=5.4,WR1=7.4,LR=11,H0=15.9,HB=14.9,HF=23.5,HP=22.45;
 const ts=(x,y)=>{let m=1e9,o;TR.forEach((q,i)=>{let d=(x-q.a[0])*q.ex+(y-q.a[1])*q.ey;const s=(y-q.a[1])*q.ex-(x-q.a[0])*q.ey,c=Math.max(i?0:-1e9,Math.min(i<2?q.l:1e9,d)),e=Math.hypot(d-c,s);if(e<m){m=e;o=[q.t+c,e*Math.sign(s||1)]}});return o};
-const punto=(t,s)=>{const i=t<TR[1].t?0:t<TR[2].t?1:2,q=TR[i],d=t-q.t,o=j=>TR[j]?[TR[j].ex,TR[j].ey]:[q.ex,q.ey];let e=[q.ex,q.ey];if(d<3&&i){const p=o(i-1),k=.5+d/6;e=[e[0]*k+p[0]*(1-k),e[1]*k+p[1]*(1-k)]}else if(i<2&&q.l-d<3){const p=o(i+1),k=.5+(q.l-d)/6;e=[e[0]*k+p[0]*(1-k),e[1]*k+p[1]*(1-k)]}const l=Math.hypot(...e);return[q.a[0]+q.ex*d-e[1]/l*s,q.a[1]+q.ey*d+e[0]/l*s,e[0]/l,e[1]/l]};
+export const punto=(t,s)=>{const i=t<TR[1].t?0:t<TR[2].t?1:2,q=TR[i],d=t-q.t,o=j=>TR[j]?[TR[j].ex,TR[j].ey]:[q.ex,q.ey];let e=[q.ex,q.ey];if(d<3&&i){const p=o(i-1),k=.5+d/6;e=[e[0]*k+p[0]*(1-k),e[1]*k+p[1]*(1-k)]}else if(i<2&&q.l-d<3){const p=o(i+1),k=.5+(q.l-d)/6;e=[e[0]*k+p[0]*(1-k),e[1]*k+p[1]*(1-k)]}const l=Math.hypot(...e);return[q.a[0]+q.ex*d-e[1]/l*s,q.a[1]+q.ey*d+e[0]/l*s,e[0]/l,e[1]/l]};
 let PF=null; // rasante del paseo, suavizada a partir del relieve público
 const rasante=(t,h)=>{if(!PF){const n=Math.ceil(LT/5)+1,c=[...Array(n)].map((_,i)=>{const p=punto(Math.min(LT,i*5),0);return h(p[0],-p[1])});PF=c.map((_,i)=>{let a=0,w=0;for(let j=-3;j<=3;j++){const k=Math.min(n-1,Math.max(0,i+j));a+=c[k]*(4-Math.abs(j));w+=4-Math.abs(j)}return a/w});const a=H0-PF[0],b=HP-PF[n-1];PF=PF.map((v,i)=>v+a+(b-a)*i/(n-1))}const u=Math.min(PF.length-1.001,Math.max(0,t/5)),i=u|0;return PF[i]+(PF[i+1]-PF[i])*(u-i)};
 // altura del suelo; con "obra" da la base que queda bajo los peldaños
@@ -25,6 +25,9 @@ export const altura=(x,y,h,obra)=>{const [t,s]=ts(x,y),a=Math.abs(s),E=LT-HU1,df
 
 // --- explanada: asfalto a los dos lados del camino
 export const ASFALTO=[[733,-163],[741,-158.5],[771,-158.5],[775.5,-150],[777,-126.5],[808,-128.5],[810,-178],[806,-216.5],[797,-217],[786,-214],[781,-203],[750,-184],[741,-179.5],[731,-176.5]];
+// apeadero del autobús: marquesina y patio pavimentado, medidos en la ortofoto. MARQUESINA: [centro del extremo oeste, vector hasta el este]
+export const MARQUESINA=[[823.2,-137.2],[53.1,-2.8]];
+export const APEADERO=[[816.6,-150],[818.6,-131],[823,-129.6],[876.5,-132.6],[877,-146.5],[875,-148.6],[851,-146.8],[851.5,-159.2],[856.4,-164.3],[873.7,-165.6],[873,-178],[847,-179],[838,-182],[814.8,-182]];
 export const ENTRADA=[[503,-111],[511,-113],[518.6,-117.4],[513,-133.6],[506,-130],[499,-124]];
 export const GRIS='#80818a';
 export const calles=L=>{for(const c of L)if(c.cl===2&&c.p.some(p=>Math.hypot(p[0]-811.7,p[1]+178.7)<.4)&&c.p.some(p=>Math.hypot(p[0]-726.3,p[1]+171.9)<.4))c.w=7};

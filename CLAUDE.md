@@ -77,9 +77,9 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
 - `datos/pueblo.json`: calles, edificios y relieve. Se carga con `fetch` desde `juego.js`, con la ruta relativa a `index.html`.
 - `lib/three/`: three.js y su licencia. Se importa como `'three'` gracias al `importmap` de `index.html`.
 - `js/`:
-  - `juego.js`: control, cámara, menús, opciones y bucle.
+  - `juego.js`: control, cámara, menús, opciones y bucle. Incluye el tutorial de entrada (`#guia` en `index.html`): sale la primera vez, se salta con un botón o con Esc y se reabre desde el menú. Los textos con clase `pc` se ven en ordenador y los de clase `tactil`, en móvil. Al añadir un control, una fiesta o una opción, actualizar también el tutorial y el README.
   - `mundo.js`: convierte `pueblo.json` en geometría y llama a todos los lugares.
-  - `ruta.js`: textos y posiciones de los puntos de información.
+  - `ruta.js`: textos y posiciones de los 21 puntos de información (`PARADAS`), orden de la ruta (`ORDEN`) e historia del tesoro (`TESORO`). Los capítulos salen en el orden en que se encuentran las piezas y tiene que haber tantos como paradas: al añadir una parada, añadir su capítulo y su sitio en `ORDEN`.
   - `vida.js`: vecinos, pájaros, coches y luz de farolas. `sonido.js`: sonido sintetizado.
 - `js/base/`:
   - `materiales.js`: sombreadores de muros, tejados, suelo, rejas y vegetación.
@@ -91,15 +91,23 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
 - `js/edificios/`:
   - `vanos.js`: relieve y detalle de cerca de las fachadas de `fachadas.js`.
   - `casas.js`: reglas para las casas sin fachada descrita.
+  - `balcones.js`: esquina de piedra, balcones y tejado de la Casa de los Balcones.
   - `monumentos.js`: fachadas de los sitios con punto de información.
 - `js/entorno/`: `paisaje.js` y `mobiliario.js`: campo, señales, contenedores, cables y bancos.
-- `js/lugares/`: un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `pilar.js`, `egisipa.js`, `lugares.js`.
+- `js/lugares/`: un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `pilar.js`, `egisipa.js`, `sanroque.js`, `lugares.js`.
+  - `mercadillo.js`: puestos de la explanada del parque y del apeadero del autobús, casi todos de ropa. Mientras están, los coches aparcados allí desaparecen. Salen los domingos de 9 a 14 h según el reloj del jugador; en Opciones se pueden ver todos los días o nunca. Se montan la primera vez que hacen falta.
+  - `estacion.js`: nave de mercancías y muelle de la antigua estación, en la Vía Verde. Lo monta `viaverde.js`; se sube al muelle por la rampa del sur o saltando.
+  - `sanjose.js`: iglesia y entrada de San José de la Montaña. `parte` divide en trozos la manzana, que en el Catastro es una sola pieza.
+  - `fiestas.js`: alumbrado de Navidad, árbol y tren en la plaza (28 de noviembre a 6 de enero) y chisco de San Antón junto al puente (16 a 18 de enero). Se eligen también en Opciones, «Fiestas». Las calles con luces y sus dibujos son orientativos. Para añadir otra fiesta: una entrada en `FIESTAS`, su fecha en `cual` y una función que devuelva `{g,muros}`.
+  - `ayto.js`: plaza del Ayuntamiento: plataforma con murete y barandilla, jardineras, fuente de chorros, palmeras y farolas. Salidas con escalones al Bar Regina y al Ayuntamiento; a pie llano frente a la fuente, en las dos esquinas del este y hacia Kutxabank.
+  - `semanasanta.js`: la Virgen de los Dolores. Viernes de Dolores: andando, con banda y flores. Viernes Santo: se corre, sin banda y con candelería. Sale de Santa María por la Plaza de los Dolores y sigue por Carrera de los Dolores, Parras Baja y Don Diego; vuelve por Navas. `VIA` es el recorrido, `CORRE` los tramos corridos y `PARA` las paradas, en metros. La vuelta, los tramos, el número de personas y el toque son aproximados. Figuras sin rostro, que no representan a nadie.
+  - `pizarras.js`: pizarras de los bares, con la comida de cada época del año según la fecha (`platos`).
 
 `pueblo.json` (2,8 MB), `tierra.js`, `fachadas.js` y los `three.*.js` son grandes: buscar en ellos con grep en vez de leerlos enteros. No editar `three.*.js`. `pueblo.json` es un archivo generado; no volver a formatearlo.
 
 ## Cambiar una fachada
 
-Cada línea de `fachadas.js` es una casa: `'REFERENCIA':{alto, pared, marco, huecos, ...}`. Los tipos de hueco, los balcones y los rótulos se explican al principio del archivo. Falta allí uno: `C`, cochera con arco.
+Cada línea de `fachadas.js` es una casa: `'REFERENCIA':{alto, pared, marco, huecos, ...}`. Los tipos de hueco, los balcones y los rótulos se explican al principio del archivo. Falta allí uno: `C`, cochera con arco. También están allí las opciones sueltas (`cota`, `raso`, `rebaja`, `sillar`, `guarda`).
 
 - Las posiciones horizontales van de 0 a 1, de izquierda a derecha vistas desde la calle; las alturas, en metros desde la acera.
 - `pared` admite un color o `'ladrillo'` con `tono`. `zocalo` y `bajo` son `[altura, color]`; `bandas`, `[altura, grosor, color]`; `corrido`, balcones largos `[desde, hasta, altura, tipo]`.
