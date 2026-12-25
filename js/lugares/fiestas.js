@@ -10,8 +10,8 @@ import * as SS from './semanasanta.js';
 export const FIESTAS={
  navidad:{nombre:'el alumbrado de Navidad',ir:[36,17,-1,-.3],aviso:'Es Navidad: el pueblo tiene las luces puestas. De noche se ven mejor'},
  santon:{nombre:'el chisco de San Antón',ir:[-199.5,-88,-.9,.55],aviso:'Es San Antón: hay chisco junto al puente. De noche está encendido'},
- dolores:{nombre:'las «corrías» de la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes de Dolores: los anderos corren a la Virgen, que sale de Santa María por la Plaza de los Dolores'},
- santo:{nombre:'la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes Santo: la Virgen de los Dolores sale de Santa María con su banda, por la Plaza de los Dolores'}};
+ dolores:{nombre:'la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes de Dolores: la Virgen sale de Santa María con su banda, por la Plaza de los Dolores'},
+ santo:{nombre:'las «corrías» de la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes Santo: los anderos corren a la Virgen, que sale de Santa María por la Plaza de los Dolores'}};
 export function cual(f=new Date()){const m=f.getMonth(),d=f.getDate();
  if((m===10&&d>=28)||m===11||(m===0&&d<=6))return'navidad';
  if(m===0&&d>=16&&d<=18)return'santon';

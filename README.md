@@ -47,8 +47,8 @@ La primera vez que entras sale un **tutorial** de seis pasos, con los controles 
 |---|---|---|
 | Navidad y Reyes | Del 28 de noviembre al 6 de enero | Alumbrado, árbol y tren |
 | San Antón | Del 16 al 18 de enero | El chisco, junto al puente |
-| Viernes de Dolores | Ese día | Las «corrías» de la Virgen de los Dolores, sin banda |
-| Viernes Santo | Ese día | La procesión de la Virgen de los Dolores, andando y con banda |
+| Viernes de Dolores | Ese día | La procesión de la Virgen de los Dolores, andando y con banda |
+| Viernes Santo | Ese día | Las «corrías» de la Virgen de los Dolores, sin banda |
 | Mercadillo del parque | Los domingos, de 9 a 14 h | Los puestos, sobre todo de ropa |
 
 Se usa la fecha de tu dispositivo. En «Opciones» puedes elegir cualquiera otro día y pulsar el botón que te lleva hasta ella. Las luces, parte del recorrido de la procesión y la colocación de los puestos son aproximados.

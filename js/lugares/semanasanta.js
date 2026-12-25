@@ -1,4 +1,4 @@
-// Semana Santa: la Virgen de los Dolores sale de Santa María por la puerta de la Plaza de los Dolores, y los anderos la corren el Viernes de Dolores.
+// Semana Santa: la Virgen de los Dolores sale de Santa María por la puerta de la Plaza de los Dolores, y los anderos la corren el Viernes Santo.
 // Forma del paso, ropa y salida: vistas en grabaciones públicas de la procesión de 2025 y 2026. Todo dibujado con formas simples, sin rostros.
 // Aproximados: la vuelta a la iglesia, dónde se corre, el tamaño del cortejo y el toque de tambor.
 import * as T from 'three';
@@ -8,7 +8,7 @@ import {enPlaza} from './santamaria.js';
 // recorrido, cerrado: de dentro del templo a dentro del templo. Carrera de los Dolores, Parras Baja y Don Diego, según un vecino;
 // la vuelta, por la Plaza de la Victoria, calle Navas y Plaza de Santa María, es la que cierra el camino por las calles más cortas
 const VIA=[[100.7,222.5],[102.9,226.6],[103.2,230.8],[102.4,235.4],[103.8,240.6],[107.2,246],[109.2,250.5],[106.4,256],[100,260.3],[87.1,266.2],[74.1,272.3],[59.1,279.2],[43,285.4],[31.6,289.3],[19.4,293],[9.8,295.8],[.7,298.2],[-12,302],[-24,305.7],[-32,306.9],[-41.8,308.6],[-55.4,311.2],[-68.7,313.5],[-81.8,315.8],[-90.5,317.2],[-97,317.2],[-107,315.3],[-119.6,311.9],[-132.6,307.2],[-141.1,303.6],[-148.6,299.7],[-155.7,294.2],[-162.9,288.5],[-170.9,283.8],[-184.3,278],[-198,273],[-211.6,267.4],[-219,264.6],[-223.6,262.8],[-224.6,260.6],[-220.9,259.6],[-214.5,255.9],[-204.9,248.4],[-193.8,242.4],[-181.9,236.7],[-170,231.2],[-155.8,226.1],[-142.1,221.2],[-128.4,216.2],[-114.7,211.4],[-106,208.2],[-97,203.8],[-85.9,195.7],[-79,191.6],[-73.5,188.6],[-68.5,189.6],[-63.5,194.5],[-59,200],[-54.5,205.5],[-50,211.3],[-46,217],[-41.8,221],[-37,222.8],[-28.8,226.2],[-20.5,228.8],[-12,231],[-3.3,233.2],[1,233.6],[5.6,232.3],[13,230.4],[20,226.9],[27.3,222.4],[35.2,219.2],[45.8,213.8],[50.6,209.4],[55.3,202.2],[59,197],[64,193.6],[69.5,194.4],[73.8,198],[78.2,204.6],[80.8,209.8],[88,221],[93.8,228.6],[98,232.2],[101.6,232.6],[103.2,230.2],[102.7,226.6],[100.7,222.5]];
-// el Viernes de Dolores se corre y no hay banda; el Viernes Santo se va andando, con banda. Tramos corridos, en metros de recorrido: orientativos
+// el Viernes Santo se corre y no hay banda; el Viernes de Dolores se va andando, con banda. Tramos corridos, en metros de recorrido: orientativos
 const CORRE=[[14,42],[150,184],[318,352],[478,520],[640,672],[748,774]],PARA=[60,150,235,318,400,478,560,640,715];
 const PASO=.8,CORRIA=3.3,ESPERA=11,DESCANSO=18;
 const suave=k=>(k=Math.max(0,Math.min(1,k)),k*k*(3-2*k)),mez=(a,b,k)=>a+(b-a)*k;
@@ -113,7 +113,7 @@ function andas(santo,movil){const g=new T.Group(),o=lote(),p=[],luz=[],flor=[];
   }`}),luz.length),M=new T.Matrix4();luz.forEach((p,i)=>m.setMatrixAt(i,M.makeTranslation(...p)));m.renderOrder=4;g.add(m)}
  return{g,luz}}
 
-export function monta({escena,alto,dentro,movil},santo,bombillas){const {HO,TOT,ANTES,VUELTA,donde,delante,detras}=horario(!santo);let reloj=ANTES-7;const g=new T.Group(),mL=new T.MeshLambertMaterial({vertexColors:true}),P=andas(santo,movil),V=new T.Vector3(),Q=new T.Quaternion(),Y=new T.Vector3(0,1,0),M=new T.Matrix4(),UNO=new T.Vector3(1,1,1),CERO=new T.Vector3(0,0,0),co=new T.Color();
+export function monta({escena,alto,dentro,movil},santo,bombillas){const {HO,TOT,ANTES,VUELTA,donde,delante,detras}=horario(santo);let reloj=ANTES-7;const g=new T.Group(),mL=new T.MeshLambertMaterial({vertexColors:true}),P=andas(santo,movil),V=new T.Vector3(),Q=new T.Quaternion(),Y=new T.Vector3(0,1,0),M=new T.Matrix4(),UNO=new T.Vector3(1,1,1),CERO=new T.Vector3(0,0,0),co=new T.Color();
  const suelo=(x,y)=>alto(x,-y);
  g.add(P.g);
  // sombra blanda bajo el paso
@@ -123,7 +123,7 @@ export function monta({escena,alto,dentro,movil},santo,bombillas){const {HO,TOT,
  const VE=[];for(let i=0;i<(movil?11:14);i++)for(const s of[-1,1])VE.push([CABEZA-4-i*(movil?2.4:1.95),s*(1.28+.1*azar(i+s)),azar(i*2+s)]);
  const IN=[[CABEZA+.2,1.15,.2],[CABEZA+.2,-1.15,.5],[8.4,1.0,.1],[8.4,-1.0,.7],[8.7,0,.4]],ES=[[CABEZA,0,.3]];
  const CA=[[-9.2,-.75,.1],[-9.2,.75,.6]],BO=[[-10.6,0,.4]],TO=[];for(let j=0;j<(movil?2:4);j++)for(let i=0;i<4;i++)TO.push([-12-j*1.15,-1.2+i*.8,azar(j*4+i)]);
- const G1=[[fila('vela',VE.length),VE],[fila('insignia',IN.length),IN],[fila('estandarte',1),ES]],G2=santo?[[fila('caja',2),CA],[fila('bombo',1),BO],[fila('toca',TO.length),TO]]:[];
+ const G1=[[fila('vela',VE.length),VE],[fila('insignia',IN.length),IN],[fila('estandarte',1),ES]],G2=!santo?[[fila('caja',2),CA],[fila('bombo',1),BO],[fila('toca',TO.length),TO]]:[];
  // tela del estandarte, con la misma imagen bordada
  const te=new T.PlaneGeometry(.92,1.5,1,1).rotateY(Math.PI/2);te.translate(.36,2.08,0);{const u=te.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,(860+164*u.getX(i))/1024,1-(600-344*u.getY(i))/1024)}const tela=new T.Mesh(te,P.g.children[0].material);tela.matrixAutoUpdate=false;g.add(tela);
  // anderos: de tres en tres bajo cada andas, delante y detrás, y los de dentro
@@ -138,7 +138,7 @@ export function monta({escena,alto,dentro,movil},santo,bombillas){const {HO,TOT,
  // vecinos quietos a los lados: en la salida y donde se corre o se para
  {const L=[],N=movil?46:92,col=[[.16,.17,.22],[.10,.10,.12],[.30,.24,.20],[.23,.27,.36],[.42,.36,.30],[.36,.12,.13],[.55,.53,.50],[.17,.24,.20]];// deja despejada la vista de la puerta desde donde se llega
   const tapa=(x,y)=>{const u=(x-LLEGADA[0])*LLEGADA[2]+(y-LLEGADA[1])*LLEGADA[3];return u>-2.6&&u<11&&Math.abs((x-LLEGADA[0])*LLEGADA[3]-(y-LLEGADA[1])*LLEGADA[2])<2.2};const libre=(x,y,r)=>{for(let i=0;i<cam.F.length;i+=5)if(Math.hypot(cam.F[i][0]-x,cam.F[i][1]-y)<r)return false;return true};
-  for(let i=0;L.length<N&&i<1600;i++){const [q0,q1]=santo?[PARA[i%9]-14,PARA[i%9]+14]:CORRE[i%CORRE.length],s=i%2?2+azar(i)*48:mez(q0,q1,azar(i)),v=(azar(i+.4)<.5?-1:1)*(2.05+3.6*azar(i+.7)**1.5),[x,y]=sitio(s,v);if(!libre(x,y,1.95)||dentro(x,y,.45)||enPlaza(x,y)||L.some(p=>Math.hypot(p[0]-x,p[1]-y)<.52)||tapa(x,y))continue;const [a,b]=sitio(s);L.push([x,y,Math.atan2(b-y,a-x)+(azar(i+.9)-.5)*.8,azar(i+.2)])}
+  for(let i=0;L.length<N&&i<1600;i++){const [q0,q1]=!santo?[PARA[i%9]-14,PARA[i%9]+14]:CORRE[i%CORRE.length],s=i%2?2+azar(i)*48:mez(q0,q1,azar(i)),v=(azar(i+.4)<.5?-1:1)*(2.05+3.6*azar(i+.7)**1.5),[x,y]=sitio(s,v);if(!libre(x,y,1.95)||dentro(x,y,.45)||enPlaza(x,y)||L.some(p=>Math.hypot(p[0]-x,p[1]-y)<.52)||tapa(x,y))continue;const [a,b]=sitio(s);L.push([x,y,Math.atan2(b-y,a-x)+(azar(i+.9)-.5)*.8,azar(i+.2)])}
   const m=new T.InstancedMesh(FI.gente(),mL,L.length);L.forEach(([x,y,a,k],i)=>{const e=.92+.13*k;m.setMatrixAt(i,M.compose(V.set(x,suelo(x,y),-y),Q.setFromAxisAngle(Y,a),new T.Vector3(e,e,e)));m.setColorAt(i,co.setRGB(...lin(...col[Math.floor(k*97)%col.length])))});m.computeBoundingSphere();g.add(m)}
  // hueco oscuro de la puerta abierta
  {const A=[116.9,216.7],e=[-.883,.470],u=17,x=A[0]+e[0]*u+.47*.17,y=A[1]+e[1]*u+.883*.17,b=suelo(x+.3,y+.55),s=new T.Shape();s.moveTo(-1.42,-.3);s.lineTo(1.42,-.3);s.lineTo(1.42,3.3);s.absarc(0,3.3,1.42,0,Math.PI);s.closePath();const m=new T.Mesh(new T.ShapeGeometry(s,16),new T.MeshBasicMaterial({color:0x0b0806,side:T.DoubleSide}));m.position.set(x,b,-y);m.rotation.y=Math.atan2(.470,-.883);g.add(m)}
@@ -157,6 +157,6 @@ export function monta({escena,alto,dentro,movil},santo,bombillas){const {HO,TOT,
   const c=delante(q),d=detras(q);let l=0;for(const [m,L]of G1){L.forEach(([u,v,f],i)=>{const r=una(m,i,c+u,v,f,t,1.05,m===G1[2][0]?undefined:l++);if(m===G1[2][0]){tela.matrix.copy(r);tela.matrixWorldNeedsUpdate=true}});m.instanceMatrix.needsUpdate=true}pp.needsUpdate=true;
   for(const [m,L]of G2){L.forEach(([u,v,f],i)=>una(m,i,d+u,v,f,t,1.05));m.instanceMatrix.needsUpdate=true}
   foco.intensity=no||!U.noche.value?0:(santo?13:6)*(1+.05*Math.sin(t*7.3)*Math.sin(t*4.1));
-  yo.x=x;yo.y=y;yo.ang=a;yo.que=que;yo.fuera=!no;const w=sitio(Math.max(0,Math.min(LAR,s-9.5)));yo.suena=santo&&q>8&&q<TOT+8?1:0;yo.bx=w[0];yo.by=w[1]};
+  yo.x=x;yo.y=y;yo.ang=a;yo.que=que;yo.fuera=!no;const w=sitio(Math.max(0,Math.min(LAR,s-9.5)));yo.suena=!santo&&q>8&&q<TOT+8?1:0;yo.bx=w[0];yo.by=w[1]};
  yo.anda(0,0);yo.salta=v=>{reloj=((ANTES+v)%VUELTA+VUELTA)%VUELTA};yo.tiempos={HO,ANTES,VUELTA,LAR};
  return{g,muros:[],yo}}
