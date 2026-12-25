@@ -25,6 +25,9 @@ export const altura=(x,y,h,obra)=>{const [t,s]=ts(x,y),a=Math.abs(s),E=LT-HU1,df
 
 // --- explanada: asfalto a los dos lados del camino
 export const ASFALTO=[[733,-163],[741,-158.5],[771,-158.5],[775.5,-150],[777,-126.5],[808,-128.5],[810,-178],[806,-216.5],[797,-217],[786,-214],[781,-203],[750,-184],[741,-179.5],[731,-176.5]];
+// apeadero del autobús: marquesina y patio pavimentado, medidos en la ortofoto. MARQUESINA: [centro del extremo oeste, vector hasta el este]
+export const MARQUESINA=[[823.2,-137.2],[53.1,-2.8]];
+export const APEADERO=[[816.6,-150],[818.6,-131],[823,-129.6],[876.5,-132.6],[877,-146.5],[875,-148.6],[851,-146.8],[851.5,-159.2],[856.4,-164.3],[873.7,-165.6],[873,-178],[847,-179],[838,-182],[814.8,-182]];
 export const ENTRADA=[[503,-111],[511,-113],[518.6,-117.4],[513,-133.6],[506,-130],[499,-124]];
 export const GRIS='#80818a';
 export const calles=L=>{for(const c of L)if(c.cl===2&&c.p.some(p=>Math.hypot(p[0]-811.7,p[1]+178.7)<.4)&&c.p.some(p=>Math.hypot(p[0]-726.3,p[1]+171.9)<.4))c.w=7};
@@ -32,7 +35,7 @@ export const calles=L=>{for(const c of L)if(c.cl===2&&c.p.some(p=>Math.hypot(p[0
 const JX=773,JU=[[729.5,-139.5],[JX,-139.5],[JX,-153],[729.5,-153]],PASO=[[],[[5.6,7.8]],[[20.5,22.7],[36.3,38.5]],[]];
 // árboles que detectó la ortofoto y que aquí se colocan en hilera
 export const sinArbol=(x,y)=>{if(x>795&&x<810&&y<-120&&y>-218)return false;if(x>728&&x<743&&y>-154.5&&y<-138)return true;if([[748.5,-149.4,3.6],[757.5,-146,4.4],[767,-146.6,4.2],[746,-142.6,1.8]].some(c=>Math.hypot(x-c[0],y-c[1])<c[2])||(x>740&&x<777&&(Math.abs(y+139.5)<.6||Math.abs(y+153)<.6))||(Math.abs(x-JX)<.6&&y<-139&&y>-154))return true;if(!enZona(x,y))return false;const [t,s]=ts(x,y);return Math.hypot(x-FU[0],y-FU[1])<RF+1||(t>-14&&t<LT+2&&Math.abs(s)<W+1.4)};
-export const huecoSeto=t=>[46,92,137,178].some(c=>Math.abs(t-c)<2);
+const huecoSeto=t=>[46,92,137,178].some(c=>Math.abs(t-c)<2);
 export const ARBOLES=[[743,-166],[748.5,-166.6],[766,-168.2],[806,-170.4],[776,-169.3],[779,-177.8],[786,-178.4]],FAROLAS=[],ADELFAS=[],COCHES=[];
 for(let t=7;t<LT-14;t+=6.6)for(const s of[-1,1]){const p=punto(t+(s>0?1.6:0),s*6.5);ARBOLES.push([p[0],p[1]])}
 for(let t=16;t<LT-8;t+=18)FAROLAS.push(punto(t,0));

@@ -2,7 +2,7 @@ import * as T from 'three';
 import {crear,azar} from './mundo.js';
 import {U,cielo} from './base/materiales.js';
 import {Vida} from './vida.js';
-import {CENTRO,abierto} from './lugares/mercadillo.js';
+import {CENTRO,abierto,enRecinto} from './lugares/mercadillo.js';
 import * as Son from './sonido.js';
 import {PARADAS,ORDEN,TESORO,FINAL} from './ruta.js';
 const $=i=>document.getElementById(i),movil=matchMedia('(pointer:coarse)').matches;
@@ -43,7 +43,7 @@ const capas=['plano','ayuda','ficha','ruta','creditos','opciones'],abierta=()=>c
 const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c).hidden=false;($(c).querySelector('textarea')||$(c).querySelector('button')).focus();if(c==='plano')plano()},cierra=()=>capas.forEach(c=>$(c).hidden=true);
 document.querySelectorAll('.cerrar').forEach(b=>b.addEventListener('click',cierra));
 const atrapa=()=>{if(!movil)try{$('gl').requestPointerLock?.()?.catch?.(()=>{})}catch{}};
-function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en el paseo del parque`,7),7200)}
+function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en la explanada del parque`,7),7200)}
 $('entrar').addEventListener('click',()=>{entra();atrapa();Son.enciende()});
 document.addEventListener('pointerdown',()=>{if(S.jugando)Son.enciende()});
 const sonido=m=>$('bSon').firstChild.data=m?'Activar sonido ':'Silenciar ';sonido(Son.callado());
@@ -92,7 +92,8 @@ function ruta(){$('paradas').replaceChildren(...ORDEN.map(i=>{const li=document.
 function opciones(){guarda('opciones2',OP);if(vida){vida.personas(!!OP.personas);vida.pajaros(!!OP.pajaros)}sol.castShadow=!!OP.sombras;luces.forEach(l=>l.visible=!!U.noche.value&&!!OP.luces);S.luzT=-9;sombra=null;$('fps').hidden=!OP.fps;const v=OP.nitidez==='baja'?Math.min(PRM,.8):OP.nitidez==='alta'?PRM:pr;if(v!==pr){pr=v;R.setPixelRatio(pr)}
  for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).checked=!!OP[k];$('o_nitidez').value=OP.nitidez;$('o_mercadillo').value=OP.mercadillo;mercado()}
 // mercadillo del parque: los domingos de 9 a 14 h por el reloj del aparato, o cuando se pida en las opciones
-function mercado(){if(!W)return;const si=OP.mercadillo==='si'||(OP.mercadillo==='auto'&&abierto());$('irMerca').hidden=!si;if(si===mercado.hay)return;mercado.hay=si;W.mercadillo(si);dibuja.t=-9;sombra=null;if(si&&S.jugando&&OP.mercadillo==='auto')aviso('Es domingo: hay mercadillo en el paseo del parque',7)}
+function mercado(){if(!W)return;const si=OP.mercadillo==='si'||(OP.mercadillo==='auto'&&abierto());$('irMerca').hidden=!si;if(si===mercado.hay)return;mercado.hay=si;W.mercadillo(si);if(S.jugando&&!S.vuelo&&enRecinto(S.x,S.y))viaja(CENTRO[0],CENTRO[1]); // que nadie se quede dentro de un puesto
+ dibuja.t=-9;sombra=null;if(si&&S.jugando&&OP.mercadillo==='auto')aviso('Es domingo: hay mercadillo en la explanada del parque',7)}
 setInterval(mercado,30000);
 $('o_mercadillo').addEventListener('change',e=>{OP.mercadillo=e.target.value;opciones()});
 $('irMerca').addEventListener('click',()=>{viaja(CENTRO[0],CENTRO[1]);S.yaw=Math.atan2(-CENTRO[2],CENTRO[3])});
