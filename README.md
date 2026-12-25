@@ -111,14 +111,14 @@ flowchart LR
 | **Overture Maps** | Los nombres de algunos locales, contrastados con directorios públicos. |
 | **Ayuntamiento y Jaén Paraíso Interior** | La información publicada sobre la historia y los monumentos. Los textos del juego son propios. |
 
-El resultado son más de 11.000 volúmenes de edificios, más de 200 calles y caminos con nombre, y unas 3.700 fachadas descritas una a una.
+El resultado son más de 11.000 volúmenes de edificios, más de 200 calles y caminos con nombre, y unas 3.960 fachadas descritas una a una.
 
 ![Olivares alrededor de Torredonjimeno al atardecer](docs/capturas/olivar.jpg)
 
 ### Qué es fiel y qué es aproximado
 
 - **Sale de los datos:** la planta de los edificios, el relieve, el trazado de las calles y la mayor parte del arbolado. En algunos puntos se ha ajustado para que encaje.
-- **Dibujado a partir de una referencia:** los monumentos y unas 3.700 fachadas, hasta unos 700 m del Ayuntamiento. Se parecen a las reales, pero no son una copia exacta.
+- **Dibujado a partir de una referencia:** los monumentos y unas 3.960 fachadas, hasta unos 700 m del Ayuntamiento. Se parecen a las reales, pero no son una copia exacta.
 - **Generado por reglas:** el resto de fachadas. Son verosímiles según la época, el uso y los pisos de cada casa, pero no son las reales.
 - **Completado a mano:** algunos detalles de plazas y parques, como bancos, escaleras o jardineras, se ajustaron con indicaciones e imágenes de referencia aportadas por un vecino. Esas imágenes solo orientaron el dibujo y no están en el juego.
 
