@@ -122,6 +122,7 @@ Va en `js/lugares/`. Seguir el modelo de `sanpedro.js`, que es corto y completo.
 
 - `caja(...)` dibuja; `muroSeg(a, b)` es lo que impide el paso. Todo objeto sólido necesita las dos cosas.
 - Repetir objetos con instancias (`planta`, `varas`), no con mallas sueltas. Evitar lienzos grandes, que pesan mucho en el móvil.
+- Comercios: el letrero va en `rotulos` de su fachada y la entrada del plano en `js/datos/comercios.js` (nombre, tipo, x, y). Solo negocios reales, con una fuente pública que lo confirme.
 - Memoria en el móvil: si crece demasiado, el navegador cierra la página y la recarga. `js/base/memoria.js` sube todo a la gráfica al terminar de cargar y suelta las copias. Por eso, después de cargar, no se pueden leer ni cambiar los datos de una malla fija ni de un lienzo ya usado. Lo que se mueva debe usar instancias. Presupuesto en móvil: unos 550 MB en total (300 de texturas); andar no debe pedir más. Dibujo en móvil a ras de calle: como mucho 380 llamadas y 950.000 triángulos por imagen; rehacer las sombras, menos de 260.000 triángulos más. Las fachadas van a 6 píxeles por metro en móvil (`PX`), porque de cerca las redibuja `vanos.js`.
 - `Malla.malla` vacía sus listas al crear la malla: no leerlas después.
 

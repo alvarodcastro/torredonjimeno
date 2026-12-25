@@ -65,3 +65,5 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0}dt{font-wei
 #guia footer{display:flex;gap:12px;align-items:center;justify-content:space-between}#guia footer button{min-width:104px}#gPuntos{display:flex;gap:7px}#gPuntos i{width:9px;height:9px;border-radius:50%;background:#cfdaf0}#gPuntos i.ve{background:var(--cobalto)}#guia #gSigue{background:var(--cobalto);color:#fff}#guia #gSigue:hover{background:var(--noche)}#guia #gAtras:disabled{visibility:hidden}
 #guia .suave{background:none;color:var(--cobalto);justify-self:start;padding:0;text-decoration:underline}
 body:not(.movil) .tactil,body.movil .pc{display:none!important}
+#leyenda{display:flex;flex-wrap:wrap;gap:.2em 1em}#leyenda i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.35em}
+#plano label{white-space:nowrap}
