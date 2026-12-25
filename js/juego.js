@@ -41,12 +41,22 @@ const marca=()=>{$('cuenta').textContent=`Tesoro: ${hechas.size} de ${PIEZAS.len
 function dibujaMapa(){const [X0,X1,Y0,Y1]=W.ext,c=document.createElement('canvas'),k=mE;c.width=(X1-X0)*k;c.height=(Y1-Y0)*k;const g=c.getContext('2d');g.fillStyle='#c9cda0';g.fillRect(0,0,c.width,c.height);const pt=(p,i)=>g[i?'lineTo':'moveTo']((p[0]-X0)*k,(Y1-p[1])*k),C={...W.COL,park:'#9db873'};for(const a of W.areas){g.fillStyle=C[a.k];g.beginPath();a.p.forEach(pt);g.fill()}g.lineCap=g.lineJoin='round';for(const [f,e] of[['#9a9a8c',2.4],['#fff',0]])for(const c of W.calles){g.strokeStyle=c.cl===3?'#d8cba2':f;g.lineWidth=(c.w+e)*k;g.beginPath();c.p.forEach(pt);g.stroke()}for(const b of W.ed){g.fillStyle=b.ty&&b.ty!=='nave'?'#17469e':'#c9846a';g.beginPath();for(const q of b.R){q.forEach(pt);g.closePath()}g.fill('evenodd')}return c}
 
 // --- entrada
-const capas=['plano','ayuda','ficha','ruta','creditos','opciones'],abierta=()=>capas.some(c=>!$(c).hidden);
-const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c).hidden=false;($(c).querySelector('textarea')||$(c).querySelector('button')).focus();if(c==='plano')plano()},cierra=()=>capas.forEach(c=>$(c).hidden=true);
+const capas=['plano','ayuda','ficha','ruta','creditos','opciones','guia'],abierta=()=>capas.some(c=>!$(c).hidden);
+const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c).hidden=false;($(c).querySelector('textarea')||$(c).querySelector('button')).focus();if(c==='plano')plano()},cierra=()=>{const g=!$('guia').hidden;capas.forEach(c=>$(c).hidden=true);if(g)trasGuia()};
 document.querySelectorAll('.cerrar').forEach(b=>b.addEventListener('click',cierra));
 const atrapa=()=>{if(!movil)try{$('gl').requestPointerLock?.()?.catch?.(()=>{})}catch{}};
-function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(!mercado.hay&&fiesta.hay&&OP.fiesta==='auto')setTimeout(()=>aviso(FIESTAS[fiesta.hay].aviso,7),7200);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en la explanada del parque`,7),7200)}
-$('entrar').addEventListener('click',()=>{entra();atrapa();Son.enciende()});
+function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;if(lee('guia'))saluda();else guia(0)}
+function saluda(){aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(!mercado.hay&&fiesta.hay&&OP.fiesta==='auto')setTimeout(()=>aviso(FIESTAS[fiesta.hay].aviso,7),7200);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en la explanada del parque`,7),7200)}
+$('entrar').addEventListener('click',()=>{entra();if(!abierta())atrapa();Son.enciende()});
+// tutorial: sale la primera vez que se entra; se salta con un botón o con Esc, y se vuelve a abrir desde el menú o la ayuda
+document.body.classList.toggle('movil',movil);
+const PAS=[...$('gPasos').children];let nG=0,priG=false;$('gPuntos').append(...PAS.map(()=>document.createElement('i')));
+function verG(n){nG=n;PAS.forEach((a,i)=>a.classList.toggle('ve',i===n));PAS.forEach(a=>a.querySelector('h2').removeAttribute('id'));PAS[n].querySelector('h2').id='gTit';[...$('gPuntos').children].forEach((a,i)=>a.classList.toggle('ve',i===n));$('gPasos').scrollTop=0;$('gNum').textContent=`Paso ${n+1} de ${PAS.length}`;$('gAtras').disabled=!n;$('gSigue').textContent=n===PAS.length-1?'Empezar':'Siguiente';$('gSalta').hidden=n===PAS.length-1}
+function guia(n=0){priG=!lee('guia');cierra();verG(n);abre('guia');$('gSigue').focus()}
+function trasGuia(){guarda('guia',1);if(priG){priG=false;saluda()}}
+$('gSalta').addEventListener('click',()=>{cierra();atrapa()});$('gAtras').addEventListener('click',()=>{verG(nG-1);if(!nG)$('gSigue').focus()});$('gSigue').addEventListener('click',()=>{if(nG<PAS.length-1)verG(nG+1);else{cierra();atrapa()}});
+$('guia').addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d&&PAS[nG+d]){e.preventDefault();verG(nG+d)}});
+$('gCred').addEventListener('click',()=>{cierra();abre('creditos')});for(const b of['bGuia','bGuia2'])$(b).addEventListener('click',()=>guia(0));
 document.addEventListener('pointerdown',()=>{if(S.jugando)Son.enciende()});
 const sonido=m=>$('bSon').firstChild.data=m?'Activar sonido ':'Silenciar ';sonido(Son.callado());
 for(const b of['bCred','bCred2'])$(b).addEventListener('click',()=>abre('creditos'));

@@ -23,6 +23,7 @@
     <button id="bSon">Silenciar <kbd>K</kbd></button>
     <button id="bOpc">Opciones <kbd>O</kbd></button>
     <button id="bAyuda">Ayuda <kbd>H</kbd></button>
+    <button id="bGuia">Tutorial</button>
     <button id="bCred">Créditos</button>
   </nav>
   <aside id="info" aria-live="polite" hidden><h2 id="iTit"></h2><b id="iEp"></b><p id="iTx"></p><div id="iTes" class="pieza" hidden><b></b><p></p></div><small id="iSig"></small></aside>
@@ -37,7 +38,7 @@
     <h1>Torredonjimeno</h1>
     <p>Pasea por el pueblo calle a calle y sigue la ruta de sus monumentos. En cada uno te esperan su historia y una pieza del tesoro visigodo, y cada pieza cuenta un trozo de lo que pasó con él.</p>
     <button id="entrar" disabled>Cargando el pueblo…</button>
-    <small>Relieve MDT05 y ortofoto PNOA © Instituto Geográfico Nacional (CC BY 4.0, scne.es). Edificios: Dirección General del Catastro, datos transformados. Calles y monumentos © colaboradores de OpenStreetMap (ODbL), vía Overture Maps. Locales: Overture Maps Foundation (overturemaps.org), con datos de Meta y Microsoft (CDLA-Permissive 2.0) y Foursquare (Apache 2.0), y directorios públicos; los rótulos son solo indicativos. Historia: datos del Ayuntamiento (tosiria.com) y de Jaén Paraíso Interior. Fachadas aproximadas.</small>
+    <small>Relieve MDT05 y ortofoto PNOA © Instituto Geográfico Nacional (CC BY 4.0, scne.es). Edificios: Dirección General del Catastro, datos transformados. Calles y monumentos © colaboradores de OpenStreetMap (ODbL), vía Overture Maps. Locales: Overture Maps Foundation (overturemaps.org), con datos de Meta y Microsoft (CDLA-Permissive 2.0) y Foursquare (Apache 2.0), y directorios públicos; los rótulos son solo indicativos. Historia: datos del Ayuntamiento (tosiria.com) y de Jaén Paraíso Interior. Proyecto lúdico y no oficial: fachadas y detalles aproximados.</small>
     <button id="bCred2" class="suave">Créditos y licencias</button>
   </div>
 </section>
@@ -48,7 +49,37 @@
 <section id="ayuda" class="capa" hidden>
   <div class="hoja corta"><header><h2>Cómo se juega</h2><button class="cerrar">Cerrar</button></header>
   <dl><dt>W A S D o flechas</dt><dd>Andar</dd><dt>Ratón</dt><dd>Mirar (haz clic en el pueblo primero)</dd><dt>Mayús</dt><dd>Correr</dd><dt>Espacio</dt><dd>Saltar, o subir en la vista aérea</dd><dt>V</dt><dd>Volar y volver al suelo</dd><dt>M</dt><dd>Plano y viaje rápido</dd><dt>R</dt><dd>Ruta de monumentos y sus historias</dd><dt>T</dt><dd>Mañana, tarde y noche</dd><dt>K</dt><dd>Quitar o poner el sonido</dd><dt>O</dt><dd>Opciones para que vaya más fluido o con más vida</dd></dl>
-  <p>En el móvil, mueve el pulgar izquierdo para andar y el derecho para mirar. Si llevas el pulgar izquierdo hasta el borde, corres. Los azulejos con una «i» junto a las puertas marcan las paradas de la ruta: acércate y leerás su historia.</p></div>
+  <p>En el móvil, mueve el pulgar izquierdo para andar y el derecho para mirar. Si llevas el pulgar izquierdo hasta el borde, corres. Los azulejos con una «i» junto a las puertas marcan las paradas de la ruta: acércate y leerás su historia.</p>
+  <button id="bGuia2">Ver el tutorial completo</button></div>
+</section>
+<section id="guia" class="capa" role="dialog" aria-labelledby="gTit" hidden><div class="hoja corta">
+  <header><small id="gNum" aria-live="polite"></small><button id="gSalta">Saltar tutorial</button></header>
+  <div id="gPasos">
+   <article><h2>Esto es Torredonjimeno</h2>
+    <p>Este juego es un paseo por el pueblo, calle a calle. Aquí no se gana ni se pierde: anda, mira y descubre sitios, a tu ritmo.</p>
+    <p>Si buscas un objetivo, sigue la ruta de los monumentos y reúne las piezas del tesoro visigodo.</p>
+    <p>Este tutorial se lee en un minuto. Puedes saltarlo ahora y abrirlo después desde el menú.</p></article>
+   <article><h2>Cómo moverte</h2>
+    <ul class="teclas pc"><li><b>W A S D</b><span>Andar. También sirven las flechas</span></li><li><b>Ratón</b><span>Mirar. Haz clic antes en el pueblo; con Esc lo sueltas</span></li><li><b>Mayús</b><span>Correr</span></li><li><b>Espacio</b><span>Saltar setos, bancos y muretes</span></li></ul>
+    <ul class="teclas tactil"><li><b>Pulgar izquierdo</b><span>Andar. Si lo llevas hasta el borde, corres</span></li><li><b>Pulgar derecho</b><span>Mirar alrededor</span></li><li><b>Botón Saltar</b><span>Pasar por encima de setos, bancos y muretes</span></li><li><b>Botón Menú</b><span>Todo lo demás: plano, ruta, fiestas y opciones</span></li></ul></article>
+   <article><h2>La ruta y el tesoro</h2>
+    <p>Hay veintiuna paradas. Un azulejo con una «i» marca cada una: acércate y leerás su historia.</p>
+    <p>En cada parada hay además una pieza, en recuerdo del tesoro visigodo que apareció en el término en 1926. Cada pieza cuenta un trozo de lo que pasó con él.</p>
+    <p class="pc">Arriba a la izquierda ves cuántas llevas y a cuánto está la siguiente. Con <b>R</b> abres la lista completa.</p><p class="tactil">Arriba a la izquierda ves cuántas llevas y a cuánto está la siguiente. En el menú, «Ruta» abre la lista completa.</p></article>
+   <article><h2>Otras formas de verlo</h2>
+    <ul class="teclas pc"><li><b>M</b><span>Plano. Toca un punto o elige una calle y apareces allí</span></li><li><b>V</b><span>Vista aérea. Espacio sube y C baja</span></li><li><b>T</b><span>Mañana, tarde o noche</span></li><li><b>K</b><span>Quitar o poner el sonido</span></li><li><b>H</b><span>Ayuda, con todas las teclas</span></li></ul>
+    <ul class="teclas tactil"><li><b>Plano</b><span>Toca un punto o elige una calle y apareces allí</span></li><li><b>Vista aérea</b><span>Vuela sobre los tejados, con los botones Subir y Bajar</span></li><li><b>Tarde, Noche o Mañana</b><span>Cambia la hora del día</span></li><li><b>Silenciar</b><span>Quita el sonido</span></li></ul></article>
+   <article><h2>Fiestas y opciones</h2>
+    <p>Las fiestas salen solas en sus fechas. Para verlas cualquier día, elígelas en Opciones:</p>
+    <ul class="lista"><li>Alumbrado de Navidad, con su árbol y su tren</li><li>Chisco de San Antón</li><li>Virgen de los Dolores: el Viernes de Dolores, con sus «corrías», y el Viernes Santo, con banda</li><li>Mercadillo del parque, los domingos de 9 a 14 h</li></ul>
+    <p>En Opciones también puedes poner personas por la calle. Si el juego va lento, pulsa «Más fluido».</p></article>
+   <article><h2>Qué es real y qué no</h2>
+    <p>El pueblo parte de datos públicos: edificios del Catastro, relieve y foto aérea del Instituto Geográfico Nacional, y calles de OpenStreetMap. Algunos detalles se ajustaron con indicaciones e imágenes de un vecino, y otros están hechos a ojo.</p>
+    <p>Por eso no todo lo que veas es fiel al pueblo de hoy. Puede haber fachadas, locales, medidas o recorridos distintos de los reales.</p>
+    <p>Es un proyecto lúdico y no oficial. No lo uses para orientarte, medir ni hacer trámites.</p>
+    <p>Tu avance se guarda solo en este navegador.</p><button id="gCred" class="suave">Créditos y licencias</button></article>
+  </div>
+  <footer><button id="gAtras">Atrás</button><i id="gPuntos" aria-hidden="true"></i><button id="gSigue">Siguiente</button></footer></div>
 </section>
 <section id="ficha" class="capa" hidden><div class="hoja corta"><small id="fNum"></small><h2 id="fTit"></h2><p id="fEp"></p><p id="fTx"></p><div id="fTes" class="pieza" hidden><b></b><p></p></div><p id="fSig"></p><button class="cerrar" id="fSeguir">Seguir la ruta</button></div></section>
 <section id="opciones" class="capa" hidden><div class="hoja corta"><header><h2>Opciones</h2><button class="cerrar">Cerrar</button></header>
@@ -64,7 +95,7 @@
   <button id="irMerca" hidden>Ir al mercadillo</button>
   <label class="op">Fiestas <select id="o_fiesta"><option value="auto">Según la fecha</option><option value="navidad">Navidad y Reyes</option><option value="santon">San Antón, 17 de enero</option><option value="dolores">Viernes de Dolores, las «corrías»</option><option value="santo">Viernes Santo, con banda</option><option value="no">Ninguna</option></select></label>
   <button id="irFiesta" hidden>Ir a verlo, de noche</button></div></section>
-<section id="ruta" class="capa" hidden><div class="hoja corta"><header><h2>Ruta de monumentos</h2><button class="cerrar">Cerrar</button></header><p>Diecinueve paradas para conocer el pueblo. Acércate al azulejo con una «i» de cada puerta para leer su historia. En cada una hay además una pieza del tesoro visigodo.</p><ol id="paradas"></ol><h3>La historia del tesoro</h3><ol id="relato"></ol><p id="faltan"></p></div></section>
+<section id="ruta" class="capa" hidden><div class="hoja corta"><header><h2>Ruta de monumentos</h2><button class="cerrar">Cerrar</button></header><p>Veintiuna paradas para conocer el pueblo. Acércate al azulejo con una «i» de cada puerta para leer su historia. En cada una hay además una pieza del tesoro visigodo.</p><ol id="paradas"></ol><h3>La historia del tesoro</h3><ol id="relato"></ol><p id="faltan"></p></div></section>
 <section id="creditos" class="capa" hidden><div class="hoja corta"><header><h2>Créditos</h2><button class="cerrar">Cerrar</button></header>
   <p><b>Relieve y vista desde el aire:</b> modelo digital MDT05 y ortofoto PNOA © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, <a href="https://www.scne.es">scne.es</a>. Datos transformados.</p>
   <p><b>Edificios:</b> Dirección General del Catastro, <a href="https://www.sedecatastro.gob.es">Sede Electrónica del Catastro</a>. Datos transformados. Las fachadas son dibujos aproximados.</p>

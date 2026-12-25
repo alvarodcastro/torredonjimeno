@@ -77,7 +77,7 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
 - `datos/pueblo.json`: calles, edificios y relieve. Se carga con `fetch` desde `juego.js`, con la ruta relativa a `index.html`.
 - `lib/three/`: three.js y su licencia. Se importa como `'three'` gracias al `importmap` de `index.html`.
 - `js/`:
-  - `juego.js`: control, cámara, menús, opciones y bucle.
+  - `juego.js`: control, cámara, menús, opciones y bucle. Incluye el tutorial de entrada (`#guia` en `index.html`): sale la primera vez, se salta con un botón o con Esc y se reabre desde el menú. Los textos con clase `pc` se ven en ordenador y los de clase `tactil`, en móvil. Al añadir un control, una fiesta o una opción, actualizar también el tutorial y el README.
   - `mundo.js`: convierte `pueblo.json` en geometría y llama a todos los lugares.
   - `ruta.js`: textos y posiciones de los 21 puntos de información (`PARADAS`), orden de la ruta (`ORDEN`) e historia del tesoro (`TESORO`). Los capítulos salen en el orden en que se encuentran las piezas y tiene que haber tantos como paradas: al añadir una parada, añadir su capítulo y su sitio en `ORDEN`.
   - `vida.js`: vecinos, pájaros, coches y luz de farolas. `sonido.js`: sonido sintetizado.
