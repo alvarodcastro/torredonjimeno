@@ -21,8 +21,9 @@ export const PARADAS=[
 ['Estatua de doña Egisipa',254.9,82.2,'Bronce, 2023','Egisipa Tirao Gómez (1903-1996) dedicó su vida a atender a los vecinos que lo pasaban mal. En 1995 recibió la Cruz de Oro de la Solidaridad Social, que el Ayuntamiento pidió con el apoyo de 4.442 vecinos. La escultura es de Manuel López y está aquí desde octubre de 2023.'],
 ['Casa de los Balcones',-42.9,223.9,'Principios del siglo XX, ecléctica','La levantó una familia acomodada del aceite. Cuenta los balcones: son veintiocho, de hierro colado y aire modernista, repartidos entre las dos calles que se juntan en su esquina redonda. La calle Navas sigue el trazado de la antigua muralla, y la casa se apoya en él.'],
 ['Pilar de San Roque',-436.4,361.6,'De fecha desconocida','Antes lo llamaban pilar de Blasco. Más que una fuente para llenar cántaros era un abrevadero: aquí paraban a beber los animales. No sabemos cuándo se hizo. Hoy queda recogido en una placita ajardinada, entre las calles Cristóbal Colón y Consolación.'],
-['Antigua estación del Tren del Aceite',1290.6,-429.5,'1893, almacén de mercancías','Por aquí pasaba la línea de Linares a Puente Genil. Llevaba tanto aceite en vagones cisterna que todos la llamaban el Tren del Aceite. Dejó de funcionar a mediados de los años ochenta. Las vías se levantaron y hoy son la Vía Verde; quedan esta nave y su muelle de carga, que guardan lo necesario para cuidar el camino.']];
-export const ORDEN=[0,1,2,13,14,7,15,10,18,4,17,3,16,5,6,11,9,19,8,12];
+['Antigua estación del Tren del Aceite',1290.6,-429.5,'1893, almacén de mercancías','Por aquí pasaba la línea de Linares a Puente Genil. Llevaba tanto aceite en vagones cisterna que todos la llamaban el Tren del Aceite. Dejó de funcionar a mediados de los años ochenta. Las vías se levantaron y hoy son la Vía Verde; quedan esta nave y su muelle de carga, que guardan lo necesario para cuidar el camino.'],
+['San José de la Montaña, el Asilo',426.6,-28.7,'Iglesia de 1930','En el pueblo es «el Asilo»: abrió en enero de 1917 para acoger a ancianos, y hoy también es colegio. La iglesia se inauguró el 30 de diciembre de 1930. Mezcla varios estilos: la torre y la fachada, de ladrillo visto y cerámica vidriada, miran al mudéjar, y la cúpula, al barroco levantino.']];
+export const ORDEN=[0,1,2,13,14,7,15,10,18,4,17,3,16,5,6,20,11,9,19,8,12];
 // La historia del tesoro visigodo, en capítulos: cada pieza encontrada cuenta el siguiente, sea cual sea la parada. Tiene que haber uno por parada.
 // Datos: Turismo de Torredonjimeno (turismodetorredonjimeno.com/tesoro), Diario Jaén (reportaje de 2016) y Wikipedia. Textos propios.
 export const TESORO=[
@@ -37,7 +38,8 @@ export const TESORO=[
 ['Años sin rastro','Durante años nadie supo dónde estaba. En los años cuarenta empezaron a aparecer fragmentos, cada uno por su lado.'],
 ['La pista de las cruces','A Bellas Artes llegó la noticia de que circulaban unas cruces muy antiguas. Tirando de ese hilo se supo de dónde venían.'],
 ['Tres ciudades','Los museos arqueológicos de Córdoba, Barcelona y Madrid compraron lo que fue apareciendo. Por eso el tesoro sigue repartido entre los tres.'],
-['Qué había en la caja','Se conservan alrededor de cien piezas: coronas, cruces, cadenas y letras colgantes, hechas de oro, gemas y pasta de vidrio.'],
+['Qué había en la caja','Se conservan alrededor de cien piezas: coronas, cruces, cadenas y letras colgantes.'],
+['Oro y vidrio','Sí que era oro. Los orfebres lo adornaron con gemas de colores y con pasta de vidrio.'],
 ['Coronas que nadie se puso','Las coronas eran votivas: no se hacían para la cabeza de un rey, sino para regalarlas a una iglesia y colgarlas en ella.'],
 ['Las letras','De las coronas colgaban letras sueltas que formaban las dedicatorias. Gracias a ellas se sabe a quién se ofrecieron.'],
 ['Justa y Rufina','Las ofrendas eran para las santas Justa y Rufina. Primero se pensó en una iglesia de Sevilla; ahora se cree que el templo estaba cerca de aquí.'],
@@ -47,3 +49,8 @@ export const TESORO=[
 ['Los dos juntos','En octubre de 2021 el tesoro se mostró por primera vez junto al de Guarrazar.'],
 ['Cien años','En 2026 se cumplen cien años del hallazgo. Ya tienes las piezas reunidas y la historia entera, algo que al tesoro de verdad todavía le falta.']];
 export const FINAL='¡Tesoro completo! Has reunido todas las piezas. La historia entera está en la ruta de monumentos.';
+
+// La muralla medieval no se ve, pero sigue en el callejero: aviso al pisar esas calles, una vez por partida.
+// El sitio exacto de cada puerta no consta, así que solo se habla del nombre de la calle.
+const pm='Puerta de Martos: esta calle recuerda la muralla que rodeaba el pueblo hacia 1369',pj='Puerta de Jaén: esta calle recuerda la muralla que rodeaba el pueblo hacia 1369',ad='Adarvejo viene de adarve, el camino que corría por lo alto de la muralla',ce='La Cerca: así se llamaba también al muro que cerraba el pueblo';
+export const MURALLA={'Calle Puerta de Martos':pm,'Travesía Puerta de Martos':pm,'Calle Puerta de Jaén':pj,'Travesía Puerta de Jaén':pj,'Calle Adarvejo':ad,'Calle Cerca':ce,'Calle Cerca Baja':ce,'Calle Muralla':'Calle Muralla: por esta parte pasaba el muro medieval. Queda un tramo en las Quebradas','Calle Postiguillo':'Postiguillo: un postigo era una puerta pequeña de la muralla','Calle Navas':'La calle Navas sigue el trazado de la antigua muralla'};

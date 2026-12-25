@@ -5,7 +5,7 @@ import {Vida} from './vida.js';
 import {CENTRO,abierto,enRecinto} from './lugares/mercadillo.js';
 import {FIESTAS,CHISCO,cual,fuego} from './lugares/fiestas.js';
 import * as Son from './sonido.js';
-import {PARADAS,ORDEN,TESORO,FINAL} from './ruta.js';
+import {PARADAS,ORDEN,TESORO,FINAL,MURALLA} from './ruta.js';
 const $=i=>document.getElementById(i),movil=matchMedia('(pointer:coarse)').matches;
 const PIEZAS=PARADAS,LUGARES=ORDEN.map(i=>PARADAS[i].slice(0,3));
 const HORAS=[['Mañana',[-.5,.62,.45],0x2f6fc4,0xc3dcee,0xfff0d8,2.9,0xcfe2f5,0x8a7a62,1.15,0],['Tarde',[-.86,.26,-.32],0x466fae,0xf3c795,0xffb670,2.9,0xc6cfe8,0x8f7358,1.05,0],['Noche',[.4,.6,-.4],0x060c1e,0x1a2745,0x8fa6e0,.6,0x6f86bd,0x3a3440,1.45,1]];
@@ -21,6 +21,7 @@ const sol=new T.DirectionalLight(),hem=new T.HemisphereLight(),mC=cielo(),cie=ne
 sol.castShadow=true;sol.shadow.mapSize.set(movil?1024:2048,movil?1024:2048);sol.shadow.bias=-.0004;sol.shadow.normalBias=.08;E.add(sol,sol.target,hem,cie);
 const luces=[...Array(movil?2:5)].map(()=>{const l=new T.PointLight(0xffb469,0,26,1.5);E.add(l);return l});
 const S={x:32,y:14,z:0,vy:0,yaw:1.9,pit:.06,vuelo:false,hora:0,t:0,jugando:false},tecla={};let W,vida,sombra=null,hechas=new Set(lee('piezas')||[]),joyas=[],mapaBase,mE=.5;
+const muros=new Set(); // avisos de la muralla ya enseñados
 const aviso=(t,s=4)=>{$('aviso').textContent=t;clearTimeout(aviso.t);aviso.t=setTimeout(()=>$('aviso').textContent='',s*1000)};
 function hora(i){S.hora=i;const [n,d,a,b,c,p,h1,h2,hp,no]=HORAS[i];$('bHora').firstChild.data=HORAS[(i+1)%3][0]+' ';mC.uniforms.a.value.set(a);mC.uniforms.b.value.set(b);mC.uniforms.cs.value.set(c);S.sol=new T.Vector3(...d).normalize();mC.uniforms.s.value.copy(S.sol);E.fog.color.set(b);sol.color.set(c);sol.intensity=p;hem.color.set(h1);hem.groundColor.set(h2);hem.intensity=hp;U.noche.value=no;luces.forEach(l=>{l.intensity=60;l.visible=!!no&&!!OP.luces});S.luzT=-9;sombra=null}
 const tam=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?82:70;cam.updateProjectionMatrix()};addEventListener('resize',tam);tam();hora(0);
@@ -125,7 +126,7 @@ let fN=0,fT=0,fE=0;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=
 function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiempo.value=S.t;dibuja.dt=dt;fluye(dt);if(S.jugando&&!abierta())mueve(dt);
  for(const j of joyas){const h=hechas.has(j.i);j.p.rotation.y=Math.atan2(S.x-j.x,j.y-S.y);j.a.material.opacity=h?.3:.5+.2*Math.sin(S.t*2.2);j.a.material.color.set(h?0xffffff:0xe9b020)}
  if(S.jugando&&!abierta())informa();
- dibuja();if(++cua%5===0&&S.jugando){Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n)$('calle').textContent=n}
+ dibuja();if(++cua%5===0&&S.jugando){Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n){$('calle').textContent=n;const m=MURALLA[n];if(m&&!muros.has(m)){muros.add(m);aviso(m,8)}}}
  if(cua%30===0&&S.jugando){const p=sigue();$('pista').textContent=p?`${p.n}, a ${lejos(p)} m`:'Lo has encontrado entero';guarda('pos',[S.x,S.y,S.yaw])}}
 // para pruebas desde la consola
 window.juego={S,R,E,tecla,joyas,hora,vuela,viaja,recoge,ficha,get W(){return W},foto(o={}){Object.assign(S,o);if(!S.vuelo)S.z=W.alto(S.x,-S.y);R.setAnimationLoop(null);dibuja();return R.info.render},mueve,paso};

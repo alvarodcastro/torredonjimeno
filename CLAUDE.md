@@ -79,7 +79,7 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
 - `js/`:
   - `juego.js`: control, cámara, menús, opciones y bucle.
   - `mundo.js`: convierte `pueblo.json` en geometría y llama a todos los lugares.
-  - `ruta.js`: textos y posiciones de los 20 puntos de información (`PARADAS`), orden de la ruta (`ORDEN`) e historia del tesoro (`TESORO`). Los capítulos salen en el orden en que se encuentran las piezas y tiene que haber tantos como paradas: al añadir una parada, añadir su capítulo y su sitio en `ORDEN`.
+  - `ruta.js`: textos y posiciones de los 21 puntos de información (`PARADAS`), orden de la ruta (`ORDEN`) e historia del tesoro (`TESORO`). Los capítulos salen en el orden en que se encuentran las piezas y tiene que haber tantos como paradas: al añadir una parada, añadir su capítulo y su sitio en `ORDEN`.
   - `vida.js`: vecinos, pájaros, coches y luz de farolas. `sonido.js`: sonido sintetizado.
 - `js/base/`:
   - `materiales.js`: sombreadores de muros, tejados, suelo, rejas y vegetación.
@@ -97,6 +97,7 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
 - `js/lugares/`: un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `pilar.js`, `egisipa.js`, `sanroque.js`, `lugares.js`.
   - `mercadillo.js`: puestos de la explanada del parque y del apeadero del autobús, casi todos de ropa. Mientras están, los coches aparcados allí desaparecen. Salen los domingos de 9 a 14 h según el reloj del jugador; en Opciones se pueden ver todos los días o nunca. Se montan la primera vez que hacen falta.
   - `estacion.js`: nave de mercancías y muelle de la antigua estación, en la Vía Verde. Lo monta `viaverde.js`; se sube al muelle por la rampa del sur o saltando.
+  - `sanjose.js`: iglesia y entrada de San José de la Montaña. `parte` divide en trozos la manzana, que en el Catastro es una sola pieza.
   - `fiestas.js`: alumbrado de Navidad, árbol y tren en la plaza (28 de noviembre a 6 de enero) y chisco de San Antón junto al puente (16 a 18 de enero). Se eligen también en Opciones, «Fiestas». Las calles con luces y sus dibujos son orientativos. Para añadir otra fiesta: una entrada en `FIESTAS`, su fecha en `cual` y una función que devuelva `{g,muros}`.
   - `pizarras.js`: pizarras de los bares, con la comida de cada época del año según la fecha (`platos`).
 
