@@ -1,19 +1,28 @@
 // Fiestas del año. Cada una se monta la primera vez que toca y el resto del tiempo no gasta nada.
-// Navidad: alumbrado de calles y plaza, y el tren navideño. San Antón: el chisco del casco antiguo, junto al puente.
+// Navidad: alumbrado de calles y plaza, y el tren navideño. San Antón: el chisco del casco antiguo, junto al puente. Viernes de Dolores y Viernes Santo: semanasanta.js.
 // Fechas y lugares: programas publicados por la prensa local (Andalucía Información, Torredonjimeno Actualidad). La forma de las luces y las calles son orientativas.
 import * as T from 'three';
 import {lin,azar} from '../base/piezas.js';
 import {U} from '../base/materiales.js';
+import {pascua} from './pizarras.js';
+import * as SS from './semanasanta.js';
 export const FIESTAS={
  navidad:{nombre:'el alumbrado de Navidad',ir:[36,17,-1,-.3],aviso:'Es Navidad: el pueblo tiene las luces puestas. De noche se ven mejor'},
- santon:{nombre:'el chisco de San Antón',ir:[-199.5,-88,-.9,.55],aviso:'Es San Antón: hay chisco junto al puente. De noche está encendido'}};
+ santon:{nombre:'el chisco de San Antón',ir:[-199.5,-88,-.9,.55],aviso:'Es San Antón: hay chisco junto al puente. De noche está encendido'},
+ dolores:{nombre:'la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes de Dolores: la Virgen sale de Santa María, por la Plaza de los Dolores'},
+ santo:{nombre:'las «corrías» de la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes Santo: los anderos corren a la Virgen de los Dolores por las calles de Santa María'}};
 export function cual(f=new Date()){const m=f.getMonth(),d=f.getDate();
  if((m===10&&d>=28)||m===11||(m===0&&d<=6))return'navidad';
  if(m===0&&d>=16&&d<=18)return'santon';
+ const p=Math.round((new Date(f.getFullYear(),m,d)-pascua(f.getFullYear()))/864e5);if(p===-9)return'dolores';if(p===-2)return'santo';
  return null}
+const HAZ={navidad:o=>navidad(o),santon:o=>santon(o),dolores:o=>SS.monta(o,false,bombillas),santo:o=>SS.monta(o,true,bombillas)};
 const G={};
-export function pon(que,o){if(que&&!G[que]){G[que]=(que==='navidad'?navidad:santon)(o);o.escena.add(G[que].g)}
+export function pon(que,o){if(que&&!G[que]){G[que]=HAZ[que](o);o.escena.add(G[que].g)}
  for(const k in G){const si=k===que,x=G[k];if(x.puesta===si)continue;x.puesta=si;x.g.visible=si;for(const s of x.muros){const [a,b,c,d]=s,X=[Math.min(a,c)-.5,Math.max(a,c)+.5],Y=[Math.min(b,d)-.5,Math.max(b,d)+.5];if(si)o.cMu.pon(X[0],Y[0],X[1],Y[1],s);else for(const x of[X[0],(X[0]+X[1])/2,X[1]])for(const y of[Y[0],(Y[0]+Y[1])/2,Y[1]]){const l=o.cMu.en(x,y),i=l.indexOf(s);if(i>=0)l.splice(i,1)}}}}
+// la procesión se mueve en cada imagen; las demás fiestas no lo necesitan
+export const anda=(dt,t)=>{for(const k in G)if(G[k].puesta&&G[k].yo){G[k].yo.anda(dt,t);return G[k].yo}return null};
+export const empieza=()=>SS.arranca();
 export const fuego=()=>!!G.santon?.puesta&&U.noche.value>0;
 export const CHISCO=[-206.2,-80.6];
 

@@ -99,6 +99,7 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
   - `estacion.js`: nave de mercancías y muelle de la antigua estación, en la Vía Verde. Lo monta `viaverde.js`; se sube al muelle por la rampa del sur o saltando.
   - `sanjose.js`: iglesia y entrada de San José de la Montaña. `parte` divide en trozos la manzana, que en el Catastro es una sola pieza.
   - `fiestas.js`: alumbrado de Navidad, árbol y tren en la plaza (28 de noviembre a 6 de enero) y chisco de San Antón junto al puente (16 a 18 de enero). Se eligen también en Opciones, «Fiestas». Las calles con luces y sus dibujos son orientativos. Para añadir otra fiesta: una entrada en `FIESTAS`, su fecha en `cual` y una función que devuelva `{g,muros}`.
+  - `semanasanta.js`: la Virgen de los Dolores el Viernes de Dolores (con flores) y el Viernes Santo (con candelería). Sale de Santa María por la Plaza de los Dolores y da la vuelta a la manzana en unos 9 minutos; `VIA` es el recorrido y `CORRE` los tramos que se corren. Recorrido, tramos, número de personas y toque de tambor son aproximados. Figuras sin rostro, que no representan a nadie.
   - `pizarras.js`: pizarras de los bares, con la comida de cada época del año según la fecha (`platos`).
 
 `pueblo.json` (2,8 MB), `tierra.js`, `fachadas.js` y los `three.*.js` son grandes: buscar en ellos con grep en vez de leerlos enteros. No editar `three.*.js`. `pueblo.json` es un archivo generado; no volver a formatearlo.

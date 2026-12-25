@@ -21,7 +21,7 @@ Las imágenes de esta página son capturas del propio juego.
 - **Andar por el pueblo** a pie de calle, con el nombre de cada calle en pantalla.
 - **Seguir la ruta de monumentos**: 21 paradas, cada una con su historia y con un capítulo de la del tesoro visigodo.
 - **Buscar el tesoro visigodo**: en cada parada hay una pieza, en recuerdo del que apareció en el término en 1926.
-- **Vivir las fiestas**: el alumbrado de Navidad y el chisco de San Antón salen en sus fechas, y en Opciones se pueden ver cualquier día.
+- **Vivir las fiestas**: el alumbrado de Navidad, el chisco de San Antón y las «corrías» de la Virgen de los Dolores salen en sus fechas, y en Opciones se pueden ver cualquier día.
 - **Verlo desde el aire**, volando sobre los tejados.
 - **Cambiar la hora**: mañana, tarde o noche, con las farolas encendidas.
 - **Saltar a cualquier sitio** desde el plano, tocando un punto o eligiendo una calle.

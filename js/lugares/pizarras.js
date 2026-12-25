@@ -4,7 +4,7 @@ import * as T from 'three';
 import {lin,azar} from '../base/piezas.js';
 const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 // domingo de Pascua (cálculo gregoriano)
-const pascua=a=>{const g=a%19,c=a/100|0,h=(c-(c>>2)-((8*c+13)/25|0)+19*g+15)%30,i=h-(h/28|0)*(1-(29/(h+1)|0)*((21-g)/11|0)),j=(a+(a>>2)+i+2-c+(c>>2))%7,l=i-j,m=3+((l+40)/44|0);return new Date(a,m-1,l+28-31*(m>>2))};
+export const pascua=a=>{const g=a%19,c=a/100|0,h=(c-(c>>2)-((8*c+13)/25|0)+19*g+15)%30,i=h-(h/28|0)*(1-(29/(h+1)|0)*((21-g)/11|0)),j=(a+(a>>2)+i+2-c+(c>>2))%7,l=i-j,m=3+((l+40)/44|0);return new Date(a,m-1,l+28-31*(m>>2))};
 export function platos(f=new Date()){const m=f.getMonth(),d=Math.round((new Date(f.getFullYear(),m,f.getDate())-pascua(f.getFullYear()))/864e5);
  if(m===11||(m===0&&f.getDate()<7))return['Navidad',['Pestiños','Resol de café'],'Para las sobremesas largas'];
  if(d>=-14&&d<0)return['Semana Santa',['Encebollado','Ponche'],'Lo de estos días'];

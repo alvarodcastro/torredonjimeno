@@ -3,7 +3,7 @@ import {crear,azar} from './mundo.js';
 import {U,cielo} from './base/materiales.js';
 import {Vida} from './vida.js';
 import {CENTRO,abierto,enRecinto} from './lugares/mercadillo.js';
-import {FIESTAS,CHISCO,cual,fuego} from './lugares/fiestas.js';
+import {FIESTAS,CHISCO,cual,fuego,anda,empieza} from './lugares/fiestas.js';
 import * as Son from './sonido.js';
 import {PARADAS,ORDEN,TESORO,FINAL,MURALLA} from './ruta.js';
 const $=i=>document.getElementById(i),movil=matchMedia('(pointer:coarse)').matches;
@@ -100,19 +100,21 @@ function mercado(){if(!W)return;const si=OP.mercadillo==='si'||(OP.mercadillo===
 function fiesta(){if(!W)return;const q=OP.fiesta==='auto'?cual():OP.fiesta==='no'?null:OP.fiesta;$('irFiesta').hidden=!q;if(q===fiesta.hay)return;fiesta.hay=q;W.fiesta(q);dibuja.t=-9;sombra=null}
 setInterval(()=>{mercado();fiesta()},30000);
 $('o_fiesta').addEventListener('change',e=>{OP.fiesta=e.target.value;opciones()});
-$('irFiesta').addEventListener('click',()=>{const [x,y,a,b]=FIESTAS[fiesta.hay].ir;viaja(x,y);S.yaw=Math.atan2(-a,b);S.pit=.12;hora(2)});
+$('irFiesta').addEventListener('click',()=>{empieza();const [x,y,a,b]=FIESTAS[fiesta.hay].ir;viaja(x,y);S.yaw=Math.atan2(-a,b);S.pit=.12;hora(2)});
 $('o_mercadillo').addEventListener('change',e=>{OP.mercadillo=e.target.value;opciones()});
 $('irMerca').addEventListener('click',()=>{viaja(CENTRO[0],CENTRO[1]);S.yaw=Math.atan2(-CENTRO[2],CENTRO[3])});
 for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).addEventListener('change',e=>{OP[k]=+e.target.checked;opciones()});$('o_nitidez').addEventListener('change',e=>{OP.nitidez=e.target.value;opciones()});
 $('oRapido').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:0,sombras:0,luces:0,nitidez:'baja'});opciones()});$('oBonito').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:1,sombras:1,luces:1,nitidez:'auto'});opciones()});
 
 // --- bucle
-let ult=performance.now(),cua=0,camina=0;
+let proce=null,ult=performance.now(),cua=0,camina=0;
 function mueve(dt){const f=(tecla.KeyW||tecla.ArrowUp||0)-(tecla.KeyS||tecla.ArrowDown||0)-joy.y,l=(tecla.KeyD||0)-(tecla.KeyA||0)+joy.x;S.yaw+=((tecla.ArrowLeft||0)-(tecla.ArrowRight||0))*1.9*dt;
  const m=Math.hypot(f,l),k=m>1?1/m:1,cor=tecla.ShiftLeft||tecla.ShiftRight||(m>.97&&(joy.x||joy.y)),v=S.vuelo?(cor?150:55):(cor?8.5:3.6),sn=Math.sin(S.yaw),cs=Math.cos(S.yaw),dx=(-sn*f+cs*l)*k*v*dt,dy=(cs*f+sn*l)*k*v*dt,[X0,X1,Y0,Y1]=W.ext;
  if(S.vuelo){S.x+=dx;S.y+=dy;S.z+=((tecla.Space||0)-(tecla.KeyC||0))*45*dt;S.z=Math.max(S.z,W.alto(S.x,-S.y)+16);S.z=Math.min(S.z,900)}
  else{const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.25));for(let i=0;i<n;i++){const [a,b]=W.choca(S.x+dx/n,S.y+dy/n,.36,S.z);if(W.dentro(a,b)&&!W.dentro(S.x,S.y))break;S.x=a;S.y=b}const g=W.apoyo(S.x,S.y,S.z);if(tecla.Space&&S.z<=g+.02)S.vy=5.4;S.vy-=12*dt;S.z+=S.vy*dt;if(S.z<g||(S.vy<=0&&S.z-g<.25)){S.z=g;S.vy=0}const c0=Math.floor(camina);camina+=Math.hypot(dx,dy)/(cor?1.3:.8);if(m>.1&&Math.floor(camina)!==c0&&S.vy===0)Son.pisa()}
  S.x=Math.max(X0+30,Math.min(X1-30,S.x));S.y=Math.max(Y0+30,Math.min(Y1-30,S.y))}
+// el paso no atraviesa a quien juega: lo aparta a un lado
+function aparta(p){if(S.vuelo||!p.fuera)return;const c=Math.cos(p.ang),s=Math.sin(p.ang),x=S.x-p.x,y=S.y-p.y,u=x*c+y*s,v=y*c-x*s;if(Math.abs(u)>3.4||Math.abs(v)>1.45)return;const w=(v<0?-1:1)*1.45,[a,b]=W.choca(p.x+c*u-s*w,p.y+s*u+c*w,.36,S.z);if(!W.dentro(a,b)){S.x=a;S.y=b}}
 function dibuja(){const s=S.vuelo?Math.min(420,120+(S.z-W.alto(S.x,-S.y))*1.6):95,c=sol.shadow.camera;if(c.right!==s){c.left=c.bottom=-s;c.right=c.top=s;c.near=1;c.far=1400;c.updateProjectionMatrix()}
  const q=2*s/sol.shadow.mapSize.x*8,ad=S.vuelo?s*.5:30,fx=Math.round((S.x-Math.sin(S.yaw)*ad)/q)*q,fy=Math.round((S.y+Math.cos(S.yaw)*ad)/q)*q;
  // las sombras solo se recalculan al alejarse un poco: es lo mismo a la vista y ahorra dibujar el pueblo dos veces
@@ -124,9 +126,10 @@ function dibuja(){const s=S.vuelo?Math.min(420,120+(S.z-W.alto(S.x,-S.y))*1.6):9
 // si el aparato va justo, baja la definición poco a poco; si va sobrado, la recupera
 let fN=0,fT=0,fE=0;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=dt;if(++fN<50)return;const m=fT/fN;fN=fT=0;if(OP.fps)$('fps').textContent=`${Math.round(1/m)} imágenes por segundo, definición ${Math.round(pr/PRM*100)} %`;if(OP.nitidez!=='auto')return;if(fE>0){fE--;return}const v=m>.030?Math.max(.7,pr-.25):m>.0215?Math.max(Math.min(1,PRM),pr-.2):m<.0185&&pr<PRM?Math.min(PRM,pr+.1):pr;if(Math.abs(v-pr)>.01){fE=v>pr?6:1;pr=v;R.setPixelRatio(pr)}}
 function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiempo.value=S.t;dibuja.dt=dt;fluye(dt);if(S.jugando&&!abierta())mueve(dt);
+ proce=anda(dt,S.t);if(proce&&S.jugando)aparta(proce);
  for(const j of joyas){const h=hechas.has(j.i);j.p.rotation.y=Math.atan2(S.x-j.x,j.y-S.y);j.a.material.opacity=h?.3:.5+.2*Math.sin(S.t*2.2);j.a.material.color.set(h?0xffffff:0xe9b020)}
  if(S.jugando&&!abierta())informa();
- dibuja();if(++cua%5===0&&S.jugando){Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n){$('calle').textContent=n;const m=MURALLA[n];if(m&&!muros.has(m)){muros.add(m);aviso(m,8)}}}
+ dibuja();if(++cua%5===0&&S.jugando){Son.procesion(S,proce);Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n){$('calle').textContent=n;const m=MURALLA[n];if(m&&!muros.has(m)){muros.add(m);aviso(m,8)}}}
  if(cua%30===0&&S.jugando){const p=sigue();$('pista').textContent=p?`${p.n}, a ${lejos(p)} m`:'Lo has encontrado entero';guarda('pos',[S.x,S.y,S.yaw])}}
 // para pruebas desde la consola
 window.juego={S,R,E,tecla,joyas,hora,vuela,viaja,recoge,ficha,get W(){return W},foto(o={}){Object.assign(S,o);if(!S.vuelo)S.z=W.alto(S.x,-S.y);R.setAnimationLoop(null);dibuja();return R.info.render},mueve,paso};
