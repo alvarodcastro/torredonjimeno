@@ -4,7 +4,7 @@ import * as T from 'three';
 import {lin,azar,banco} from '../base/piezas.js';
 import {enPaso} from './paisaje.js';
 const ENTRADAS=[[-1040,515],[312,-1130],[2330,-345]]; // carreteras de Córdoba y de Martos, y avenida de Jaén
-export function levanta({escena,trozo,caja,alto,dVia,dEd,dentro,propia,pared1,calles,coches,paradas,detalle,movil,cMu,muroSeg}){
+export function levanta({sinCubo,escena,trozo,caja,alto,dVia,dEd,dentro,propia,pared1,calles,coches,paradas,detalle,movil,cMu,muroSeg}){
  const geo=(P)=>{const p=[],c=[];for(const [g0,k] of P){const g=g0.index?g0.toNonIndexed():g0,a=g.attributes.position.array;for(const v of a)p.push(v);for(let i=0;i<a.length;i+=3)c.push(...k)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();return g};
  const cj=(w,h,d,x,y,z)=>new T.BoxGeometry(w,h,d).translate(x,y,z),mat=new T.MeshLambertMaterial({vertexColors:true}),M=new T.Matrix4(),q=new T.Quaternion(),q2=new T.Quaternion(),Z=new T.Vector3(0,0,1),Y=new T.Vector3(0,1,0),U1=new T.Vector3(1,1,1);
  // L: [x, y, ángulo, color]; agrupado por zonas para no dibujar lo que queda lejos
@@ -13,7 +13,7 @@ export function levanta({escena,trozo,caja,alto,dVia,dEd,dentro,propia,pared1,ca
  const lejosDe=(L,x,y,d)=>L.every(o=>Math.hypot(o[0]-x,o[1]-y)>d),visto=(x,y)=>propia(x,y)||enPaso(x,y)||paradas.some(p=>Math.hypot(p[1]-x,p[2]-y)<16);
  // --- contenedores: grupos junto al bordillo en calles con sitio para que se siga pasando
  const CO=[],GR=[],VI=[],col=[[.27,.37,.29],[.80,.62,.08],[.08,.22,.50]].map(c=>new T.Color(...lin(...c)));let s=1;
- for(const c of calles)if(c.cl===1&&c.w>=5.4&&c.w<8)recorre(c,14,9,(x,y,ex,ey,mar)=>{s++;if(GR.length>=80||mar<7||dEd(x,y)>16||!lejosDe(GR,x,y,185)||visto(x,y))return;const l=azar(s)<.5?1:-1,o=(c.w/2-.62)*l,X=x-ey*o,Y1=y+ex*o;if(coches.some(k=>Math.hypot(k[0]-X,-k[2]-Y1)<7))return;const T4=[-3,-1,1,3].map(u=>[X+ex*u,Y1+ey*u]);if(T4.some(p=>dentro(p[0],p[1],.9)||dVia(p[0],p[1])>-.3||dVia(p[0]-ey*l*1.1,p[1]+ex*l*1.1)<-.1))return;
+ for(const c of calles)if(c.cl===1&&c.w>=5.4&&c.w<8)recorre(c,14,9,(x,y,ex,ey,mar)=>{s++;if(GR.length>=80||mar<7||dEd(x,y)>16||!lejosDe(GR,x,y,185)||visto(x,y))return;const l=azar(s)<.5?1:-1,o=(c.w/2-.62)*l,X=x-ey*o,Y1=y+ex*o;if(coches.some(k=>Math.hypot(k[0]-X,-k[2]-Y1)<7))return;const T4=[-3,-1,1,3].map(u=>[X+ex*u,Y1+ey*u]);if(T4.some(p=>dentro(p[0],p[1],.9)||sinCubo(p[0]-ey*l*1.6,p[1]+ex*l*1.6)||dVia(p[0],p[1])>-.3||dVia(p[0]-ey*l*1.1,p[1]+ex*l*1.1)<-.1))return;
   GR.push([x,y]);const a=Math.atan2(ey,ex)+(l>0?0:Math.PI);T4.slice(0,3).forEach((p,i)=>CO.push([p[0],p[1],a,col[i===0?0:i]]));VI.push([T4[3][0],T4[3][1],a]);muroSeg([X-ex*3.9,Y1-ey*3.9],[X+ex*3.8,Y1+ey*3.8])});
  {const B=[1,1,1],N=[.03,.03,.032],cu=new T.CylinderGeometry(1.19,1.02,1.22,4,1).rotateY(Math.PI/4).scale(1.04,1,.68).translate(0,.80,0);pon(geo([[cu,B],[cj(1.78,.07,1.2,0,1.43,0),N],[cj(1.7,.12,1.05,0,1.5,-.06),B],[cj(1.6,.04,.05,0,1.22,.62),N],[cj(.5,.3,.02,0,.95,.575),[.8,.8,.78]],...[-.66,.66].flatMap(x=>[-.4,.4].map(z=>[new T.CylinderGeometry(.09,.09,.06,8).rotateZ(1.5708).translate(x,.1,z),N]))]),CO,movil?90:190);
   pon(geo([[new T.SphereGeometry(.72,12,7,0,6.2832,0,1.75).scale(1,1.15,1).translate(0,.86,0),lin(.10,.40,.24)],[new T.CylinderGeometry(.71,.62,.75,12).translate(0,.4,0),lin(.10,.36,.22)],[new T.CylinderGeometry(.13,.13,.06,10).rotateX(1.5708).translate(0,1.2,.6),N]]),VI,movil?90:190)}
