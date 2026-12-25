@@ -1,6 +1,6 @@
 // Ruta de monumentos: [nombre, este, norte, época y estilo, historia]. Metros desde el Ayuntamiento: punto junto a la puerta o la entrada, donde va el marcador.
 // El índice identifica la pieza guardada en cada navegador: añadir siempre al final y ordenar en ORDEN.
-// Datos: web del Ayuntamiento (tosiria.com), Jaén Paraíso Interior y andalucia.com. Textos propios.
+// Datos: web del Ayuntamiento (tosiria.com), Jaén Paraíso Interior, andalucia.com y Cuadernos de Arte de la Universidad de Granada (Pilar de Martingordo), BOE del 24 de febrero de 1995, La Contra de Jaén y web del escultor Manuel López (doña Egisipa). Textos propios.
 export const PARADAS=[
 ['Ayuntamiento',5.4,6.2,'Siglo XVII, manierista','Se terminó en 1642 y no solo fue casa del Cabildo: abajo a la derecha estaba la cárcel y a la izquierda el pósito, donde se guardaba el grano. Cuenta los arcos de la galería: son once, sobre columnas dobles.'],
 ['Iglesia de San Pedro',-31.2,-67.3,'Siglo XVI, Renacimiento','Ocupa el solar de un templo medieval. Francisco del Castillo empezó la obra hacia 1560 y se consagró en 1594. Dentro, ocho grandes columnas toscanas separan tres naves cubiertas con madera de tradición mudéjar.'],
@@ -16,6 +16,8 @@ export const PARADAS=[
 ['Parque municipal',803,-178,'Jardín hecho entre vecinos','Los propios vecinos ayudaron a construirlo con su trabajo. Se pensó también como jardín botánico: fuera del paseo central, los árboles se plantaron por parejas de cada especie.'],
 ['Ermita de Consolación',-2068.9,729.4,'Siglos XV a XVII, gótico y barroco','Has salido del pueblo, entre olivos. La tradición une esta ermita a la victoria de 1471, cuando las tropas del marqués de Villena rechazaron un ataque granadino. La sacristía gótica es de época de los Reyes Católicos.'],
 ['Puente de San Sebastián',-198.6,-98.2,'Siglo XVI, Renacimiento','Muchos lo llaman el puente romano, y puede que antes hubiera otro, pero el que ves es una obra renacentista: un solo arco de piedra sobre el arroyo Salado. Salía de la desaparecida Puerta de Martos. Al encauzar el arroyo quedó medio enterrado.'],
-['Fuente de Afuera',-237.6,-136.8,'Al pie del Calvario','Quizá sea la fuente más antigua de Torredonjimeno. Cuatro caños llenan un pilar largo, pegado a un muro de piedra que sujeta la ladera. Desde aquí sube el camino del vía crucis.']];
-export const ORDEN=[0,1,2,13,14,7,10,4,3,5,6,11,9,8,12];
+['Fuente de Afuera',-237.6,-136.8,'Al pie del Calvario','Quizá sea la fuente más antigua de Torredonjimeno. Cuatro caños llenan un pilar largo, pegado a un muro de piedra que sujeta la ladera. Desde aquí sube el camino del vía crucis.'],
+['Pilar de Martingordo',146.1,-320.7,'De 1490, rehecho en 1791','La Orden de Calatrava mandó hacer esta fuente en 1490, a la salida hacia Martos. La gente llenaba los cántaros en los tres caños del pasillo y los animales bebían aparte, en el pilón. La baranda se puso en 1877, porque algún vecino acababa en el agua.'],
+['Estatua de doña Egisipa',254.9,82.2,'Bronce, 2023','Egisipa Tirao Gómez (1903-1996) dedicó su vida a atender a los vecinos que lo pasaban mal. En 1995 recibió la Cruz de Oro de la Solidaridad Social, que el Ayuntamiento pidió con el apoyo de 4.442 vecinos. La escultura es de Manuel López y está aquí desde octubre de 2023.']];
+export const ORDEN=[0,1,2,13,14,7,15,10,4,3,16,5,6,11,9,8,12];
 export const FINAL='El tesoro auténtico apareció en 1926 en los Majanos de Garañón, dentro del término de Torredonjimeno. Eran coronas votivas y cruces del siglo VII dedicadas a las santas Justa y Rufina. Una parte se destruyó tras el hallazgo, y lo que queda se reparte entre museos de Córdoba, Madrid y Barcelona. En 2026 se cumplen cien años.';

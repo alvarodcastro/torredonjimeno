@@ -19,7 +19,7 @@ Las imágenes de esta página son capturas del propio juego.
 ## Qué puedes hacer
 
 - **Andar por el pueblo** a pie de calle, con el nombre de cada calle en pantalla.
-- **Seguir la ruta de monumentos**: 15 paradas, cada una con su historia.
+- **Seguir la ruta de monumentos**: 17 paradas, cada una con su historia.
 - **Buscar el tesoro visigodo**: en cada parada hay una pieza, en recuerdo del que apareció en el término en 1926.
 - **Verlo desde el aire**, volando sobre los tejados.
 - **Cambiar la hora**: mañana, tarde o noche, con las farolas encendidas.

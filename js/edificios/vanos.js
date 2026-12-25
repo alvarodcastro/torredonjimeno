@@ -21,7 +21,7 @@ export function vanos(){
  const H=[],C=[],U={tH:{value:null},tC:{value:null},tG:{value:tG},tP:{value:tP}};
  // apunta una fachada y devuelve el número con que la busca el material
  const pon=(ref,L,a,b)=>{const n0=lista.length,d=[b[0]-a[0],b[1]-a[1]];if(n0>=va.length)throw Error('demasiadas fachadas');lista.push({ref,L,n:n0,a,d,q:Math.max(.01,d[0]**2+d[1]**2)});const F=FACHADAS[ref],I=H.length/4,gw=Math.ceil(L/CE),gh=Math.ceil(F.alto/CE),c0=C.length,n=F.huecos.length,de=new Float32Array(gw*gh).fill(9);for(let i=0;i<gw*gh;i++)C.push(0);
-  H.push(gw,gh,c0,L,...hex(F.marco),F.alto,...hex(F.mad||'#5e341c'),n0,...hex(F.per||'#c9bfa4'),0,...hex(F.coch||'#9aa0a3'),0);
+  H.push(gw,gh,c0,L,...hex(F.marco),F.alto,...hex(F.mad||'#5e341c'),n0,...hex(F.per||'#c9bfa4'),F.sinCerco||0,...hex(F.coch||'#9aa0a3'),0);
   F.huecos.forEach(([fx,y,w0,h,t],i)=>{const w=Math.min(w0,L*.94),cx=fx*L,s=t==='o'?-1:/[aAC]/.test(t)?(F.rebaja&&y===0&&t==='a'?F.rebaja:Math.max(.35,Math.min(1,h*.45/(w/2)))):0,k=I*1.7+i*3.1;
    // s: flecha del arco (0 recto, -1 redondo). Avisos: 1 reja, 2 cerco claro de aluminio, 4 persiana
    H.push(cx,y,w/2,h,TIPO[t]||1,s,azar(k),(t==='g'?1:0)+(t==='V'?6:0)+(t==='V'?.35+.6*azar(k+1):0)*.999);
@@ -41,7 +41,7 @@ if(h>0){vec4 A=FH(I+3+2*h),B=FH(I+4+2*h);float e=px*.6+.003,cu=u-A.x,hw=A.z,y0=A
  float ys=alto?y0:-9.,ab=s<0.?y0+hw-sqrt(max(0.,1.-cu*cu/(hw*hw)))*hw:ys,am=s<0.?y0+hw-sqrt(max(0.,1.-cu*cu/((hw+.13)*(hw+.13))))*(hw+.13):ys-.13;
  float o=smoothstep(hw+e,hw-e,abs(cu))*smoothstep(ab-e,ab+e,v)*smoothstep(dintel(cu,hw,y1,s,0.)+e,dintel(cu,hw,y1,s,0.)-e,v);
  float m=smoothstep(hw+.13+e,hw+.13-e,abs(cu))*smoothstep(am-e,am+e,v)*smoothstep(dintel(cu,hw,y1,s,.13)+e,dintel(cu,hw,y1,s,.13)-e,v);
- vec3 marco=FH(I+1).rgb,f=mix(c,marco,m);
+ vec3 marco=FH(I+3).a>.5&&ti==4?c:FH(I+1).rgb,f=mix(c,marco,m);
  if(alto&&s>=0.){vec2 l=vec2(abs(cu),v-y0);float al=smoothstep(hw+.2+e,hw+.2-e,l.x);f=mix(f,marco*1.1,al*smoothstep(-.17-e,-.17+e,l.y)*smoothstep(-.08+e,-.08-e,l.y));f*=1.-.3*al*smoothstep(-.25-e,-.25+e,l.y)*smoothstep(-.17+e,-.17-e,l.y);}
  if(o>0.){vec3 g,mad=FH(I+2).rgb;float fo=ti==5?.5:ti==2?.2:ti==3?.14:.17;vec2 P=vec2(cu,v)-clamp(vD.xy/max(vD.z,.02),-7.,7.)*fo;float yc=dintel(clamp(P.x,-hw,hw),hw,y1,s,0.),yb=s<0.?y0+hw-sqrt(max(0.,1.-P.x*P.x/(hw*hw)))*hw:ys;vec3 ja=mix(c,marco,.8);
   if(abs(P.x)>hw)g=ja*.66;else if(P.y>yc)g=ja*.42;else if(P.y<yb)g=ja*.95;
