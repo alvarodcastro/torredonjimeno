@@ -545,7 +545,7 @@ export function casas(){
   for(const h of R.H){pon(h.t*16+Math.floor(azar(w0+h.c*3.1+h.fl*17.7)*16),128,h.hw*100,h.pe*255);pon(h.y0*80,h.y1*80,h.a,0)}
   return{I,Q1:o.F+10*R.nG+640*R.nU,...R}};
  // balcones, rejas voladas, aparatos de aire y toldos, con piezas de pocos triángulos
- const relieve=({K,caja,V,S,R,p,q,L,by,id,k,F,H,plano})=>{
+ const relieve=({K,caja,V,S,R,p,q,L,by,id,k,F,H,plano,raso})=>{
   const hierro=HIERROS[S.r(47)<.72?0:S.r(47)<.84?1:S.r(47)<.93?2:3],dib=S.r(48)<.3?2:1,cierre=S.era>0&&F<5&&S.r(49)<.1,sinRemate=S.r(51)<.3;
   const ex=(q[0]-p[0])/L,ey=(q[1]-p[1])/L,X=(u,o)=>[p[0]+ex*u+ey*o,p[1]+ey*u-ex*o],z=[0,0,0],uno=[1,1,1];
   const cua=(A,B,C,D,c,m)=>{K.r.tri(A,B,C,c,m?[m[0],m[1],m[2]]:z);K.r.tri(A,C,D,c,m?[m[0],m[2],m[3]]:z)};
@@ -555,7 +555,7 @@ export function casas(){
   const acristala=(a,b,y)=>{const P=[X(a,0),X(a,.5),X(b,.5),X(b,0)];for(let j=0;j<3;j++){const A=P[j],B=P[j+1],l=j===1?b-a:.5;cua(V(A,y),V(B,y),V(B,y+2.4),V(A,y+2.4),MARCOS[S.r(50)<.7?0:1],[[0,0,-4],[l,0,-4],[l,2.4,-4],[0,2.4,-4]])}cj((a+b)/2,y+2.4,y+2.5,(b-a)/2+.04,.54,BLA)};
   // moldura corrida: solo el frente y la cara de abajo, que son las que se ven desde la calle
   const moldura=(y0,y1,o,c)=>{const A=X(-.04,o),B=X(L+.04,o);cua(V(A,y0),V(B,y0),V(B,y1),V(A,y1),c);cua(V(X(-.04,0),y0),V(X(L+.04,0),y0),V(B,y0),V(A,y0),c)};
-  if(k<3&&L>1.5){if(S.band&3){const c=lin(S.d.marco);for(let f=1;f<((S.band&2)?F:Math.min(F,2));f++)moldura(by+f*3.1-.2,by+f*3.1+.03,.05,c)}if(plano&&!sinRemate)moldura(by+H+.72,by+H+.85,.09,BLA)}
+  if(k<3&&L>1.5){if(S.band&3){const c=lin(S.d.marco);for(let f=1;f<((S.band&2)?F:Math.min(F,2));f++)moldura(by+f*3.1-.2,by+f*3.1+.03,.05,c)}if(plano&&!sinRemate){const t=by+H+(raso?-.35:.85);moldura(t-.13,t,.09,BLA)}}
   const balcon=(a,b,y)=>{const m=(a+b)/2,s=(b-a)/2;cj(m,y-.14,y+.02,s,.5,BLA);if(cierre)return acristala(a,b,y);if(!S.balaustre)return verja(a,b,.48,y,y+1);
    for(let u=a+.08;u<b;u+=.24)cua(V(X(u-.045,.44),y),V(X(u+.045,.44),y),V(X(u+.045,.44),y+.86),V(X(u-.045,.44),y+.86),BLA);cj(m,y+.84,y+.96,s,.14,BLA,.37);for(const u of[a+.05,b-.05])cj(u,y,y+.9,.05,.4,BLA)};
   const f0=new Map();for(const h of R.H)if(h.bal)(f0.get(h.fl)||f0.set(h.fl,[]).get(h.fl)).push(h);
