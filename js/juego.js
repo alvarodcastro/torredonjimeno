@@ -15,7 +15,7 @@ const guarda=(k,v)=>{try{localStorage.setItem('tdj_'+k,JSON.stringify(v))}catch{
 const R=new T.WebGLRenderer({canvas:$('gl'),antialias:!movil,powerPreference:'high-performance'});
 // opciones que elige quien juega; de serie todo encendido salvo las personas y el contador de imágenes
 const OP={personas:0,pajaros:1,sombras:1,luces:1,fps:0,nitidez:'auto',mercadillo:'auto',fiesta:'auto',...lee('opciones2')};
-const PRM=Math.min(devicePixelRatio,movil?1.5:2);let pr=PRM;R.setPixelRatio(pr);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+const PRM=Math.min(devicePixelRatio,movil?1.5:2);let pr=OP.nitidez==='auto'&&movil?Math.min(PRM,Math.max(.7,lee('def')||PRM)):PRM;R.setPixelRatio(pr);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
 const E=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.12,26000);cam.rotation.order='YXZ';E.fog=new T.Fog(0xc3dcee,300,15000);
 const sol=new T.DirectionalLight(),hem=new T.HemisphereLight(),mC=cielo(),cie=new T.Mesh(new T.SphereGeometry(10,48,24),mC);cie.frustumCulled=false;cie.renderOrder=9; // el cielo se pinta al final: solo donde no hay nada delante
 
@@ -128,23 +128,24 @@ function mueve(dt){const f=(tecla.KeyW||tecla.ArrowUp||0)-(tecla.KeyS||tecla.Arr
  S.x=Math.max(X0+30,Math.min(X1-30,S.x));S.y=Math.max(Y0+30,Math.min(Y1-30,S.y))}
 // el paso no atraviesa a quien juega: lo aparta a un lado
 function aparta(p){if(S.vuelo||!p.fuera)return;const c=Math.cos(p.ang),s=Math.sin(p.ang),x=S.x-p.x,y=S.y-p.y,u=x*c+y*s,v=y*c-x*s;if(Math.abs(u)>3.4||Math.abs(v)>1.45)return;const w=(v<0?-1:1)*1.45,[a,b]=W.choca(p.x+c*u-s*w,p.y+s*u+c*w,.36,S.z);if(!W.dentro(a,b)){S.x=a;S.y=b}}
-function dibuja(){const s=S.vuelo?Math.min(420,120+(S.z-W.alto(S.x,-S.y))*1.6):95,c=sol.shadow.camera;if(c.right!==s){c.left=c.bottom=-s;c.right=c.top=s;c.near=1;c.far=1400;c.updateProjectionMatrix()}
+function dibuja(){const s=S.vuelo?Math.min(420,120+(S.z-W.alto(S.x,-S.y))*1.6):movil?72:95,c=sol.shadow.camera;if(c.right!==s){c.left=c.bottom=-s;c.right=c.top=s;c.near=1;c.far=1400;c.updateProjectionMatrix()}
  const q=2*s/sol.shadow.mapSize.x*8,ad=S.vuelo?s*.5:30,fx=Math.round((S.x-Math.sin(S.yaw)*ad)/q)*q,fy=Math.round((S.y+Math.cos(S.yaw)*ad)/q)*q;
  // las sombras solo se recalculan al alejarse un poco: es lo mismo a la vista y ahorra dibujar el pueblo dos veces
- if(!sombra||sombra[2]!==s||sombra[3]!==S.sol||Math.hypot(fx-sombra[0],fy-sombra[1])>s*.13||(OP.personas&&!movil&&cua%3===0)){sombra=[fx,fy,s,S.sol];sol.target.position.set(fx,W.alto(fx,-fy),-fy);sol.position.copy(sol.target.position).addScaledVector(S.sol,650);R.shadowMap.needsUpdate=true}
+ if(!sombra||sombra[2]!==s||sombra[3]!==S.sol||Math.hypot(fx-sombra[0],fy-sombra[1])>s*(movil?.2:.13)||(OP.personas&&!movil&&cua%3===0)){sombra=[fx,fy,s,S.sol];sol.target.position.set(fx,W.alto(fx,-fy),-fy);sol.position.copy(sol.target.position).addScaledVector(S.sol,650);R.shadowMap.needsUpdate=true}
  if(S.t-(dibuja.t??-9)>.25||Math.hypot(S.x-(dibuja.x??1e9),S.y-dibuja.y)>12){dibuja.t=S.t;dibuja.x=S.x;dibuja.y=S.y;W.ajusta(S.x,S.y,S.z-W.alto(S.x,-S.y))}
  cam.position.set(S.x,S.z+(S.vuelo?0:1.66+Math.sin(camina*3.1416)*.025),-S.y);cam.rotation.set(S.pit+.0013,S.yaw,0);cie.position.copy(cam.position);
  if(U.noche.value&&OP.luces&&S.t-(S.luzT??-9)>.3){S.luzT=S.t;const l=W.farolas.map(f=>[f,(f[0]-S.x)**2+(f[2]+S.y)**2]).sort((a,b)=>a[1]-b[1]);luces.forEach((p,i)=>p.position.set(l[i][0][0],l[i][0][1]+4.1,l[i][0][2]))}
  vida.mueve(dibuja.dt||0,S,R);dibuja.dt=0;W.olivar(S.x,S.y);R.render(E,cam)}
 // si el aparato va justo, baja la definición poco a poco; si va sobrado, la recupera
-let fN=0,fT=0,fE=0,fM=PRM,fS=false;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=dt;if(++fN<50)return;const m=fT/fN;fN=fT=0;if(OP.fps)$('fps').textContent=`${Math.round(1/m)} imágenes por segundo, definición ${Math.round(pr/PRM*100)} %`;if(OP.nitidez!=='auto')return;if(fE>0){fE--;return}const v=m>.045?Math.max(.7,pr-.5):m>.030?Math.max(.7,pr-.25):m>.0215?Math.max(Math.min(1,PRM),pr-.2):m<.0185&&pr<fM?Math.min(fM,pr+.1):pr;if(Math.abs(v-pr)>.01){if(v<pr&&fS)fM=v;fS=v>pr; // si al subirla se atasca, no lo intenta más: cambiar el tamaño del lienzo una y otra vez también gasta memoria
- fE=v>pr?6:1;pr=v;R.setPixelRatio(pr)}}
+let fN=0,fT=0,fE=0,fM=PRM,fS=false;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=dt;if(++fN<50)return;const m=fT/fN;fN=fT=0;if(OP.fps)$('fps').textContent=`${Math.round(1/m)} imágenes por segundo, definición ${Math.round(pr/PRM*100)} %`;if(OP.nitidez!=='auto')return;if(fE>0){fE--;return}const v=m>.045?Math.max(.7,pr-.5):m>.030?Math.max(.7,pr-.25):m>.0215?Math.max(Math.min(1,PRM),pr-.2):m<.0185&&pr<fM?Math.min(fM,pr+(movil?.25:.1)):pr;if(Math.abs(v-pr)>.01){if(v<pr&&fS)fM=v;fS=v>pr; // si al subirla se atasca, no lo intenta más: cambiar el tamaño del lienzo una y otra vez también gasta memoria
+ fE=v>pr?6:1;pr=v;if(movil)guarda('def',pr);R.setPixelRatio(pr)}}
 function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiempo.value=S.t;dibuja.dt=dt;fluye(dt);if(S.jugando&&!abierta())mueve(dt);
  proce=anda(dt,S.t);if(proce&&S.jugando)aparta(proce);
  for(const j of joyas){const h=hechas.has(j.i);j.p.rotation.y=Math.atan2(S.x-j.x,j.y-S.y);j.a.material.opacity=h?.3:.5+.2*Math.sin(S.t*2.2);j.a.material.color.set(h?0xffffff:0xe9b020)}
  if(S.jugando&&!abierta())informa();
  dibuja();if(++cua%5===0&&S.jugando){Son.procesion(S,proce);Son.ambiente(S,U.noche.value>0,[[717,-170,34],[44.2,15.8,24]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n){$('calle').textContent=n;const m=MURALLA[n];if(m&&!muros.has(m)){muros.add(m);aviso(m,8)}}}
- if(cua%30===0&&S.jugando){const p=sigue();$('pista').textContent=p?`${p.n}, a ${lejos(p)} m`:'Lo has encontrado entero';guarda('pos',[S.x,S.y,S.yaw])}}
+ if(cua%30===0&&S.jugando){const p=sigue();$('pista').textContent=p?`${p.n}, a ${lejos(p)} m`:'Lo has encontrado entero';if(cua%180===0)guarda('pos',[S.x,S.y,S.yaw])}}
+addEventListener('pagehide',()=>{if(S.jugando)guarda('pos',[S.x,S.y,S.yaw])});
 // para pruebas desde la consola
 window.juego={S,R,E,tecla,joyas,hora,vuela,viaja,recoge,ficha,get W(){return W},foto(o={}){Object.assign(S,o);if(!S.vuelo)S.z=W.alto(S.x,-S.y);R.setAnimationLoop(null);dibuja();return R.info.render},mueve,paso};
 

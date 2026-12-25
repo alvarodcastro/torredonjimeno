@@ -85,3 +85,7 @@ export function arbolado({planta,une,cil,bola,mH,alto,movil,jard,otros}){
  const FL=[lin(.93,.45,.12),lin(.95,.76,.15),lin(.86,.30,.48)],q=[];for(let i=0;i<9;i++){const a=i*2.4,r=.24*Math.sqrt(azar(i+3));q.push(bola(.1,Math.cos(a)*r,.1,Math.sin(a)*r,V3,0));q.push(bola(.045,Math.cos(a+1)*r,.2+.05*azar(i),Math.sin(a+1)*r,FL[i%2],0))}
  const F=[];for(let i=0;i<64;i++){const a=i*2.4,r=1.35+.85*azar(i);F.push([C[0]+Math.cos(a)*r,C[1]+Math.sin(a)*r,1])}for(const [x0,x1,y0,y1,n]of[[230,236.8,59.4,60.8,16],[214.6,218.6,51.2,51.9,9],[229,239.6,51.7,53.6,14],[208,218.6,54.8,56.6,14]])for(let i=0;i<n;i++){const x=x0+(x1-x0)*azar(i+x0),y=y0+(y1-y0)*azar(i*1.3+y0);if(BE.some(b=>dentroDe(b,x,y)))F.push([x,y,1.2])}planta(une(q),fila(F),mH,false,{max:movil?45:90})
 }
+// Casa entre medianeras de la calle Puerta de Jaén que no está en el Catastro descargado: la planta rellena el hueco y el aspecto sale de las reglas
+export function casa(ed){const cerca=(b,x,y)=>b.R[0].some(p=>Math.hypot(p[0]-x,p[1]-y)<.3);
+ ed.push({F:3,ty:'',puerta:0,fl:'1000220',tj:9141872,era:1,est:0,i:ed.length,id:100001,R:[[[287.8,55.8],[279.1,60.8],[277.2,57.5],[278.1,57],[276,53],[274.9,50.9],[283.1,46.4]]]});
+ for(const [x,y,X,Y] of[[276,53,278.1,57],[278.1,57,277.2,57.5],[277.2,57.5,279.1,60.8],[287.8,55.8,283.1,46.4]])for(const b of ed)if(b.id!==100001&&cerca(b,x,y)&&cerca(b,X,Y))b.R[0].forEach((p,i,R)=>{const q=R[(i+1)%R.length];if(Math.hypot(p[0]-x,p[1]-y)<.3&&Math.hypot(q[0]-X,q[1]-Y)<.3)b.fl=b.fl.slice(0,i)+'0'+b.fl.slice(i+1)})}

@@ -14,10 +14,14 @@ export function vanos(){
  const tG=new T.DataTexture(null,NX*CA,NY*CA);tG.source.dataReady=false;tG.colorSpace=T.SRGBColorSpace;tG.minFilter=tG.magFilter=T.LinearFilter;tG.generateMipmaps=false;tG.needsUpdate=true;
  const lz=document.createElement('canvas');lz.width=lz.height=CA;const gz=lz.getContext('2d',{willReadFrequently:true}),tL=new T.CanvasTexture(lz),pos=new T.Vector2();tL.colorSpace=T.SRGBColorSpace;let u0=1e9,w0=1e9;
  // elige las que hay alrededor; se pintan de una en una, una por imagen, para que no haya tirones
- const cerca=(x,y,h)=>{if(Math.hypot(x-u0,y-w0)<3)return;u0=x;w0=y;cola.length=0;if(h>25)return;const q=[];for(const f of lista){const t=Math.max(0,Math.min(1,((x-f.a[0])*f.d[0]+(y-f.a[1])*f.d[1])/f.q)),d=Math.hypot(f.a[0]+f.d[0]*t-x,f.a[1]+f.d[1]*t-y);if(d<RA)q.push([d,f.n])}
+ let salto=true,pend=null;const cerca=(x,y,h)=>{const d0=Math.hypot(x-u0,y-w0);if(d0<3)return;if(d0>40)salto=true;u0=x;w0=y;cola.length=0;if(h>25)return;const q=[];for(const f of lista){const t=Math.max(0,Math.min(1,((x-f.a[0])*f.d[0]+(y-f.a[1])*f.d[1])/f.q)),d=Math.hypot(f.a[0]+f.d[0]*t-x,f.a[1]+f.d[1]*t-y);if(d<RA)q.push([d,f.n])}
   q.sort((a,b)=>a[0]-b[0]);q.length=Math.min(q.length,NX*NY);const si=new Set(q.map(a=>a[1])),li=[];dueno.forEach((n,i)=>{if(n<0||!si.has(n))li.push(i)});li.sort((a,b)=>dueno[a]-dueno[b]);for(const [,n] of q)if(!caja.has(n))cola.push([n,li.shift()])};
- const pintaUna=R=>{const [n,i]=cola.shift(),f=lista[n],F=FACHADAS[f.ref],k=Math.min(KM,(CA-4)/f.L,(CA-4)/F.alto),v=dueno[i];if(v>=0){caja.delete(v);va[v]=0}gz.clearRect(0,0,CA,CA);pinta(gz,F,f.L,2,CA-2,k,n+1);R.copyTextureToTexture(tL,tG,null,pos.set(i%NX*CA,Math.floor(i/NX)*CA));dueno[i]=n;caja.set(n,i);va[n]=i+1;tP.needsUpdate=true};
- let vez=-1;const antes=R=>{if(!cola.length||R.info.render.frame===vez)return;vez=R.info.render.frame;for(let j=cola.length>14?4:1;j--&&cola.length;)pintaUna(R)};
+ const sube=(R,[n,i])=>{R.copyTextureToTexture(tL,tG,null,pos.set(i%NX*CA,Math.floor(i/NX)*CA));va[n]=i+1;tP.needsUpdate=true};
+ const pintaUna=()=>{const [n,i]=cola.shift(),f=lista[n],F=FACHADAS[f.ref],k=Math.min(KM,(CA-4)/f.L,(CA-4)/F.alto),v=dueno[i];if(v>=0){caja.delete(v);va[v]=0}gz.clearRect(0,0,CA,CA);pinta(gz,F,f.L,2,CA-2,k,n+1);dueno[i]=n;caja.set(n,i);return[n,i]};
+ let vez=-1;const antes=R=>{const f=R.info.render.frame;if(!cola.length&&!pend||f===vez)return;
+  // en el móvil, pintar y subir van en imágenes distintas y con descanso, para que no se noten; al llegar de golpe a un sitio, todas seguidas
+  if(movil&&!salto){if(f-vez<(pend?1:3))return;vez=f;if(pend){sube(R,pend);pend=null}else pend=pintaUna();return}
+  vez=f;if(pend){sube(R,pend);pend=null}for(let j=cola.length>14?4:1;j--&&cola.length;)sube(R,pintaUna());if(!cola.length)salto=false};
  const H=[],C=[],U={tH:{value:null},tC:{value:null},tG:{value:tG},tP:{value:tP}};
  // apunta una fachada y devuelve el número con que la busca el material
  const pon=(ref,L,a,b)=>{const n0=lista.length,d=[b[0]-a[0],b[1]-a[1]];if(n0>=va.length)throw Error('demasiadas fachadas');lista.push({ref,L,n:n0,a,d,q:Math.max(.01,d[0]**2+d[1]**2)});const F=FACHADAS[ref],I=H.length/4,gw=Math.ceil(L/CE),gh=Math.ceil(F.alto/CE),c0=C.length,n=F.huecos.length,de=new Float32Array(gw*gh).fill(9);for(let i=0;i<gw*gh;i++)C.push(0);
