@@ -16,7 +16,7 @@ export const PALMAS=[[232.2,58.9,1.22],[235,59.7,1.12]];
 export const ARBOLES=[[237.2,53.2,.72]];
 export const FAROLAS=[[238.9,61.8],[221.6,59.1],[208.4,56.1],[226.6,50.2],[241.2,51]];
 const CICAS=[[230.3,58.6,1],[236.4,58.8,.95],[230.2,52.2,.6]],BOJ=[[228.9,58.2,.42],[229.2,59.4,.36],[233.4,58,.4],[234.2,58.4,.34],[236.6,60.4,.42],[233,60,.36],[213.6,51.5,.62],[215.8,51.5,.4],[210.2,55.3,.4],[214.6,56.1,.4],[231.8,52,.5],[234.4,52,.45],[239.2,52.4,.5],[239,54.2,.45]],COPA=[[212.6,55.6,.6],[217.4,56.5,.6]];
-export function levanta({escena,trozo,caja,V,alto,muroSeg,detalle,movil,calles:LC,nombres,dentro,mas=[]}){
+export function levanta({escena,trozo,caja,V,alto,muroSeg,detalle,movil,calles:LC,nombres,dentro,mas=[],macetas=[]}){
  const PI=lin(.80,.74,.62),PO=lin(.74,.71,.64),OC=lin(.79,.64,.42),O2=lin(.72,.56,.36),NG=lin(.13,.13,.14),GR=lin(.44,.45,.46),Z=[0,0,0];
  const c0=(x,y,y0,y1,a,d,col,an=0,g)=>caja(trozo(x,y),x,y,(g??=alto(x,-y))+y0,g+y1,Math.cos(an),Math.sin(an),a,d,col);
  // suelo pintado
@@ -65,7 +65,7 @@ export function levanta({escena,trozo,caja,V,alto,muroSeg,detalle,movil,calles:L
   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('uv',new T.Float32BufferAttribute(t,2));G.computeVertexNormals();const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=8;const m=new T.Mesh(G,new T.MeshLambertMaterial({map:tx,side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;escena.add(m);c0(O[0],O[1],H-.12,H-.05,W+.3,D+.3,O2,a,g);
   const K=[P(-W,-D),P(W,-D),P(W,D),P(-W,D)];K.forEach((q,i)=>muroSeg(q,K[(i+1)%4]))}
  // bolardos lisos y jardineras a los dos lados de la calzada de la plaza; bolardos de bola en Puerta de Jaén
- const lisos=[],bola=[],jard=[];bola.push(...mas);
+ const lisos=[],bola=[],jard=[...macetas];bola.push(...mas);
  for(const c of LC){const n=nombres[c.n]||'',pl=/Llanete de las Arrabalas/.test(n),pj=/^Calle Puerta de Ja/.test(n);if(!pl&&!pj)continue;for(let i=0;i<c.p.length-1;i++){const [a,b]=[c.p[i],c.p[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),e=[(b[0]-a[0])/l,(b[1]-a[1])/l];if(pl&&l<12)continue;const m=pj&&l<9?0:2.6;for(const s of[-1,1])for(let d=pl?2.2:m||l/2,k=0;d<l-(m?2:0);d+=2.6,k++){const o=c.w/2+.42,x=a[0]+e[0]*d-e[1]*o*s,y=a[1]+e[1]*d+e[0]*o*s;if(dentro(x,y,.45)||LC.some(q=>q!==c&&!(nombres[q.n]===n)&&q.p.some((A,j)=>{const B=q.p[j+1];if(!B)return false;const L2=(B[0]-A[0])**2+(B[1]-A[1])**2,t=Math.max(0,Math.min(1,((x-A[0])*(B[0]-A[0])+(y-A[1])*(B[1]-A[1]))/L2));return Math.hypot(x-A[0]-(B[0]-A[0])*t,y-A[1]-(B[1]-A[1])*t)<q.w/2+1})))continue;if(pl&&k%3===1)jard.push([x-e[1]*.25*s,y+e[0]*.25*s]);else(pl?lisos:bola).push([x,y])}}}
  {const mt=new T.MeshLambertMaterial({vertexColors:true}),Mt=new T.Matrix4(),pinta=(g,f)=>{const p=g.attributes.position,a=[];for(let i=0;i<p.count;i++)a.push(...f(p.getY(i)));g.setAttribute('color',new T.Float32BufferAttribute(a,3));return g},pon=(g,L)=>{if(!L.length)return;const m=new T.InstancedMesh(g,mt,L.length);L.forEach(([x,y],i)=>m.setMatrixAt(i,Mt.makeTranslation(x,alto(x,-y),-y)));m.castShadow=true;m.computeBoundingSphere();escena.add(m);detalle.push({m,l2:null,max:movil?90:170,c:m.boundingSphere})},v=L=>L.map(p=>new T.Vector2(...p));
   pon(pinta(new T.LatheGeometry(v([[.055,-.1],[.055,.8],[.056,.801],[.056,.88],[.05,.92],[.001,.925]]),10),y=>y>.8&&y<.9?lin(.72,.72,.70):NG),lisos);

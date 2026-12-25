@@ -86,13 +86,14 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
   - `piezas.js`, `taller.js`: piezas y herramientas compartidas.
 - `js/datos/`:
   - `fachadas.js`: fachadas reales, descritas una a una por referencia catastral.
+  - `saltos.js`: setos, bancos, bolardos y muretes que se pueden saltar, con su altura. Lo genera `herramientas/saltos.js`; no editarlo a mano. Repetirlo al añadir, mover o quitar obstáculos: el modo de uso está al principio de ese archivo. Lo que no está en la lista cierra el paso siempre.
   - `tierra.js`, `paisaje-datos.js`: tono del terreno, pasos de peatones, señales y tendido eléctrico.
 - `js/edificios/`:
   - `vanos.js`: relieve y detalle de cerca de las fachadas de `fachadas.js`.
   - `casas.js`: reglas para las casas sin fachada descrita.
   - `monumentos.js`: fachadas de los sitios con punto de información.
 - `js/entorno/`: `paisaje.js` y `mobiliario.js`: campo, señales, contenedores, cables y bancos.
-- `js/lugares/`: un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `lugares.js`.
+- `js/lugares/`: un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `pilar.js`, `egisipa.js`, `lugares.js`.
 
 `pueblo.json` (2,8 MB), `tierra.js`, `fachadas.js` y los `three.*.js` son grandes: buscar en ellos con grep en vez de leerlos enteros. No editar `three.*.js`. `pueblo.json` es un archivo generado; no volver a formatearlo.
 
