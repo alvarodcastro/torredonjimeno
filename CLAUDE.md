@@ -95,6 +95,7 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
   - `monumentos.js`: fachadas de los sitios con punto de información.
 - `js/entorno/`: `paisaje.js` y `mobiliario.js`: campo, señales, contenedores, cables y bancos.
 - `js/lugares/`: un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `pilar.js`, `egisipa.js`, `sanroque.js`, `lugares.js`.
+  - `terrazas.js`: terrazas cubiertas de Cachorro, El Olivo y Patín, en la calzada. Medidas, mesas y colores a ojo.
   - `servicios.js`: IES Acebuche, colegio Toxiria, La Ranita, centro de salud, tanatorio, Repsol y Galp de la avenida de Jaén. `parte` cambia sus plantas del Catastro; las ventanas van en `fachadas.js` y las letras de marquesinas y cancela, en `ROTULOS`. Alturas y cierres a ojo.
   - `mercadillo.js`: puestos de la explanada del parque y del apeadero del autobús, casi todos de ropa. Mientras están, los coches aparcados allí desaparecen. Salen los domingos de 9 a 14 h según el reloj del jugador; en Opciones se pueden ver todos los días o nunca. Se montan la primera vez que hacen falta.
   - `estacion.js`: nave de mercancías y muelle de la antigua estación, en la Vía Verde. Lo monta `viaverde.js`; se sube al muelle por la rampa del sur o saltando.
