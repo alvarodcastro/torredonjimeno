@@ -19,7 +19,7 @@ Las imágenes de esta página son capturas del propio juego.
 ## Qué puedes hacer
 
 - **Andar por el pueblo** a pie de calle, con el nombre de cada calle en pantalla.
-- **Seguir la ruta de monumentos**: 17 paradas, cada una con su historia.
+- **Seguir la ruta de monumentos**: 19 paradas, cada una con su historia y con un capítulo de la del tesoro visigodo.
 - **Buscar el tesoro visigodo**: en cada parada hay una pieza, en recuerdo del que apareció en el término en 1926.
 - **Verlo desde el aire**, volando sobre los tejados.
 - **Cambiar la hora**: mañana, tarde o noche, con las farolas encendidas.
@@ -61,15 +61,19 @@ Las imágenes de esta página son capturas del propio juego.
 | 4 | Puente de San Sebastián | Siglo XVI, Renacimiento |
 | 5 | Fuente de Afuera | Al pie del Calvario |
 | 6 | Calvario y ermita de San Cristóbal | Cerro del vía crucis |
-| 7 | Parque de las Quebradas | Resto de la muralla medieval |
-| 8 | Convento de la Victoria | Siglo XVII |
-| 9 | Iglesia de Santa María | Hacia 1509, gótico final |
-| 10 | Convento de la Piedad | Hacia 1540, gótico y renacentista |
-| 11 | Teatro Municipal | Siglo XXI |
-| 12 | Parque municipal | Jardín hecho entre vecinos |
-| 13 | Mercado de Abastos | La despensa del pueblo |
-| 14 | Ermita de San Cosme y San Damián | 1584, Renacimiento |
-| 15 | Ermita de Consolación | Siglos XV a XVII, gótico y barroco |
+| 7 | Pilar de Martingordo | De 1490, rehecho en 1791 |
+| 8 | Parque de las Quebradas | Resto de la muralla medieval |
+| 9 | Pilar de San Roque | Antiguo abrevadero |
+| 10 | Convento de la Victoria | Siglo XVII |
+| 11 | Casa de los Balcones | Principios del siglo XX, veintiocho balcones |
+| 12 | Iglesia de Santa María | Hacia 1509, gótico final |
+| 13 | Estatua de doña Egisipa | Bronce, 2023 |
+| 14 | Convento de la Piedad | Hacia 1540, gótico y renacentista |
+| 15 | Teatro Municipal | Siglo XXI |
+| 16 | Parque municipal | Jardín hecho entre vecinos |
+| 17 | Mercado de Abastos | La despensa del pueblo |
+| 18 | Ermita de San Cosme y San Damián | 1584, Renacimiento |
+| 19 | Ermita de Consolación | Siglos XV a XVII, gótico y barroco |
 
 ## Cómo se maneja
 
@@ -156,7 +160,7 @@ Después, abre http://localhost:8000. Usa rutas relativas, así que funciona en 
 - **Edificios:** Dirección General del Catastro. Datos transformados.
 - **Calles, nombres y monumentos:** © colaboradores de OpenStreetMap, ODbL, vía Overture Maps. `datos/pueblo.json` contiene datos derivados de OpenStreetMap y se ofrece bajo la misma licencia ODbL 1.0.
 - **Locales con rótulo:** Overture Maps Foundation, overturemaps.org, versión 2026-12-16.0, con datos de Meta y Microsoft (CDLA-Permissive-2.0) y Foursquare (Copyright 2024 Foursquare Labs, Inc., Apache-2.0; datos seleccionados y modificados), contrastados con directorios públicos. Las marcas pertenecen a sus dueños y el juego no tiene relación con ellas.
-- **Historia:** textos propios a partir de lo que publican el Ayuntamiento (tosiria.com) y Jaén Paraíso Interior.
+- **Historia:** textos propios a partir de lo que publican el Ayuntamiento (tosiria.com) y Jaén Paraíso Interior, y de prensa y enciclopedias de consulta libre para el tesoro visigodo.
 - **three.js:** MIT (`lib/three/LICENCIA-three.txt`).
 - **Tipografías Alegreya y Alegreya Sans:** SIL Open Font License (`fuentes/`).
 

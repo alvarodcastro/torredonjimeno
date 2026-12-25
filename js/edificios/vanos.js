@@ -6,7 +6,7 @@ import {inyecta} from '../base/materiales.js';
 import {FACHADAS,pinta} from '../datos/fachadas.js';
 const azar=n=>{const s=Math.sin(n*127.1+3.7)*43758.5453;return s-Math.floor(s)},CE=.25,AH=512,AC=1024;
 const hex=t=>new T.Color().setRGB(...[1,3,5].map(k=>parseInt(t.slice(k,k+2),16)/255),T.SRGBColorSpace).toArray();
-const TIPO={v:1,V:1,g:1,m:2,c:3,C:3,e:4,a:5,h:5,A:1,o:1};
+const TIPO={v:1,V:1,g:1,m:2,c:3,C:3,e:4,a:5,h:5,A:1,o:1,P:1,G:1};
 // Casillas de 512 px con las fachadas más próximas pintadas a todo detalle: la memoria no crece aunque haya miles de fachadas
 const movil=matchMedia('(pointer:coarse)').matches,CA=512,NX=movil?4:8,NY=6,KM=movil?40:48,RA=movil?26:46;
 export function vanos(){
@@ -22,9 +22,9 @@ export function vanos(){
  // apunta una fachada y devuelve el número con que la busca el material
  const pon=(ref,L,a,b)=>{const n0=lista.length,d=[b[0]-a[0],b[1]-a[1]];if(n0>=va.length)throw Error('demasiadas fachadas');lista.push({ref,L,n:n0,a,d,q:Math.max(.01,d[0]**2+d[1]**2)});const F=FACHADAS[ref],I=H.length/4,gw=Math.ceil(L/CE),gh=Math.ceil(F.alto/CE),c0=C.length,n=F.huecos.length,de=new Float32Array(gw*gh).fill(9);for(let i=0;i<gw*gh;i++)C.push(0);
   H.push(gw,gh,c0,L,...hex(F.marco),F.alto,...hex(F.mad||'#5e341c'),n0,...hex(F.per||'#c9bfa4'),F.sinCerco||0,...hex(F.coch||'#9aa0a3'),0);
-  F.huecos.forEach(([fx,y,w0,h,t],i)=>{const w=Math.min(w0,L*.94),cx=fx*L,s=t==='o'?-1:/[aAC]/.test(t)?(F.rebaja&&y===0&&t==='a'?F.rebaja:Math.max(.35,Math.min(1,h*.45/(w/2)))):0,k=I*1.7+i*3.1;
+  F.huecos.forEach(([fx,y,w0,h,t],i)=>{const w=Math.min(w0,L*.94),cx=fx*L,s=t==='o'?-1:/[aACPG]/.test(t)?(F.rebaja&&(/[PG]/.test(t)||y===0&&t==='a')?F.rebaja:Math.max(.35,Math.min(1,h*.45/(w/2)))):0,k=I*1.7+i*3.1;
    // s: flecha del arco (0 recto, -1 redondo). Avisos: 1 reja, 2 cerco claro de aluminio, 4 persiana
-   H.push(cx,y,w/2,h,TIPO[t]||1,s,azar(k),(t==='g'?1:0)+(t==='V'?6:0)+(t==='V'?.35+.6*azar(k+1):0)*.999);
+   H.push(cx,y,w/2,h,TIPO[t]||1,s,azar(k),(t==='g'||t==='G'?1:0)+(t==='V'?6:t==='P'?4:0)+(t==='V'||t==='P'?.35+.6*azar(k+1):0)*.999);
    if(i<255)for(let b=Math.max(0,Math.floor((y-.2)/CE));b<=Math.min(gh-1,Math.floor((y+h+.2)/CE));b++)for(let a=Math.max(0,Math.floor((cx-w/2-.2)/CE));a<=Math.min(gw-1,Math.floor((cx+w/2+.2)/CE));a++){const px=(a+.5)*CE,py=(b+.5)*CE,d=Math.max(Math.abs(px-cx)-w/2,y-py,py-y-h),q=b*gw+a;if(d<de[q]){de[q]=d;C[c0+q]=i+1}}});
   return I};
  const material=map=>{const m=new T.MeshLambertMaterial({map});m.userData.u=U;return inyecta(m,{

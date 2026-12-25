@@ -25,7 +25,7 @@
     <button id="bAyuda">Ayuda <kbd>H</kbd></button>
     <button id="bCred">Créditos</button>
   </nav>
-  <aside id="info" aria-live="polite" hidden><h2 id="iTit"></h2><b id="iEp"></b><p id="iTx"></p><small id="iSig"></small></aside>
+  <aside id="info" aria-live="polite" hidden><h2 id="iTit"></h2><b id="iEp"></b><p id="iTx"></p><div id="iTes" class="pieza" hidden><b></b><p></p></div><small id="iSig"></small></aside>
   <p id="fps" hidden></p>
   <p id="aviso" role="status"></p>
   <i id="mira" aria-hidden="true"></i>
@@ -35,7 +35,7 @@
 <section id="inicio">
   <div class="azulejo">
     <h1>Torredonjimeno</h1>
-    <p>Pasea por el pueblo calle a calle y sigue la ruta de sus monumentos. En cada uno te esperan su historia y una pieza del tesoro visigodo.</p>
+    <p>Pasea por el pueblo calle a calle y sigue la ruta de sus monumentos. En cada uno te esperan su historia y una pieza del tesoro visigodo, y cada pieza cuenta un trozo de lo que pasó con él.</p>
     <button id="entrar" disabled>Cargando el pueblo…</button>
     <small>Relieve MDT05 y ortofoto PNOA © Instituto Geográfico Nacional (CC BY 4.0, scne.es). Edificios: Dirección General del Catastro, datos transformados. Calles y monumentos © colaboradores de OpenStreetMap (ODbL), vía Overture Maps. Locales: Overture Maps Foundation (overturemaps.org), con datos de Meta y Microsoft (CDLA-Permissive 2.0) y Foursquare (Apache 2.0), y directorios públicos; los rótulos son solo indicativos. Historia: datos del Ayuntamiento (tosiria.com) y de Jaén Paraíso Interior. Fachadas aproximadas.</small>
     <button id="bCred2" class="suave">Créditos y licencias</button>
@@ -50,7 +50,7 @@
   <dl><dt>W A S D o flechas</dt><dd>Andar</dd><dt>Ratón</dt><dd>Mirar (haz clic en el pueblo primero)</dd><dt>Mayús</dt><dd>Correr</dd><dt>Espacio</dt><dd>Saltar, o subir en la vista aérea</dd><dt>V</dt><dd>Volar y volver al suelo</dd><dt>M</dt><dd>Plano y viaje rápido</dd><dt>R</dt><dd>Ruta de monumentos y sus historias</dd><dt>T</dt><dd>Mañana, tarde y noche</dd><dt>K</dt><dd>Quitar o poner el sonido</dd><dt>O</dt><dd>Opciones para que vaya más fluido o con más vida</dd></dl>
   <p>En el móvil, mueve el pulgar izquierdo para andar y el derecho para mirar. Si llevas el pulgar izquierdo hasta el borde, corres. Los azulejos con una «i» junto a las puertas marcan las paradas de la ruta: acércate y leerás su historia.</p></div>
 </section>
-<section id="ficha" class="capa" hidden><div class="hoja corta"><small id="fNum"></small><h2 id="fTit"></h2><p id="fEp"></p><p id="fTx"></p><p id="fSig"></p><button class="cerrar" id="fSeguir">Seguir la ruta</button></div></section>
+<section id="ficha" class="capa" hidden><div class="hoja corta"><small id="fNum"></small><h2 id="fTit"></h2><p id="fEp"></p><p id="fTx"></p><div id="fTes" class="pieza" hidden><b></b><p></p></div><p id="fSig"></p><button class="cerrar" id="fSeguir">Seguir la ruta</button></div></section>
 <section id="opciones" class="capa" hidden><div class="hoja corta"><header><h2>Opciones</h2><button class="cerrar">Cerrar</button></header>
   <p>Si el juego va lento, empieza por «Más fluido». Todo se guarda en este navegador.</p>
   <div class="modos"><button id="oRapido">Más fluido</button><button id="oBonito">Recomendado</button></div>
@@ -59,14 +59,16 @@
   <label class="op"><input type="checkbox" id="o_sombras"><span>Sombras del sol</span></label>
   <label class="op"><input type="checkbox" id="o_luces"><span>Luz de las farolas en las paredes, de noche</span></label>
   <label class="op"><input type="checkbox" id="o_fps"><span>Ver las imágenes por segundo</span></label>
-  <label class="op">Definición <select id="o_nitidez"><option value="auto">Automática</option><option value="alta">Alta</option><option value="baja">Baja, más fluida</option></select></label></div></section>
-<section id="ruta" class="capa" hidden><div class="hoja corta"><header><h2>Ruta de monumentos</h2><button class="cerrar">Cerrar</button></header><p>Diecisiete paradas para conocer el pueblo. Acércate al azulejo con una «i» de cada puerta para leer su historia.</p><ol id="paradas"></ol></div></section>
+  <label class="op">Definición <select id="o_nitidez"><option value="auto">Automática</option><option value="alta">Alta</option><option value="baja">Baja, más fluida</option></select></label>
+  <label class="op">Mercadillo del parque <select id="o_mercadillo"><option value="auto">Los domingos, de 9 a 14 h</option><option value="si">Todos los días</option><option value="no">Nunca</option></select></label>
+  <button id="irMerca" hidden>Ir al mercadillo</button></div></section>
+<section id="ruta" class="capa" hidden><div class="hoja corta"><header><h2>Ruta de monumentos</h2><button class="cerrar">Cerrar</button></header><p>Diecinueve paradas para conocer el pueblo. Acércate al azulejo con una «i» de cada puerta para leer su historia. En cada una hay además una pieza del tesoro visigodo.</p><ol id="paradas"></ol><h3>La historia del tesoro</h3><ol id="relato"></ol><p id="faltan"></p></div></section>
 <section id="creditos" class="capa" hidden><div class="hoja corta"><header><h2>Créditos</h2><button class="cerrar">Cerrar</button></header>
   <p><b>Relieve y vista desde el aire:</b> modelo digital MDT05 y ortofoto PNOA © Instituto Geográfico Nacional, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, <a href="https://www.scne.es">scne.es</a>. Datos transformados.</p>
   <p><b>Edificios:</b> Dirección General del Catastro, <a href="https://www.sedecatastro.gob.es">Sede Electrónica del Catastro</a>. Datos transformados. Las fachadas son dibujos aproximados.</p>
   <p><b>Calles, nombres y monumentos:</b> © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>, licencia <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, vía <a href="https://overturemaps.org">Overture Maps</a>.</p>
   <p><b>Locales:</b> <a href="https://docs.overturemaps.org/attribution">Overture Maps Foundation</a>, con datos de Meta y Microsoft (<a href="https://cdla.dev/permissive-2-0/">CDLA-Permissive 2.0</a>) y de Foursquare (© 2024 Foursquare Labs, Inc., <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>), seleccionados y contrastados con directorios públicos. Los rótulos solo indican el lugar: las marcas son de sus dueños y no hay relación con ellas.</p>
-  <p><b>Historia:</b> textos propios a partir de lo que publican el Ayuntamiento (tosiria.com) y Jaén Paraíso Interior.</p>
+  <p><b>Historia:</b> textos propios a partir de lo que publican el Ayuntamiento (tosiria.com) y Jaén Paraíso Interior, y de prensa y enciclopedias de consulta libre para el tesoro visigodo.</p>
   <p><b>Programa:</b> <a href="https://threejs.org">three.js</a> (MIT). Letra Alegreya y Alegreya Sans, de Juan Pablo del Peral, Huerta Tipográfica (OFL).</p>
   <p>Es una recreación sin ánimo oficial: ninguna de estas entidades la respalda. No usa cookies ni recoge datos; tu avance se guarda solo en tu navegador.</p></div></section>
 <script type="module" src="js/juego.js"></script>

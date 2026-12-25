@@ -58,3 +58,5 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:0}dt{font-wei
 @media(pointer:coarse){#fps{top:auto;bottom:0}}
 #fps:empty{display:none}
 .azulejo button.suave{background:none;color:var(--cobalto);font-size:15px;padding:0;min-height:30px;text-decoration:underline}.azulejo button.suave:hover{background:none;color:var(--noche)}#creditos a{color:var(--cobalto)}
+.pieza{border-left:4px solid var(--oro);padding:2px 0 2px 12px;display:grid;gap:3px}.pieza[hidden]{display:none}#info .pieza b,.pieza b{color:var(--noche)}.hoja h3{font-size:22px;margin:10px 0 0}#relato{margin:0;padding-left:26px;display:grid;gap:10px}#relato p{margin:2px 0 0}
+@media(pointer:coarse){#info{max-height:calc(100vh - 330px);overflow:auto}}@media(pointer:coarse) and (max-height:570px){#info{max-height:62vh}}

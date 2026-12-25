@@ -2,8 +2,9 @@ import * as T from 'three';
 import {crear,azar} from './mundo.js';
 import {U,cielo} from './base/materiales.js';
 import {Vida} from './vida.js';
+import {CENTRO,abierto} from './lugares/mercadillo.js';
 import * as Son from './sonido.js';
-import {PARADAS,ORDEN,FINAL} from './ruta.js';
+import {PARADAS,ORDEN,TESORO,FINAL} from './ruta.js';
 const $=i=>document.getElementById(i),movil=matchMedia('(pointer:coarse)').matches;
 const PIEZAS=PARADAS,LUGARES=ORDEN.map(i=>PARADAS[i].slice(0,3));
 const HORAS=[['Mañana',[-.5,.62,.45],0x2f6fc4,0xc3dcee,0xfff0d8,2.9,0xcfe2f5,0x8a7a62,1.15,0],['Tarde',[-.86,.26,-.32],0x466fae,0xf3c795,0xffb670,2.9,0xc6cfe8,0x8f7358,1.05,0],['Noche',[.4,.6,-.4],0x060c1e,0x1a2745,0x8fa6e0,.6,0x6f86bd,0x3a3440,1.45,1]];
@@ -11,7 +12,7 @@ const guarda=(k,v)=>{try{localStorage.setItem('tdj_'+k,JSON.stringify(v))}catch{
 
 const R=new T.WebGLRenderer({canvas:$('gl'),antialias:!movil,powerPreference:'high-performance'});
 // opciones que elige quien juega; de serie todo encendido salvo las personas y el contador de imágenes
-const OP={personas:0,pajaros:1,sombras:1,luces:1,fps:0,nitidez:'auto',...lee('opciones2')};
+const OP={personas:0,pajaros:1,sombras:1,luces:1,fps:0,nitidez:'auto',mercadillo:'auto',...lee('opciones2')};
 const PRM=Math.min(devicePixelRatio,movil?1.5:2);let pr=PRM;R.setPixelRatio(pr);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
 const E=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.12,26000);cam.rotation.order='YXZ';E.fog=new T.Fog(0xc3dcee,300,15000);
 const sol=new T.DirectionalLight(),hem=new T.HemisphereLight(),mC=cielo(),cie=new T.Mesh(new T.SphereGeometry(10,48,24),mC);cie.frustumCulled=false;cie.renderOrder=9; // el cielo se pinta al final: solo donde no hay nada delante
@@ -42,7 +43,7 @@ const capas=['plano','ayuda','ficha','ruta','creditos','opciones'],abierta=()=>c
 const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c).hidden=false;($(c).querySelector('textarea')||$(c).querySelector('button')).focus();if(c==='plano')plano()},cierra=()=>capas.forEach(c=>$(c).hidden=true);
 document.querySelectorAll('.cerrar').forEach(b=>b.addEventListener('click',cierra));
 const atrapa=()=>{if(!movil)try{$('gl').requestPointerLock?.()?.catch?.(()=>{})}catch{}};
-function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7)}
+function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en el paseo del parque`,7),7200)}
 $('entrar').addEventListener('click',()=>{entra();atrapa();Son.enciende()});
 document.addEventListener('pointerdown',()=>{if(S.jugando)Son.enciende()});
 const sonido=m=>$('bSon').firstChild.data=m?'Activar sonido ':'Silenciar ';sonido(Son.callado());
@@ -73,19 +74,28 @@ $('ir').addEventListener('change',e=>{const v=e.target.value,i=+v.slice(1);if(!v
 const cm=$('mini').getContext('2d');
 function mini(){const g=cm,[X0,,,Y1]=W.ext,z=1.5;g.save();g.fillStyle='#c9cda0';g.fillRect(0,0,340,340);g.translate(170,170);g.rotate(S.yaw);g.scale(z/mE*1,z/mE*1);const a=(S.x-X0)*mE,b=(Y1-S.y)*mE,r=125*mE/ .75;g.drawImage(mapaBase,a-r,b-r,2*r,2*r,-r,-r,2*r,2*r);g.restore();const sg=sigue();for(const j of joyas){if(hechas.has(j.i))continue;let dx=(j.x-S.x)*z,dy=-(j.y-S.y)*z,c=Math.cos(S.yaw),s=Math.sin(S.yaw),X=dx*c-dy*s,Y=dx*s+dy*c,l=Math.hypot(X,Y);if(l>152){X*=152/l;Y*=152/l}g.fillStyle='#e9b020';g.strokeStyle='#0d2760';g.lineWidth=3;g.beginPath();g.arc(170+X,170+Y,j===sg?13:l>152?5:8,0,7);g.fill();g.stroke()}g.fillStyle='#d3202a';g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(170,154);g.lineTo(181,183);g.lineTo(170,177);g.lineTo(159,183);g.closePath();g.fill();g.stroke()}
 
+// cada pieza cuenta el siguiente capítulo del tesoro: manda el orden en que se han encontrado
+const capitulo=i=>{const n=[...hechas].indexOf(i);return n<0||!TESORO[n]?null:[n+1,...TESORO[n]]};
+function cuento(id,i){const c=capitulo(i),e=$(id);e.hidden=!c;if(c){e.firstElementChild.textContent=`Pieza ${c[0]} de ${PIEZAS.length}. ${c[1]}`;e.lastElementChild.textContent=c[2]}}
 // siguiente parada sin visitar, en el orden del recorrido
 const sigue=()=>{const i=ORDEN.find(i=>!hechas.has(i));return i==null?null:joyas.find(j=>j.i===i)},lejos=j=>Math.round(Math.hypot(j.x-S.x,j.y-S.y));
-function ficha(i,nueva){const [n,,,ep,tx]=PARADAS[i],s=sigue();cierra();$('fNum').textContent=`Parada ${ORDEN.indexOf(i)+1} de ${ORDEN.length}`;$('fTit').textContent=n;$('fEp').textContent=ep;$('fTx').textContent=tx;$('fSig').textContent=s?(nueva?'Has encontrado una pieza del tesoro. ':'')+`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:'¡Tesoro completo! '+FINAL;$('fSeguir').textContent=s?'Seguir la ruta':'Volver al pueblo';abre('ficha')}
+function ficha(i,nueva){const [n,,,ep,tx]=PARADAS[i],s=sigue();cierra();$('fNum').textContent=`Parada ${ORDEN.indexOf(i)+1} de ${ORDEN.length}`;$('fTit').textContent=n;$('fEp').textContent=ep;$('fTx').textContent=tx;cuento('fTes',i);$('fSig').textContent=s?`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:FINAL;$('fSeguir').textContent=s?'Seguir la ruta':'Volver al pueblo';abre('ficha')}
 function recoge(j){hechas.add(j.i);guarda('piezas',[...hechas]);marca();Son.campana(hechas.size===PIEZAS.length?294:440);if(hechas.size===PIEZAS.length)ficha(j.i,true)}
 // información al acercarse a un marcador: aparece sin parar el juego y se va al alejarse
 let cerca=null;const irA=i=>{const j=joyas.find(j=>j.i===i);let m=-1,b=0;for(let k=0;k<16;k++){const a=k*.3927;let d=0;while(d<9&&!W.dentro(j.x+Math.cos(a)*(d+.5),j.y+Math.sin(a)*(d+.5),.5))d+=.5;if(d>m){m=d;b=a}}const r=Math.min(3,m-.3);viaja(j.x,j.y);[S.x,S.y]=W.choca(j.x+Math.cos(b)*r,j.y+Math.sin(b)*r,.4);S.z=W.alto(S.x,-S.y);S.yaw=Math.atan2(S.x-j.x,j.y-S.y)};
-function informa(){let j=null;if(!S.vuelo)for(const k of joyas)if(lejosR(k)<(k===cerca?6.5:4.2)&&(!j||lejosR(k)<lejosR(j)))j=k;if(j===cerca)return;cerca=j;$('info').hidden=!j;if(!j)return;const nueva=!hechas.has(j.i);if(nueva)recoge(j);const [n,,,ep,tx]=PARADAS[j.i],s=sigue();$('iTit').textContent=n;$('iEp').textContent=ep;$('iTx').textContent=tx;$('iSig').textContent=(nueva?'Pieza del tesoro encontrada. ':'')+(s?`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:'')}
+function informa(){let j=null;if(!S.vuelo)for(const k of joyas)if(lejosR(k)<(k===cerca?6.5:4.2)&&(!j||lejosR(k)<lejosR(j)))j=k;if(j===cerca)return;cerca=j;$('info').hidden=!j;if(!j)return;const nueva=!hechas.has(j.i);if(nueva)recoge(j);const [n,,,ep,tx]=PARADAS[j.i],s=sigue();$('iTit').textContent=n;$('iEp').textContent=ep;$('iTx').textContent=tx;cuento('iTes',j.i);$('iTes').classList.toggle('nueva',nueva);$('iSig').textContent=s?`Siguiente parada: ${s.n}, a ${lejos(s)} m.`:''}
 const lejosR=j=>Math.hypot(j.x-S.x,j.y-S.y);
-function ruta(){$('paradas').replaceChildren(...ORDEN.map(i=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small'),d=document.createElement('div'),h=hechas.has(i),j=joyas.find(j=>j.i===i);b.textContent=PARADAS[i][0];s.textContent=h?PARADAS[i][3]:`Sin visitar, a ${lejos(j)} m`;const bt=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('aria-label',t+': '+PARADAS[i][0]);x.addEventListener('click',f);d.append(x)};if(h)bt('Leer',()=>ficha(i));bt('Ir',()=>irA(i));li.className=h?'vista':'';li.append(b,s,d);return li}));abre('ruta')}
+function ruta(){$('paradas').replaceChildren(...ORDEN.map(i=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('small'),d=document.createElement('div'),h=hechas.has(i),j=joyas.find(j=>j.i===i);b.textContent=PARADAS[i][0];s.textContent=h?PARADAS[i][3]:`Sin visitar, a ${lejos(j)} m`;const bt=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.setAttribute('aria-label',t+': '+PARADAS[i][0]);x.addEventListener('click',f);d.append(x)};if(h)bt('Leer',()=>ficha(i));bt('Ir',()=>irA(i));li.className=h?'vista':'';li.append(b,s,d);return li}));
+ const T0=[...hechas].map(capitulo).filter(Boolean);$('relato').replaceChildren(...T0.map(([,t,x])=>{const li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p');b.textContent=t;p.textContent=x;li.append(b,p);return li}));$('faltan').textContent=!T0.length?'Encuentra la primera pieza y empieza la historia.':T0.length<PIEZAS.length?`La historia sigue en la próxima pieza. Te ${PIEZAS.length-T0.length===1?'falta una':'faltan '+(PIEZAS.length-T0.length)}.`:'Has reunido todas las piezas.';abre('ruta')}
 
 // --- opciones: se guardan en este navegador
 function opciones(){guarda('opciones2',OP);if(vida){vida.personas(!!OP.personas);vida.pajaros(!!OP.pajaros)}sol.castShadow=!!OP.sombras;luces.forEach(l=>l.visible=!!U.noche.value&&!!OP.luces);S.luzT=-9;sombra=null;$('fps').hidden=!OP.fps;const v=OP.nitidez==='baja'?Math.min(PRM,.8):OP.nitidez==='alta'?PRM:pr;if(v!==pr){pr=v;R.setPixelRatio(pr)}
- for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).checked=!!OP[k];$('o_nitidez').value=OP.nitidez}
+ for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).checked=!!OP[k];$('o_nitidez').value=OP.nitidez;$('o_mercadillo').value=OP.mercadillo;mercado()}
+// mercadillo del parque: los domingos de 9 a 14 h por el reloj del aparato, o cuando se pida en las opciones
+function mercado(){if(!W)return;const si=OP.mercadillo==='si'||(OP.mercadillo==='auto'&&abierto());$('irMerca').hidden=!si;if(si===mercado.hay)return;mercado.hay=si;W.mercadillo(si);dibuja.t=-9;sombra=null;if(si&&S.jugando&&OP.mercadillo==='auto')aviso('Es domingo: hay mercadillo en el paseo del parque',7)}
+setInterval(mercado,30000);
+$('o_mercadillo').addEventListener('change',e=>{OP.mercadillo=e.target.value;opciones()});
+$('irMerca').addEventListener('click',()=>{viaja(CENTRO[0],CENTRO[1]);S.yaw=Math.atan2(-CENTRO[2],CENTRO[3])});
 for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).addEventListener('change',e=>{OP[k]=+e.target.checked;opciones()});$('o_nitidez').addEventListener('change',e=>{OP.nitidez=e.target.value;opciones()});
 $('oRapido').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:0,sombras:0,luces:0,nitidez:'baja'});opciones()});$('oBonito').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:1,sombras:1,luces:1,nitidez:'auto'});opciones()});
 
