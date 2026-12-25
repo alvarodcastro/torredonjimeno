@@ -36,7 +36,7 @@ export const coche=(tipo=0,lejos=false)=>{const o={p:[],c:[]},B=[1,1,1],b2=[.8,.
  // parrilla, juntas de las puertas y tiradores
  mete(o,new T.BoxGeometry(.7,.1,.03).translate(0,.7+zf,-2.085-zf*1.33),Ne);for(const s of[-1,1])for(const z of[-.35,.62])mete(o,new T.BoxGeometry(.03,.035,.16).translate(s*(.845+zf*.55),.86,z),b2);
  // sombra de contacto: sin ella el coche parece flotar
- mete(o,new T.CircleGeometry(1,12).rotateX(-1.5708).scale(.88,1,2.08).translate(0,.035,.05),[.012,.012,.014]);
+ {const g=new T.CircleGeometry(1,20),q=g.attributes.position;for(let i=1;i<q.count;i++){const a=q.getX(i),b=q.getY(i),f=v=>Math.sign(v)*Math.abs(v)**.45;q.setXY(i,f(a)*.78,f(b)*1.93)}mete(o,g.rotateX(-1.5708).translate(0,.03,0),[.02,.02,.022])}
  const g=geo(o);if(!lejos){const c=chapa(tipo);for(const [k,v] of[['position',c.p],['normal',c.n],['color',c.c]])g.setAttribute(k,new T.Float32BufferAttribute([...g.attributes[k].array,...v],3))}if(tipo===1)g.scale(.96,1.03,.88);else if(tipo===2)g.scale(1.05,1.17,1.02);return g};
 
 export function Vida({E,W}){

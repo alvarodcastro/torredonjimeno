@@ -12,7 +12,7 @@ export const enPaso=(x,y)=>CEBRAS.some(c=>Math.hypot(c[0]-x,c[1]-y)<7);
 // parques de OpenStreetMap que en la ortofoto son tierra o rastrojo, y medianas de hierba seca del polígono
 const cerca=(p,L)=>{let x=0,y=0;for(const q of p){x+=q[0]/p.length;y+=q[1]/p.length}return L.some(c=>Math.hypot(c[0]-x,c[1]-y)<6)};
 export const esSecano=p=>cerca(p,[[803,-648],[316,-596],[-2088,723],[871,422],[1821,464],[345,-798],[700,62]]),esMediana=p=>cerca(p,[[1716,-610],[1861,-604]]);
-const EJX=new T.Vector3(1,0,0),qC=new T.Quaternion();export const cuesta=a=>qC.setFromAxisAngle(EJX,a);
+const EJX=new T.Vector3(1,0,0),qC=new T.Quaternion();const eC=new T.Euler(0,0,0,'XZY');export const cuesta=([a,b])=>qC.setFromEuler(eC.set(a,0,b)); // a lo largo y de lado
 // arroyos: cauce de tierra húmeda y manchas sueltas de hierba y zarza, en vez de una cinta verde
 const az=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)};
 const recorre=(s,paso,f)=>{let k=0;for(let i=1;i<s.length;i++){const [ax,ay]=s[i-1],[bx,by]=s[i],l=Math.hypot(bx-ax,by-ay)||1,ux=(bx-ax)/l,uy=(by-ay)/l;for(let t=0;t<l;t+=paso){k++;f(ax+ux*t,ay+uy*t,-uy,ux,k+s[0][0])}}};
