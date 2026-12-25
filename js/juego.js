@@ -129,7 +129,7 @@ function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiemp
  proce=anda(dt,S.t);if(proce&&S.jugando)aparta(proce);
  for(const j of joyas){const h=hechas.has(j.i);j.p.rotation.y=Math.atan2(S.x-j.x,j.y-S.y);j.a.material.opacity=h?.3:.5+.2*Math.sin(S.t*2.2);j.a.material.color.set(h?0xffffff:0xe9b020)}
  if(S.jugando&&!abierta())informa();
- dibuja();if(++cua%5===0&&S.jugando){Son.procesion(S,proce);Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n){$('calle').textContent=n;const m=MURALLA[n];if(m&&!muros.has(m)){muros.add(m);aviso(m,8)}}}
+ dibuja();if(++cua%5===0&&S.jugando){Son.procesion(S,proce);Son.ambiente(S,U.noche.value>0,[[717,-170,34],[44.2,15.8,24]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n){$('calle').textContent=n;const m=MURALLA[n];if(m&&!muros.has(m)){muros.add(m);aviso(m,8)}}}
  if(cua%30===0&&S.jugando){const p=sigue();$('pista').textContent=p?`${p.n}, a ${lejos(p)} m`:'Lo has encontrado entero';guarda('pos',[S.x,S.y,S.yaw])}}
 // para pruebas desde la consola
 window.juego={S,R,E,tecla,joyas,hora,vuela,viaja,recoge,ficha,get W(){return W},foto(o={}){Object.assign(S,o);if(!S.vuelo)S.z=W.alto(S.x,-S.y);R.setAnimationLoop(null);dibuja();return R.info.render},mueve,paso};

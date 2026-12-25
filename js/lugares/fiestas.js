@@ -5,6 +5,7 @@ import * as T from 'three';
 import {lin,azar} from '../base/piezas.js';
 import {U} from '../base/materiales.js';
 import {pascua} from './pizarras.js';
+import {PALMAS} from './ayto.js';
 import * as SS from './semanasanta.js';
 export const FIESTAS={
  navidad:{nombre:'el alumbrado de Navidad',ir:[36,17,-1,-.3],aviso:'Es Navidad: el pueblo tiene las luces puestas. De noche se ven mejor'},
@@ -59,12 +60,12 @@ function navidad({alto,dentro,calles,D,movil,cMu}){const g=new T.Group(),muros=[
   for(const a of[0,Math.PI/2])traza(L,(u,v)=>[X+Math.cos(a)*u,h+v,-(Y+Math.sin(a)*u)],estrella(0,H+.55,.62),OR,{paso:.09});luz(L,[X,h+H+.5,-Y],OR,2.6);
   const mP2=new T.MeshLambertMaterial({color:0x2c4a34}),pie=new T.Mesh(new T.CylinderGeometry(R+.1,R+.2,.5,20),new T.MeshLambertMaterial({color:0x8b2323}));pie.position.set(X,h+.22,-Y);pie.receiveShadow=true;g.add(pie);const palo=new T.Mesh(new T.CylinderGeometry(.05,.09,H,8),mP2);palo.position.set(X,h+H/2,-Y);g.add(palo);
   for(let i=0;i<8;i++){const a=i/8*6.2832,b=(i+1)/8*6.2832;muros.push([X+Math.cos(a)*(R+.2),Y+Math.sin(a)*(R+.2),X+Math.cos(b)*(R+.2),Y+Math.sin(b)*(R+.2)])}
-  for(const [x,y]of[[19,20],[25,21],[34,26],[40,28],[22,5],[29,5],[36,6],[44,6],[50,6],[50,28]]){const b=alto(x,-y);for(let i=0;i<(movil?70:120);i++){const k=i/(movil?70:120),a=k*Math.PI*18,r=.30-.06*k;luz(L,[x+Math.cos(a)*r,b+.5+k*4,-(y+Math.sin(a)*r)],BL,.08)}}cierra(L)}
+  for(const [x,y]of PALMAS){const b=alto(x,-y);for(let i=0;i<(movil?70:120);i++){const k=i/(movil?70:120),a=k*Math.PI*18,r=.30-.06*k;luz(L,[x+Math.cos(a)*r,b+.5+k*4,-(y+Math.sin(a)*r)],BL,.08)}}cierra(L)}
  tren({g,muros,alto,cMu,luz,lote,cierra,movil});
  return{g,muros}}
 
 // el tren que sale de la plaza y recorre el pueblo: máquina y dos vagones con toldo, parados en su salida
-function tren({g,muros,alto,luz,lote,cierra}){const O=[45.5,9.6],e=[-.985,-.17],n=[-e[1],e[0]],L=lote(),B=[],RO=lin(.62,.09,.08),VE=lin(.06,.27,.16),OR=lin(.80,.60,.20),NE=[.03,.03,.035],MA=lin(.45,.28,.16),CR=lin(.93,.90,.80),an=Math.atan2(e[1],e[0]);
+function tren({g,muros,alto,luz,lote,cierra}){const O=[39.6,10.4],e=[-.985,-.17],n=[-e[1],e[0]],L=lote(),B=[],RO=lin(.62,.09,.08),VE=lin(.06,.27,.16),OR=lin(.80,.60,.20),NE=[.03,.03,.035],MA=lin(.45,.28,.16),CR=lin(.93,.90,.80),an=Math.atan2(e[1],e[0]);
  const P=(u,v)=>[O[0]+e[0]*u+n[0]*v,O[1]+e[1]*u+n[1]*v],h=alto(O[0],-O[1])+.02,cj=(u,v,y0,y1,a,b,c)=>{const p=P(u,v);B.push([p[0],h+(y0+y1)/2,-p[1],2*a,y1-y0,2*b,c])};
  const R=[],ru=(u,v,r,w=.12)=>{const p=P(u,v);R.push([p[0],h+r,-p[1],r,w,NE],[p[0],h+r,-p[1],r*.55,w+.03,OR])},C=[],ci=(u,v,y,r,l,c,m)=>{const p=P(u,v);C.push([p[0],h+y,-p[1],r,l,c,m])};
  // máquina
