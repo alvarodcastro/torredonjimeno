@@ -9,8 +9,8 @@ import * as SS from './semanasanta.js';
 export const FIESTAS={
  navidad:{nombre:'el alumbrado de Navidad',ir:[36,17,-1,-.3],aviso:'Es Navidad: el pueblo tiene las luces puestas. De noche se ven mejor'},
  santon:{nombre:'el chisco de San Antón',ir:[-199.5,-88,-.9,.55],aviso:'Es San Antón: hay chisco junto al puente. De noche está encendido'},
- dolores:{nombre:'la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes de Dolores: la Virgen sale de Santa María, por la Plaza de los Dolores'},
- santo:{nombre:'las «corrías» de la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes Santo: los anderos corren a la Virgen de los Dolores por las calles de Santa María'}};
+ dolores:{nombre:'las «corrías» de la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes de Dolores: los anderos corren a la Virgen, que sale de Santa María por la Plaza de los Dolores'},
+ santo:{nombre:'la Virgen de los Dolores',ir:SS.LLEGADA,aviso:'Es Viernes Santo: la Virgen de los Dolores sale de Santa María con su banda, por la Plaza de los Dolores'}};
 export function cual(f=new Date()){const m=f.getMonth(),d=f.getDate();
  if((m===10&&d>=28)||m===11||(m===0&&d<=6))return'navidad';
  if(m===0&&d>=16&&d<=18)return'santon';
@@ -22,7 +22,7 @@ export function pon(que,o){if(que&&!G[que]){G[que]=HAZ[que](o);o.escena.add(G[qu
  for(const k in G){const si=k===que,x=G[k];if(x.puesta===si)continue;x.puesta=si;x.g.visible=si;for(const s of x.muros){const [a,b,c,d]=s,X=[Math.min(a,c)-.5,Math.max(a,c)+.5],Y=[Math.min(b,d)-.5,Math.max(b,d)+.5];if(si)o.cMu.pon(X[0],Y[0],X[1],Y[1],s);else for(const x of[X[0],(X[0]+X[1])/2,X[1]])for(const y of[Y[0],(Y[0]+Y[1])/2,Y[1]]){const l=o.cMu.en(x,y),i=l.indexOf(s);if(i>=0)l.splice(i,1)}}}}
 // la procesión se mueve en cada imagen; las demás fiestas no lo necesitan
 export const anda=(dt,t)=>{for(const k in G)if(G[k].puesta&&G[k].yo){G[k].yo.anda(dt,t);return G[k].yo}return null};
-export const empieza=()=>SS.arranca();
+export const empieza=()=>{for(const k in G)if(G[k].puesta&&G[k].yo)G[k].yo.salta(-7)};
 export const fuego=()=>!!G.santon?.puesta&&U.noche.value>0;
 export const CHISCO=[-206.2,-80.6];
 
