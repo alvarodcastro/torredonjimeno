@@ -5,7 +5,9 @@ import {taller,marco,COL} from '../base/taller.js';
 import * as MA from './matias.js';
 import * as NI from './ninos.js';
 import * as PE from './peri.js';
-const SI=[MA,NI,PE],alguno=f=>(x,y)=>SI.some(s=>s[f]?.(x,y));
+import * as ES from './estacion.js';
+export const sobreMuelle=ES.altura;
+const SI=[MA,NI,PE,ES],alguno=f=>(x,y)=>SI.some(s=>s[f]?.(x,y));
 // --- pista: centro, dirección del largo (la de la avenida) y cota
 const L=20.4,A=11,e=[-.465,-.885],F=marco([1284.7-(e[0]*L+e[1]*A)/2,-403.7-(e[1]*L-e[0]*A)/2],e),{P,Q}=F,PZ=35,BO=.7;
 export const RELIEVES=[MA,{caja:[1268,1302,-420,-388],enZona:(x,y)=>x>1268&&x<1302&&y>-420&&y<-388,altura:(x,y,h)=>{const [u,v]=Q(x,y),d=Math.hypot(Math.max(0,-u-BO,u-L-BO),Math.max(0,-v-BO,v-A-BO));if(d>=3)return null;const g=h(x,-y),k=Math.min(1,Math.max(0,(d-.3)/2.7));return PZ+(g-PZ)*k*k*(3-2*k)}}];

@@ -19,7 +19,7 @@ Las imágenes de esta página son capturas del propio juego.
 ## Qué puedes hacer
 
 - **Andar por el pueblo** a pie de calle, con el nombre de cada calle en pantalla.
-- **Seguir la ruta de monumentos**: 19 paradas, cada una con su historia y con un capítulo de la del tesoro visigodo.
+- **Seguir la ruta de monumentos**: 20 paradas, cada una con su historia y con un capítulo de la del tesoro visigodo.
 - **Buscar el tesoro visigodo**: en cada parada hay una pieza, en recuerdo del que apareció en el término en 1926.
 - **Vivir las fiestas**: el alumbrado de Navidad y el chisco de San Antón salen en sus fechas, y en Opciones se pueden ver cualquier día.
 - **Verlo desde el aire**, volando sobre los tejados.
@@ -73,8 +73,9 @@ Las imágenes de esta página son capturas del propio juego.
 | 15 | Teatro Municipal | Siglo XXI |
 | 16 | Parque municipal | Jardín hecho entre vecinos |
 | 17 | Mercado de Abastos | La despensa del pueblo |
-| 18 | Ermita de San Cosme y San Damián | 1584, Renacimiento |
-| 19 | Ermita de Consolación | Siglos XV a XVII, gótico y barroco |
+| 18 | Antigua estación del Tren del Aceite | 1893, almacén de mercancías |
+| 19 | Ermita de San Cosme y San Damián | 1584, Renacimiento |
+| 20 | Ermita de Consolación | Siglos XV a XVII, gótico y barroco |
 
 ## Cómo se maneja
 
