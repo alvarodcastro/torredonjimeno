@@ -9,7 +9,7 @@ import * as GL from './lugares/lorca.js';
 import * as CS from './lugares/castillo.js';
 import * as CO from './lugares/cobos.js';
 import * as RI from './lugares/rincones.js';
-import * as AF from './lugares/afuera.js';import * as EG from './lugares/egisipa.js';import * as PM from './lugares/pilar.js';import * as ME from './lugares/mercadillo.js';import * as PZ from './lugares/pizarras.js';import * as SR from './lugares/sanroque.js';import * as BA from './edificios/balcones.js';
+import * as AF from './lugares/afuera.js';import * as EG from './lugares/egisipa.js';import * as PM from './lugares/pilar.js';import * as ME from './lugares/mercadillo.js';import * as PZ from './lugares/pizarras.js';import * as FI from './lugares/fiestas.js';import * as SR from './lugares/sanroque.js';import * as BA from './edificios/balcones.js';
 import * as SM from './lugares/santamaria.js';import * as RN from './lugares/ranal.js';import * as CH from './lugares/china.js';import * as AR from './lugares/arrabalas.js';import * as MY from './lugares/mayo.js';import * as SP from './lugares/sanpedro.js';import * as NA from './lugares/navas.js';import * as CU from './lugares/cultura.js';import * as SO from './lugares/soportales.js';import * as UN from './lugares/unicaja.js';import * as QB from './lugares/quebradas.js';import * as VV from './lugares/viaverde.js';
 import * as LU from './lugares/lugares.js';
 import {casas} from './edificios/casas.js';
@@ -316,5 +316,5 @@ export async function crear(D,escena,avance){
  // qué hay en un punto: edificio (referencia catastral), monumento, calle y coordenadas
  const queEs=(x,y)=>{const b=cEd.en(x,y).find(b=>pip(b.R[0],x,y)),G=D.geo||[0,0,0,0,0,0],T={ayto:'Ayuntamiento',spedro:'Iglesia de San Pedro',smaria:'Iglesia de Santa María',castillo:'Castillo',ermita:'Ermita',convento:'Convento'};let calle='';for(let r=0;r<16&&!calle;r+=5)for(let a=0;a<6.28&&!calle;a+=1.05)calle=calleEn(x+Math.cos(a)*r,y+Math.sin(a)*r);return{edificio:b&&D.refs?.[b.id]||'',monumento:b&&T[b.ty]||'',calle,lat:+(G[1]+x*G[4]+y*G[5]).toFixed(7),lon:+(G[0]+x*G[2]+y*G[3]).toFixed(7)}};
  const techo=(x,y)=>{let h=0;for(const b of cEd.en(x,y))if(pip(b.R[0],x,y))h=Math.max(h,(cota.get(b.id)??alto(x,-y))+b.F*3.1+.5+(b.ty?5:0));return h||-1e9};
- return{mercadillo:si=>ME.pon(si,{escena,alto,cMu,detalle,movil,Lm}),ajusta,muros:(x,y)=>cMu.en(x,y),queEs,techo,alto,choca,apoyo,dentro,hueco,calleEn,olivar,ed,calles,areas,COL,farolas:[...Lf,...FP],ext:D.ext,D,num:{...pais.num,casas:ed.length,coches:Lc.length,farolas:Lf.length,pared:Lp.length,arboles:LA.length+LP.length+LC.length}};
+ return{fiesta:que=>FI.pon(que,{escena,alto,dentro,calles,D,cMu,movil}),mercadillo:si=>ME.pon(si,{escena,alto,cMu,detalle,movil,Lm}),ajusta,muros:(x,y)=>cMu.en(x,y),queEs,techo,alto,choca,apoyo,dentro,hueco,calleEn,olivar,ed,calles,areas,COL,farolas:[...Lf,...FP],ext:D.ext,D,num:{...pais.num,casas:ed.length,coches:Lc.length,farolas:Lf.length,pared:Lp.length,arboles:LA.length+LP.length+LC.length}};
 }

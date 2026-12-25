@@ -3,6 +3,7 @@ import {crear,azar} from './mundo.js';
 import {U,cielo} from './base/materiales.js';
 import {Vida} from './vida.js';
 import {CENTRO,abierto,enRecinto} from './lugares/mercadillo.js';
+import {FIESTAS,CHISCO,cual,fuego} from './lugares/fiestas.js';
 import * as Son from './sonido.js';
 import {PARADAS,ORDEN,TESORO,FINAL} from './ruta.js';
 const $=i=>document.getElementById(i),movil=matchMedia('(pointer:coarse)').matches;
@@ -12,7 +13,7 @@ const guarda=(k,v)=>{try{localStorage.setItem('tdj_'+k,JSON.stringify(v))}catch{
 
 const R=new T.WebGLRenderer({canvas:$('gl'),antialias:!movil,powerPreference:'high-performance'});
 // opciones que elige quien juega; de serie todo encendido salvo las personas y el contador de imágenes
-const OP={personas:0,pajaros:1,sombras:1,luces:1,fps:0,nitidez:'auto',mercadillo:'auto',...lee('opciones2')};
+const OP={personas:0,pajaros:1,sombras:1,luces:1,fps:0,nitidez:'auto',mercadillo:'auto',fiesta:'auto',...lee('opciones2')};
 const PRM=Math.min(devicePixelRatio,movil?1.5:2);let pr=PRM;R.setPixelRatio(pr);R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
 const E=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.12,26000);cam.rotation.order='YXZ';E.fog=new T.Fog(0xc3dcee,300,15000);
 const sol=new T.DirectionalLight(),hem=new T.HemisphereLight(),mC=cielo(),cie=new T.Mesh(new T.SphereGeometry(10,48,24),mC);cie.frustumCulled=false;cie.renderOrder=9; // el cielo se pinta al final: solo donde no hay nada delante
@@ -43,7 +44,7 @@ const capas=['plano','ayuda','ficha','ruta','creditos','opciones'],abierta=()=>c
 const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c).hidden=false;($(c).querySelector('textarea')||$(c).querySelector('button')).focus();if(c==='plano')plano()},cierra=()=>capas.forEach(c=>$(c).hidden=true);
 document.querySelectorAll('.cerrar').forEach(b=>b.addEventListener('click',cierra));
 const atrapa=()=>{if(!movil)try{$('gl').requestPointerLock?.()?.catch?.(()=>{})}catch{}};
-function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en la explanada del parque`,7),7200)}
+function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(!mercado.hay&&fiesta.hay&&OP.fiesta==='auto')setTimeout(()=>aviso(FIESTAS[fiesta.hay].aviso,7),7200);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en la explanada del parque`,7),7200)}
 $('entrar').addEventListener('click',()=>{entra();atrapa();Son.enciende()});
 document.addEventListener('pointerdown',()=>{if(S.jugando)Son.enciende()});
 const sonido=m=>$('bSon').firstChild.data=m?'Activar sonido ':'Silenciar ';sonido(Son.callado());
@@ -90,11 +91,15 @@ function ruta(){$('paradas').replaceChildren(...ORDEN.map(i=>{const li=document.
 
 // --- opciones: se guardan en este navegador
 function opciones(){guarda('opciones2',OP);if(vida){vida.personas(!!OP.personas);vida.pajaros(!!OP.pajaros)}sol.castShadow=!!OP.sombras;luces.forEach(l=>l.visible=!!U.noche.value&&!!OP.luces);S.luzT=-9;sombra=null;$('fps').hidden=!OP.fps;const v=OP.nitidez==='baja'?Math.min(PRM,.8):OP.nitidez==='alta'?PRM:pr;if(v!==pr){pr=v;R.setPixelRatio(pr)}
- for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).checked=!!OP[k];$('o_nitidez').value=OP.nitidez;$('o_mercadillo').value=OP.mercadillo;mercado()}
+ for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).checked=!!OP[k];$('o_nitidez').value=OP.nitidez;$('o_mercadillo').value=OP.mercadillo;$('o_fiesta').value=OP.fiesta;mercado();fiesta()}
 // mercadillo del parque: los domingos de 9 a 14 h por el reloj del aparato, o cuando se pida en las opciones
 function mercado(){if(!W)return;const si=OP.mercadillo==='si'||(OP.mercadillo==='auto'&&abierto());$('irMerca').hidden=!si;if(si===mercado.hay)return;mercado.hay=si;W.mercadillo(si);if(S.jugando&&!S.vuelo&&enRecinto(S.x,S.y))viaja(CENTRO[0],CENTRO[1]); // que nadie se quede dentro de un puesto
  dibuja.t=-9;sombra=null;if(si&&S.jugando&&OP.mercadillo==='auto')aviso('Es domingo: hay mercadillo en la explanada del parque',7)}
-setInterval(mercado,30000);
+// fiestas: la que toque por la fecha, la que se elija en las opciones o ninguna
+function fiesta(){if(!W)return;const q=OP.fiesta==='auto'?cual():OP.fiesta==='no'?null:OP.fiesta;$('irFiesta').hidden=!q;if(q===fiesta.hay)return;fiesta.hay=q;W.fiesta(q);dibuja.t=-9;sombra=null}
+setInterval(()=>{mercado();fiesta()},30000);
+$('o_fiesta').addEventListener('change',e=>{OP.fiesta=e.target.value;opciones()});
+$('irFiesta').addEventListener('click',()=>{const [x,y,a,b]=FIESTAS[fiesta.hay].ir;viaja(x,y);S.yaw=Math.atan2(-a,b);S.pit=.12;hora(2)});
 $('o_mercadillo').addEventListener('change',e=>{OP.mercadillo=e.target.value;opciones()});
 $('irMerca').addEventListener('click',()=>{viaja(CENTRO[0],CENTRO[1]);S.yaw=Math.atan2(-CENTRO[2],CENTRO[3])});
 for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).addEventListener('change',e=>{OP[k]=+e.target.checked;opciones()});$('o_nitidez').addEventListener('change',e=>{OP.nitidez=e.target.value;opciones()});
@@ -120,7 +125,7 @@ let fN=0,fT=0,fE=0;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=
 function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiempo.value=S.t;dibuja.dt=dt;fluye(dt);if(S.jugando&&!abierta())mueve(dt);
  for(const j of joyas){const h=hechas.has(j.i);j.p.rotation.y=Math.atan2(S.x-j.x,j.y-S.y);j.a.material.opacity=h?.3:.5+.2*Math.sin(S.t*2.2);j.a.material.color.set(h?0xffffff:0xe9b020)}
  if(S.jugando&&!abierta())informa();
- dibuja();if(++cua%5===0&&S.jugando){Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55]);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n)$('calle').textContent=n}
+ dibuja();if(++cua%5===0&&S.jugando){Son.ambiente(S,U.noche.value>0,[[717,-170,34]],[-60,-55],fuego()&&!S.vuelo?Math.max(0,1-Math.hypot(S.x-CHISCO[0],S.y-CHISCO[1])/38):0);mini();const n=S.vuelo?'':W.calleEn(S.x,S.y);if($('calle').textContent!==n)$('calle').textContent=n}
  if(cua%30===0&&S.jugando){const p=sigue();$('pista').textContent=p?`${p.n}, a ${lejos(p)} m`:'Lo has encontrado entero';guarda('pos',[S.x,S.y,S.yaw])}}
 // para pruebas desde la consola
 window.juego={S,R,E,tecla,joyas,hora,vuela,viaja,recoge,ficha,get W(){return W},foto(o={}){Object.assign(S,o);if(!S.vuelo)S.z=W.alto(S.x,-S.y);R.setAnimationLoop(null);dibuja();return R.info.render},mueve,paso};

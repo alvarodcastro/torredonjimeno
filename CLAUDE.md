@@ -96,6 +96,7 @@ En la base solo van `index.html`, la documentación y la configuración de git. 
 - `js/entorno/`: `paisaje.js` y `mobiliario.js`: campo, señales, contenedores, cables y bancos.
 - `js/lugares/`: un archivo por lugar: `parque.js`, `lorca.js`, `castillo.js`, `cobos.js`, `santamaria.js`, `sanpedro.js`, `ranal.js`, `china.js`, `arrabalas.js`, `mayo.js`, `navas.js`, `cultura.js`, `soportales.js`, `unicaja.js`, `quebradas.js`, `viaverde.js`, `matias.js`, `ninos.js`, `peri.js`, `afuera.js`, `rincones.js`, `pilar.js`, `egisipa.js`, `sanroque.js`, `lugares.js`.
   - `mercadillo.js`: puestos de la explanada del parque y del apeadero del autobús, casi todos de ropa. Mientras están, los coches aparcados allí desaparecen. Salen los domingos de 9 a 14 h según el reloj del jugador; en Opciones se pueden ver todos los días o nunca. Se montan la primera vez que hacen falta.
+  - `fiestas.js`: alumbrado de Navidad, árbol y tren en la plaza (28 de noviembre a 6 de enero) y chisco de San Antón junto al puente (16 a 18 de enero). Se eligen también en Opciones, «Fiestas». Las calles con luces y sus dibujos son orientativos. Para añadir otra fiesta: una entrada en `FIESTAS`, su fecha en `cual` y una función que devuelva `{g,muros}`.
   - `pizarras.js`: pizarras de los bares, con la comida de cada época del año según la fecha (`platos`).
 
 `pueblo.json` (2,8 MB), `tierra.js`, `fachadas.js` y los `three.*.js` son grandes: buscar en ellos con grep en vez de leerlos enteros. No editar `three.*.js`. `pueblo.json` es un archivo generado; no volver a formatearlo.
