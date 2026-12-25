@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {crear,azar} from './mundo.js';
 import {U,cielo} from './base/materiales.js';
+import {sube} from './base/memoria.js';
 import {Vida} from './vida.js';
 import {CENTRO,abierto,enRecinto} from './lugares/mercadillo.js';
 import {FIESTAS,CHISCO,cual,fuego,anda,empieza} from './lugares/fiestas.js';
@@ -20,7 +21,7 @@ const sol=new T.DirectionalLight(),hem=new T.HemisphereLight(),mC=cielo(),cie=ne
 
 sol.castShadow=true;sol.shadow.mapSize.set(movil?1024:2048,movil?1024:2048);sol.shadow.bias=-.0004;sol.shadow.normalBias=.08;E.add(sol,sol.target,hem,cie);
 const luces=[...Array(movil?2:5)].map(()=>{const l=new T.PointLight(0xffb469,0,26,1.5);E.add(l);return l});
-const S={x:32,y:14,z:0,vy:0,yaw:1.9,pit:.06,vuelo:false,hora:0,t:0,jugando:false},tecla={};let W,vida,sombra=null,hechas=new Set(lee('piezas')||[]),joyas=[],mapaBase,mE=.5;
+const S={x:32,y:14,z:0,vy:0,yaw:1.9,pit:.06,vuelo:false,hora:0,t:0,jugando:false},tecla={};let W,vida,sombra=null,hechas=new Set(lee('piezas')||[]),joyas=[],mapaBase,mE=movil?.4:.5;
 const muros=new Set(); // avisos de la muralla ya enseñados
 const aviso=(t,s=4)=>{$('aviso').textContent=t;clearTimeout(aviso.t);aviso.t=setTimeout(()=>$('aviso').textContent='',s*1000)};
 function hora(i){S.hora=i;const [n,d,a,b,c,p,h1,h2,hp,no]=HORAS[i];$('bHora').firstChild.data=HORAS[(i+1)%3][0]+' ';mC.uniforms.a.value.set(a);mC.uniforms.b.value.set(b);mC.uniforms.cs.value.set(c);S.sol=new T.Vector3(...d).normalize();mC.uniforms.s.value.copy(S.sol);E.fog.color.set(b);sol.color.set(c);sol.intensity=p;hem.color.set(h1);hem.groundColor.set(h2);hem.intensity=hp;U.noche.value=no;luces.forEach(l=>{l.intensity=60;l.visible=!!no&&!!OP.luces});S.luzT=-9;sombra=null}
@@ -36,7 +37,7 @@ function prepara(){
  PARADAS.forEach(([n,X,Y],i)=>{const o=new T.Group(),d=new T.Mesh(new T.CircleGeometry(.25,28),cara),m=new T.Mesh(new T.CylinderGeometry(.28,.28,.05,28).rotateX(1.5708).translate(0,0,-.035),hie),p=new T.Group(),a=new T.Mesh(aro,new T.MeshBasicMaterial({color:0xe9b020,transparent:true,opacity:.6,depthWrite:false}));p.add(d,m);p.position.y=1.55;{const h=(x,y)=>W.alto(X+x,-Y-y);a.position.y=.09;a.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(h(-.7,0)-h(.7,0),1.4,h(0,.7)-h(0,-.7)).normalize())}o.add(p,a,new T.Mesh(new T.CylinderGeometry(.025,.035,1.3,8).translate(0,.65,0),hie));o.position.set(X,W.alto(X,-Y),-Y);E.add(o);joyas.push({o,p,a,x:X,y:Y,n,i})});
  vida=Vida({E,W});window.juego.vida=vida;opciones();mapaBase=dibujaMapa();const sel=$('ir');const og=(t,l)=>{const g=document.createElement('optgroup');g.label=t;for(const [n,v] of l){const o=document.createElement('option');o.textContent=n;o.value=v;g.append(o)}sel.append(g)};
  og('Lugares',LUGARES.map((l,i)=>[l[0],'l'+i]));const vis=new Map();W.calles.forEach((c,i)=>{if(c.n>=0&&!vis.has(c.n))vis.set(c.n,i)});og('Calles',[...vis].map(([n,i])=>[W.D.names[n],'c'+i]).sort((a,b)=>a[0].localeCompare(b[0],'es')));
- const p=lee('pos');[S.x,S.y]=p?W.hueco(p[0],p[1]):[31,13];if(p)S.yaw=p[2];S.z=W.alto(S.x,-S.y);S.luzT=-9;marca();$('entrar').disabled=false;$('entrar').textContent='Entrar al pueblo';R.setAnimationLoop(paso);}
+ const p=lee('pos');[S.x,S.y]=p?W.hueco(p[0],p[1]):[31,13];if(p)S.yaw=p[2];S.z=W.alto(S.x,-S.y);S.luzT=-9;marca();sube(R,E,cam,movil);W.suelta();$('entrar').disabled=false;$('entrar').textContent='Entrar al pueblo';R.setAnimationLoop(paso);}
 const marca=()=>{$('cuenta').textContent=`Tesoro: ${hechas.size} de ${PIEZAS.length}`};
 function dibujaMapa(){const [X0,X1,Y0,Y1]=W.ext,c=document.createElement('canvas'),k=mE;c.width=(X1-X0)*k;c.height=(Y1-Y0)*k;const g=c.getContext('2d');g.fillStyle='#c9cda0';g.fillRect(0,0,c.width,c.height);const pt=(p,i)=>g[i?'lineTo':'moveTo']((p[0]-X0)*k,(Y1-p[1])*k),C={...W.COL,park:'#9db873'};for(const a of W.areas){g.fillStyle=C[a.k];g.beginPath();a.p.forEach(pt);g.fill()}g.lineCap=g.lineJoin='round';for(const [f,e] of[['#9a9a8c',2.4],['#fff',0]])for(const c of W.calles){g.strokeStyle=c.cl===3?'#d8cba2':f;g.lineWidth=(c.w+e)*k;g.beginPath();c.p.forEach(pt);g.stroke()}for(const b of W.ed){g.fillStyle=b.ty&&b.ty!=='nave'?'#17469e':'#c9846a';g.beginPath();for(const q of b.R){q.forEach(pt);g.closePath()}g.fill('evenodd')}return c}
 
@@ -46,7 +47,7 @@ const abre=c=>{document.exitPointerLock?.();for(const k in tecla)tecla[k]=0;$(c)
 document.querySelectorAll('.cerrar').forEach(b=>b.addEventListener('click',cierra));
 const atrapa=()=>{if(!movil)try{$('gl').requestPointerLock?.()?.catch?.(()=>{})}catch{}};
 function entra(){S.jugando=true;$('inicio').hidden=true;$('hud').hidden=false;if(lee('guia'))saluda();else guia(0)}
-function saluda(){aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(!mercado.hay&&fiesta.hay&&OP.fiesta==='auto')setTimeout(()=>aviso(FIESTAS[fiesta.hay].aviso,7),7200);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en la explanada del parque`,7),7200)}
+function saluda(){aviso(movil?'Pulgar izquierdo para andar, derecho para mirar':'W A S D para andar, ratón para mirar, Mayús para correr',7);if(!mercado.hay&&fiesta.hay&&OP.fiesta==='auto')setTimeout(()=>fiesta.hay&&aviso(FIESTAS[fiesta.hay].aviso,7),7200);if(mercado.hay)setTimeout(()=>aviso(`${OP.mercadillo==='auto'?'Es domingo: hay':'Hay'} mercadillo en la explanada del parque`,7),7200)}
 $('entrar').addEventListener('click',()=>{entra();if(!abierta())atrapa();Son.enciende()});
 // tutorial: sale la primera vez que se entra; se salta con un botón o con Esc, y se vuelve a abrir desde el menú o la ayuda
 document.body.classList.toggle('movil',movil);
@@ -116,6 +117,8 @@ $('irMerca').addEventListener('click',()=>{viaja(CENTRO[0],CENTRO[1]);S.yaw=Math
 for(const k of['personas','pajaros','sombras','luces','fps'])$('o_'+k).addEventListener('change',e=>{OP[k]=+e.target.checked;opciones()});$('o_nitidez').addEventListener('change',e=>{OP.nitidez=e.target.value;opciones()});
 $('oRapido').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:0,sombras:0,luces:0,nitidez:'baja'});opciones()});$('oBonito').addEventListener('click',()=>{Object.assign(OP,{personas:0,pajaros:1,sombras:1,luces:1,nitidez:'auto'});opciones()});
 
+// si el aparato retira la gráfica (al volver de otra aplicación, por ejemplo), se vuelve a cargar en el mismo sitio
+$('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();R.setAnimationLoop(null);if(S.jugando)guarda('pos',[S.x,S.y,S.yaw]);const v=()=>{if(!document.hidden)location.reload()};if(document.hidden)document.addEventListener('visibilitychange',v);else{const t=+(sessionStorage.tdj_grafica||0);if(Date.now()-t>60000){sessionStorage.tdj_grafica=Date.now();v()}else aviso('El aparato ha parado el dibujo. Recarga la página para seguir',9999)}});
 // --- bucle
 let proce=null,ult=performance.now(),cua=0,camina=0;
 function mueve(dt){const f=(tecla.KeyW||tecla.ArrowUp||0)-(tecla.KeyS||tecla.ArrowDown||0)-joy.y,l=(tecla.KeyD||0)-(tecla.KeyA||0)+joy.x;S.yaw+=((tecla.ArrowLeft||0)-(tecla.ArrowRight||0))*1.9*dt;
@@ -134,7 +137,8 @@ function dibuja(){const s=S.vuelo?Math.min(420,120+(S.z-W.alto(S.x,-S.y))*1.6):9
  if(U.noche.value&&OP.luces&&S.t-(S.luzT??-9)>.3){S.luzT=S.t;const l=W.farolas.map(f=>[f,(f[0]-S.x)**2+(f[2]+S.y)**2]).sort((a,b)=>a[1]-b[1]);luces.forEach((p,i)=>p.position.set(l[i][0][0],l[i][0][1]+4.1,l[i][0][2]))}
  vida.mueve(dibuja.dt||0,S,R);dibuja.dt=0;W.olivar(S.x,S.y);R.render(E,cam)}
 // si el aparato va justo, baja la definición poco a poco; si va sobrado, la recupera
-let fN=0,fT=0,fE=0;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=dt;if(++fN<50)return;const m=fT/fN;fN=fT=0;if(OP.fps)$('fps').textContent=`${Math.round(1/m)} imágenes por segundo, definición ${Math.round(pr/PRM*100)} %`;if(OP.nitidez!=='auto')return;if(fE>0){fE--;return}const v=m>.030?Math.max(.7,pr-.25):m>.0215?Math.max(Math.min(1,PRM),pr-.2):m<.0185&&pr<PRM?Math.min(PRM,pr+.1):pr;if(Math.abs(v-pr)>.01){fE=v>pr?6:1;pr=v;R.setPixelRatio(pr)}}
+let fN=0,fT=0,fE=0,fM=PRM,fS=false;function fluye(dt){if(!S.jugando||document.hidden)return;fT+=dt;if(++fN<50)return;const m=fT/fN;fN=fT=0;if(OP.fps)$('fps').textContent=`${Math.round(1/m)} imágenes por segundo, definición ${Math.round(pr/PRM*100)} %`;if(OP.nitidez!=='auto')return;if(fE>0){fE--;return}const v=m>.045?Math.max(.7,pr-.5):m>.030?Math.max(.7,pr-.25):m>.0215?Math.max(Math.min(1,PRM),pr-.2):m<.0185&&pr<fM?Math.min(fM,pr+.1):pr;if(Math.abs(v-pr)>.01){if(v<pr&&fS)fM=v;fS=v>pr; // si al subirla se atasca, no lo intenta más: cambiar el tamaño del lienzo una y otra vez también gasta memoria
+ fE=v>pr?6:1;pr=v;R.setPixelRatio(pr)}}
 function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiempo.value=S.t;dibuja.dt=dt;fluye(dt);if(S.jugando&&!abierta())mueve(dt);
  proce=anda(dt,S.t);if(proce&&S.jugando)aparta(proce);
  for(const j of joyas){const h=hechas.has(j.i);j.p.rotation.y=Math.atan2(S.x-j.x,j.y-S.y);j.a.material.opacity=h?.3:.5+.2*Math.sin(S.t*2.2);j.a.material.color.set(h?0xffffff:0xe9b020)}
@@ -144,4 +148,4 @@ function paso(now){const dt=Math.min(.05,(now-ult)/1000);ult=now;S.t+=dt;U.tiemp
 // para pruebas desde la consola
 window.juego={S,R,E,tecla,joyas,hora,vuela,viaja,recoge,ficha,get W(){return W},foto(o={}){Object.assign(S,o);if(!S.vuelo)S.z=W.alto(S.x,-S.y);R.setAnimationLoop(null);dibuja();return R.info.render},mueve,paso};
 
-try{const D=await carga();W=await crear(D,E,t=>$('entrar').textContent=t);prepara()}catch(e){console.error(e);$('entrar').textContent='No se ha podido cargar. Recarga la página.'}
+try{const D=await carga();W=await crear(D,E,t=>$('entrar').textContent=t,R);prepara()}catch(e){console.error(e);$('entrar').textContent='No se ha podido cargar. Recarga la página.'}

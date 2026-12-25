@@ -3981,7 +3981,7 @@ export const FACHADAS={
 '6780640VG1768S':{alto:3.5,pared:'#eceef0',marco:'#e2ddd2',mad:'#5a3a2a',bandas:[[3.1,.4,'#e6e2d8']],huecos:[[.17,0,1.7,2.7,'e'],[.5,0,1.9,2.7,'e'],[.83,0,1.7,2.7,'e']],corrido:[[.02,.98,3.5,'b']]}
 };
 // Píxeles por metro del lienzo común, el que se ve de lejos; de cerca, vanos.js las vuelve a pintar con mucho más detalle
-export const PX=matchMedia('(pointer:coarse)').matches?10:14;
+export const PX=matchMedia('(pointer:coarse)').matches?6:14;
 let sem=7;const al=()=>(sem=(sem*16807)%2147483647)/2147483647;
 const osc=(c,k)=>{const n=parseInt(c.slice(1),16),f=v=>Math.max(0,Math.min(255,v*k|0));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
 // Pinta una fachada en el lienzo g, con el origen en (X,Y) abajo a la izquierda
