@@ -13,7 +13,7 @@ export const COMERCIOS=[
 ['Tapa\'s Bar Cachorro','b',918.2,-297.5],['Bar El Olivo','b',942.2,-311.4],['Restaurante Bar Patín','b',472.7,-255.6],['Mesón La Pachanga','b',145.2,280.8],
 ['Camandú','b',30.7,32.7],['Café Bar Din Don','b',-284.9,418.1],['Cafetería La Tacita','b',445.7,-240.6],['Asador de pollos Aguayo','b',283.4,-337],['Pacorro','b',767.6,-237],
 ['Cervecería Tube','b',781.7,-230.5],['Autoservicio Estanro','c',847.7,-257.3],['Panadería Magaña','c',-134.7,-74.2],['Horno La Parra','c',63.1,176.3],['Estanco, calle La Muela','c',70.2,18.2],
-['Estanco, calle Cristóbal Colón','c',140.3,298.5],['Estanco, calle Caballero de Gracia','c',384.6,-49.5],['Estanco, calle César Gallo','c',657.3,-288.9],['Calzados Bega','c',342.5,26.6],['Euromanía','c',301.3,86.8],
-['Mercería Mari Carmen','c',304.2,48.5],['Tien 21','c',374,-17.9],['La Ferretería','c',394.9,-129.3],['Milenium','c',394.2,-92.7],['Papelería Mayca','c',400.5,-242.3],
-['Electrodomésticos López Lara','c',401.7,-10.9],['Secret Modas','c',425.3,-44.1],['El Duende, reparación de calzado','c',421,-38.2],['Blú','c',436.8,-59.9],['Enaromas','c',455.6,-85.7],
-['Muebles Ureña','c',494.6,-139.2],['Masymas','c',483.5,-124.1],['Nadima','c',525.6,-194.6],['Entresueños','c',130.5,290.2],['Opticalia','f',513,-105.6]];
+['Estanco, calle Cristóbal Colón','c',140.3,298.5],['Estanco, calle Caballero de Gracia','c',384.6,-49.5],['Estanco, calle César Gallo','c',657.3,-288.9],['Euromanía','c',301.3,86.8],
+['Tien 21','c',374,-17.9],['La Ferretería','c',394.9,-129.3],['Milenium','c',394.2,-92.7],['Papelería Mayca','c',400.5,-242.3],
+['Blú','c',436.8,-59.9],['Enaromas','c',455.6,-85.7],
+['Muebles Ureña','c',494.6,-139.2],['Masymas','c',483.5,-124.1],['Entresueños','c',130.5,290.2],['Opticalia','f',513,-105.6]];
