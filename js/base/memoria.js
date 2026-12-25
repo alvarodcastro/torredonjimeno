@@ -22,7 +22,7 @@ export class Malla{
   for(const x of this.X)g.setAttribute(x.k,new T.BufferAttribute(x.v.slice(0,n*x.s),x.s));g.setIndex(new T.BufferAttribute(n<65536?new Uint16Array(this.I.subarray(0,this.ni)):this.I.slice(0,this.ni),1));this.vacia();
   const m=new T.Mesh(g,mat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;return m}}
 
-const suelta=function(){this.array=null};
+const suelta=function(){this.array=null},medir=location.hash==='#medir'; // con #medir en la dirección no se suelta nada, para herramientas/saltos.js
 const texturas=(o,f)=>{for(const m of[].concat(o.material||[])){const v=t=>{if(t?.isTexture&&t.version>0)f(t)};for(const k in m)v(m[k]);for(const u of[m.uniforms,m.userData?.u])for(const k in u||{})v(u[k]?.value)}};
 // Sube a la gráfica los dibujos hechos en un lienzo y suelta el lienzo. En el móvil los grandes se guardan más pequeños.
 // Se llama tras levantar cada lugar, para que nunca haya muchos lienzos a la vez. Quien dibuje después en el mismo lienzo no debe pasar por aquí.
@@ -36,7 +36,7 @@ export function imagenes(R,escena,movil){const L=new Set();
 export function sube(R,escena,cam,movil){
  const M=[],G=new Set(),pad=[];escena.updateMatrixWorld();imagenes(R,escena,movil);
  escena.traverse(o=>{if(!o.geometry)return;const g=o.geometry;M.push([o,o.visible,o.frustumCulled]);if(!G.has(g)){G.add(g);if(!g.boundingSphere)g.computeBoundingSphere()}texturas(o,t=>R.initTexture(t))});
- for(const g of G){g.r0=g.drawRange.count;g.drawRange.count=0;for(const a of[g.index,...Object.values(g.attributes)])if(a&&!a.isInterleavedBufferAttribute&&!a.isInstancedBufferAttribute&&a.usage===T.StaticDrawUsage&&a.version===0)a.onUpload(suelta)}
+ for(const g of G){g.r0=g.drawRange.count;g.drawRange.count=0;for(const a of[g.index,...Object.values(g.attributes)])if(a&&!a.isInterleavedBufferAttribute&&!a.isInstancedBufferAttribute&&a.usage===T.StaticDrawUsage&&a.version===0&&!medir)a.onUpload(suelta)}
  for(const [o]of M){o.visible=true;o.frustumCulled=false;for(let p=o.parent;p;p=p.parent)if(!p.visible){pad.push(p);p.visible=true}}
  R.shadowMap.needsUpdate=true;R.render(escena,cam);
  for(const p of pad)p.visible=false;for(const [o,v,f]of M){o.visible=v;o.frustumCulled=f}for(const g of G){g.drawRange.count=g.r0;delete g.r0}}

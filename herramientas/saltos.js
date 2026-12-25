@@ -1,5 +1,5 @@
 // Mide qué obstáculos se pueden saltar y escribe js/datos/saltos.js. No lo carga el juego: se usa al añadir o cambiar
-// setos, bancos, vallas o muretes. Con el juego servido en local y abierto, en la consola del navegador:
+// setos, bancos, vallas o muretes. Con el juego servido en local y abierto con #medir al final de la dirección, en la consola del navegador:
 //   copy(await (await import('/herramientas/saltos.js')).mide())
 // y se pega el resultado en js/datos/saltos.js. Lo que no está en esa lista cierra el paso siempre.
 const VE=1.95,AN=.2,DES=1.1,CE=.5; // hasta dónde se mira, media anchura de la franja, caída máxima al otro lado y celda, en metros
